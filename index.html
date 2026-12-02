@@ -164,7 +164,7 @@ a{color:inherit}
 .xmas-pill:hover{background:rgba(255,255,255,.24)}
 .xmas-pill > span{line-height:1.3}
 .xmas .xmas-pill{display:inline-flex}
-.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.9rem,6.2vw,5.4rem);line-height:.98;letter-spacing:-.01em;max-width:11ch;text-shadow:0 2px 0 rgba(120,35,0,.18)}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,4.8vw,4.5rem);line-height:1.02;letter-spacing:-.01em;text-shadow:0 2px 0 rgba(120,35,0,.18)}
 .hero h1 .line{display:block}
 .hero h1 .hl{color:#FFE3A6}
 .hero-lede{font-size:1.2rem;font-weight:500;max-width:34ch;margin:1.5rem 0 2.2rem;color:#fff}
@@ -200,6 +200,7 @@ a{color:inherit}
 .orn::before{content:"";position:absolute;left:50%;top:0;width:1.5px;height:var(--len,60px);background:rgba(255,255,255,.7);transform:translateX(-50%)}
 .orn svg{position:relative;margin-top:calc(var(--len,60px) - 4px);width:100%;height:auto;filter:drop-shadow(0 8px 10px rgba(80,20,0,.3))}
 @keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@media (max-width:1320px){.orn{--len:10px!important}.orn svg{width:80%}}
 
 /* Kente band */
 .kente{height:20px;position:relative;z-index:2;background:
@@ -483,7 +484,6 @@ fieldset.field{border:0}
 @media (max-width:960px){
   .hero-grid{grid-template-columns:1fr;padding:3rem 0 4rem;gap:2rem}
   .hero-plate{max-width:400px;order:-1}
-  .hero h1{max-width:13ch}
   .boxdeal{grid-template-columns:1fr;text-align:center;padding:2.4rem 1.6rem;gap:1.2rem;border-radius:32px}
   .boxdeal-art{margin:0 auto}
   .boxdeal p{margin-inline:auto}
@@ -507,7 +507,7 @@ fieldset.field{border:0}
   .price-sticker small{font-size:.72rem}
   .price-sticker .sticker-hat{width:50px;top:-24px;left:26px}
   .hero-note{left:0;bottom:4%}
-  .hero h1{font-size:clamp(2.6rem,12vw,3.4rem)}
+  .hero h1{font-size:clamp(2.3rem,10.4vw,3.3rem)}
   .orn.hide-sm{display:none}
   body.has-items .mobile-bar{display:block}
   body.has-items .site-footer{padding-bottom:7rem}
@@ -580,6 +580,7 @@ section[id]{scroll-margin-top:80px}
 .steam span:nth-child(3){animation-delay:2s}
 @keyframes steam{0%{transform:translateY(30px) scaleY(.5) skewX(0);opacity:0}40%{opacity:.85}100%{transform:translateY(-70px) scaleY(1.1) skewX(12deg);opacity:0}}
 
+.floaters{position:absolute;inset:0;pointer-events:none;z-index:2}
 .floater{position:absolute;width:var(--w);z-index:2;pointer-events:none}
 .floater svg{width:100%;height:auto;filter:drop-shadow(0 10px 12px rgba(90,25,0,.3));animation:bob 4s ease-in-out infinite alternate}
 .floater:nth-child(2n) svg{animation-duration:5s;animation-delay:-1.5s}
