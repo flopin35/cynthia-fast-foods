@@ -399,8 +399,8 @@ tr.is-new td{background:#FFFBEA}
    MENU (keep in step with the website)
    ============================================================ */
 const CUR = "GH₵";
-const CATS = {rice:"Rice dishes", local:"Local favourites", grill:"Burgers & wraps", sides:"Sides", drinks:"Drinks", deals:"Deals", other:"Other"};
-const CAT_COLORS = {rice:"#0E5A3A", local:"#F5B72A", grill:"#E8552B", sides:"#C8205E", drinks:"#5B8DEF", deals:"#7A4A2A", other:"#B9B2A8"};
+const CATS = {rice:"Rice dishes", local:"Local favourites", grill:"Burgers & wraps", sides:"Sides", drinks:"Drinks", deals:"Deals", xmas:"Christmas", other:"Other"};
+const CAT_COLORS = {rice:"#0E5A3A", local:"#F5B72A", grill:"#E8552B", sides:"#C8205E", drinks:"#5B8DEF", deals:"#7A4A2A", xmas:"#C0262D", other:"#B9B2A8"};
 const MENU = [
   ["jollof","rice","Jollof & grilled chicken",75],["fried-rice","rice","Fried rice & chicken",70],["assorted","rice","Assorted jollof",95],
   ["waakye","local","Waakye special",60],["banku","local","Banku & grilled tilapia",120],["redred","local","Red red & plantain",45],
@@ -408,6 +408,7 @@ const MENU = [
   ["kelewele","sides","Kelewele",25],["fries","sides","Fries",25],["yam","sides","Fried yam & pepper",30],
   ["sobolo","drinks","Sobolo",15],["pineginger","drinks","Pineapple ginger",15],["soda","drinks","Chilled soda",12],["water","drinks","Bottled water",5],
   ["family-box","deals","Family box (feeds 4)",340],
+  ["xmas-feast","xmas","Christmas feast box (feeds 6)",520],["xmas-plate","xmas","Christmas plate",115],["xmas-two","xmas","Christmas date for two",210],["xmas-office","xmas","Office party pack (10 shawarmas)",560],
   ["deal-jollof","deals","Jollof meal deal",100],["deal-burger","deals","Burger meal deal",90],["deal-shawarma","deals","Shawarma for two",115],
   ["meal-addon","sides","Meal add-on: kelewele + sobolo",35,1],["bump","drinks","Sobolo (checkout deal)",10,1],["gift","sides","Kelewele (free reward)",0,1]
 ].map(([id,cat,name,price,hidden]) => ({id,cat,name,price,hidden:!!hidden}));
@@ -720,7 +721,7 @@ function insights(all, cur, prev, w){
   const bs = boosterStats(cur);
   if (bs.online >= 10 && bs.bumpRate > 0) out.push({tone:"good", ic:"🚀", t:`${Math.round(bs.bumpRate*100)}% of online orders took the checkout offer`, p:`Add-ons brought in ${money(bs.extra)} extra this period. Try a different drink in the offer to compare.`});
   // 7. slow movers
-  const sold = new Set(its.map(i => i.name)); const none = MENU.filter(m => m.cat !== "deals" && !m.hidden && !sold.has(m.name));
+  const sold = new Set(its.map(i => i.name)); const none = MENU.filter(m => m.cat !== "deals" && m.cat !== "xmas" && !m.hidden && !sold.has(m.name));
   if (none.length && cur.length >= 20) out.push({tone:"warn", ic:"🧊", t:`${none.length} dish${none.length>1?"es":""} didn't sell`, p:`${none.slice(0,3).map(m => m.name).join(", ")}${none.length>3?" and more":""}. Consider removing or promoting ${none.length>1?"them":"it"}.`});
   // 8. repeat customers
   const ph2 = {}; all.filter(o => o.phone).forEach(o => { const k = o.phone.replace(/\D/g,""); ph2[k] = (ph2[k]||0) + 1; });
@@ -825,7 +826,7 @@ function renderDrawer(){
     renderPreview();
     setTimeout(() => box.focus(), 50);
   } else {
-    const groups = ["rice","local","grill","sides","drinks","deals"];
+    const groups = [...([11, 0].includes(new Date().getMonth()) ? ["xmas"] : []), "rice","local","grill","sides","drinks","deals"];
     body.innerHTML = `<p class="help">Tap + for each item the customer bought.</p>` + groups.map(g => `<div class="walk-cat">${CATS[g]}</div><div class="walk-list">${MENU.filter(m => m.cat === g && !m.hidden).map(m => `<div class="walk-item"><div><div class="n">${esc(m.name)}</div><div class="p">${money(m.price)}</div></div><div class="step"><button data-wdec="${m.id}" aria-label="Remove one ${esc(m.name)}">−</button><output>${walk[m.id]||0}</output><button data-winc="${m.id}" aria-label="Add one ${esc(m.name)}">+</button></div></div>`).join("")}</div>`).join("") +
       `<div class="two"><div class="fld"><label for="wPay">Payment</label><select id="wPay"><option>Cash</option><option>Mobile Money</option></select></div><div class="fld"><label for="wTime">Time of sale</label><input id="wTime" type="datetime-local" value="${localDT(Date.now())}"></div></div>`;
     renderWalkFoot();
