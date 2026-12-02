@@ -43,3 +43,43 @@ Hosted on Vercel: https://cynthia-fast-foods.vercel.app (redeploys automatically
   - Bolt authenticates with the token created in the admin panel (Settings → Bolt Food), stored in Firestore `config/bolt`.
   - The original Bolt message is kept in `rawBolt` so the field mapping can be adjusted once Bolt sends real orders.
 - `menu.json` is the menu feed (also downloadable as CSV from admin Settings → Bolt Food). Regenerate it when the menu in `index.html` changes.
+
+## Live order tracking and "sold out today" (Firebase rules)
+
+Customers can follow their order on the website (Received → Cooking → On the way → Delivered).
+You move an order along from the **orders app** (tap the order) or the **admin panel** (buttons in the Orders table).
+In the orders app, the **Menu** tab lets you mark dishes as **sold out today**; they switch back on by themselves the next day.
+
+Both features need two extra rules in Firebase. Open **Firebase console → Firestore Database → Rules**,
+paste this block inside `match /databases/{database}/documents { ... }` (next to your existing `match /orders/...` block),
+then click **Publish**. Nothing in your existing rules needs to change.
+
+```
+    // Live order tracking: only the order status is stored here, never names, phones or addresses
+    match /track/{ref} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if (request.auth != null && request.auth.token.email.lower() == "daakukwaku7@gmail.com")
+        || (ref.matches("CFF-[A-Z0-9]{4,8}")
+            && request.resource.data.keys().hasOnly(["status", "mode", "createdAt", "updatedAt"])
+            && request.resource.data.status == "received"
+            && request.resource.data.mode in ["delivery", "pickup"]
+            && request.resource.data.createdAt is int
+            && request.resource.data.updatedAt is int);
+      allow update, delete: if request.auth != null && request.auth.token.email.lower() == "daakukwaku7@gmail.com";
+    }
+
+    // "Sold out today" list shown on the website
+    match /public/{doc} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.email.lower() == "daakukwaku7@gmail.com";
+    }
+```
+
+Until these rules are published, the website still takes orders normally: the tracker simply says you'll call the customer, and the sold-out switches show a short message.
+
+## Speed
+
+- `/sw.js` saves the website on the customer's phone, so repeat visits open instantly and the menu still opens without internet. It never touches `/admin`, `/app`, `/api` or `/download`.
+- The intro loading screen only shows on the first visit of a session, and is skipped when the phone has Data Saver on.
+- `site.webmanifest` lets customers add the website to their home screen.

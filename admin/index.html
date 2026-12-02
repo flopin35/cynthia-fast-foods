@@ -10,13 +10,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Gluten:wght@600;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --green:#0E5A3A; --green-deep:#083A26; --green-mist:#E7F1EA;
+  --green:#CC4A0A; --green-deep:#7C2D0B; --green-mist:#FFF1E6;
   --gold:#F5B72A; --gold-soft:#FFF1C9; --hibiscus:#C8205E; --hibiscus-soft:#FBE3EC;
-  --pepper:#E8552B; --bg:#F6F8F4; --panel:#fff; --ink:#24170F; --ink-soft:#6A5E55; --line:#E6E2DA;
+  --pepper:#E8552B; --bg:#FBF8F5; --panel:#fff; --ink:#24170F; --ink-soft:#6A5E55; --line:#E6E2DA;
   --display:"Gluten","Trebuchet MS",sans-serif; --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:20px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 body{font-family:var(--body);background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
@@ -29,7 +30,7 @@ button{cursor:pointer;border:0;background:none}
 .brand{display:flex;align-items:center;gap:.65rem;margin-right:auto}
 .brand svg{width:40px;height:40px}
 .brand b{font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1;display:block}
-.brand span{font-size:.82rem;color:var(--gold);font-weight:600}
+.brand span{font-size:.82rem;color:#FFE3A6;font-weight:600}
 .seg{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:4px}
 .seg button{padding:.5rem .95rem;border-radius:999px;font-weight:600;font-size:.9rem;color:rgba(255,255,255,.8)}
 .seg button[aria-pressed="true"]{background:#fff;color:var(--green)}
@@ -234,8 +235,16 @@ details.prov[open] summary{border-bottom:1px solid var(--line)}
 .pill.done{background:#E1F5EA;color:#167A45}
 .st-btns{display:flex;gap:.3rem;margin-top:.35rem;flex-wrap:wrap}
 .st-btns button{font-size:.78rem;font-weight:700;padding:.25rem .6rem;border-radius:8px;border:1.5px solid var(--line);background:#fff}
-.st-btns button[data-st="confirmed"]{border-color:#2BB673;color:#167A45}
-.st-btns button[data-st="cancelled"]:hover{background:#FDE7E3;color:#B5381A}
+.st-btns button[data-st^="confirmed"]{border-color:#2BB673;color:#167A45}
+.st-btns button[data-st^="cancelled"]:hover{background:#FDE7E3;color:#B5381A}
+.pill.st-received{background:var(--gold);color:var(--green-deep)}
+.pill.st-cooking{background:#FFE9D6;color:#9A3412}
+.pill.st-onway,.pill.st-ready{background:#E3EEFD;color:#1D4E9E}
+.pill.st-delivered{background:#E1F5EA;color:#167A45}
+.pill.st-cancelled{background:#FDE7E3;color:#B5381A}
+.xm-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.xm-items{margin-top:1rem;display:grid;gap:.45rem}
+.xm-items div{display:flex;justify-content:space-between;gap:1rem;font-size:.95rem;border-bottom:1px dashed var(--line);padding-bottom:.4rem}
 tr.is-new td{background:#FFFBEA}
 @media (max-width:1100px){.boosters{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:620px){.boosters{grid-template-columns:repeat(2,1fr)}}
@@ -248,7 +257,7 @@ tr.is-new td{background:#FFFBEA}
 <header class="top">
   <div class="wrap top-in">
     <div class="brand">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#F5B72A"/><circle cx="24" cy="24" r="16" fill="#fff"/><path d="M13 26c0-6 5-10 11-10s11 4 11 10c0 4-5 7-11 7s-11-3-11-7z" fill="#E0662B"/><ellipse cx="29" cy="25" rx="5" ry="3.6" fill="#A0521D" transform="rotate(-25 29 25)"/></svg>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#F26B1D"/><circle cx="24" cy="24" r="16" fill="#fff"/><path d="M13 26c0-6 5-10 11-10s11 4 11 10c0 4-5 7-11 7s-11-3-11-7z" fill="#E0662B"/><ellipse cx="29" cy="25" rx="5" ry="3.6" fill="#A0521D" transform="rotate(-25 29 25)"/></svg>
       <div><b>Cynthia</b><span>Sales dashboard</span></div>
     </div>
     <div class="seg" role="group" aria-label="Time period" id="periods">
@@ -343,6 +352,15 @@ tr.is-new td{background:#FFFBEA}
     </div>
   </section>
 
+  <section class="grid" id="xmasSec" hidden>
+    <div class="card span-12">
+      <div class="xm-head"><h2>🎄 Christmas sales</h2><span class="sub" id="xmasRange"></span></div>
+      <div class="sub">Since 1 December: Christmas specials, the XMAS15 code and the party planner orders. Not affected by the period buttons above.</div>
+      <div class="boosters" id="xmasTiles"></div>
+      <div class="xm-items" id="xmasItems"></div>
+    </div>
+  </section>
+
   <section class="grid">
     <div class="card span-12">
       <h2>Orders <span class="sub" id="ordersCount" style="font-weight:500"></span></h2>
@@ -374,7 +392,7 @@ tr.is-new td{background:#FFFBEA}
 </aside>
 <div class="login" id="login" hidden>
   <form class="login-card" id="loginForm">
-    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#F5B72A"/><circle cx="24" cy="24" r="16" fill="#fff"/><path d="M13 26c0-6 5-10 11-10s11 4 11 10c0 4-5 7-11 7s-11-3-11-7z" fill="#E0662B"/><ellipse cx="29" cy="25" rx="5" ry="3.6" fill="#A0521D" transform="rotate(-25 29 25)"/></svg>
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#F26B1D"/><circle cx="24" cy="24" r="16" fill="#fff"/><path d="M13 26c0-6 5-10 11-10s11 4 11 10c0 4-5 7-11 7s-11-3-11-7z" fill="#E0662B"/><ellipse cx="29" cy="25" rx="5" ry="3.6" fill="#A0521D" transform="rotate(-25 29 25)"/></svg>
     <h1>Admin login</h1>
     <p>Cynthia Fast Foods sales dashboard</p>
     <input type="email" id="loginEmail" placeholder="Admin email" autocomplete="username" aria-label="Admin email" required>
@@ -400,7 +418,7 @@ tr.is-new td{background:#FFFBEA}
    ============================================================ */
 const CUR = "GH₵";
 const CATS = {rice:"Rice dishes", local:"Local favourites", grill:"Burgers & wraps", sides:"Sides", drinks:"Drinks", deals:"Deals", xmas:"Christmas", other:"Other"};
-const CAT_COLORS = {rice:"#0E5A3A", local:"#F5B72A", grill:"#E8552B", sides:"#C8205E", drinks:"#5B8DEF", deals:"#7A4A2A", xmas:"#C0262D", other:"#B9B2A8"};
+const CAT_COLORS = {rice:"#CC4A0A", local:"#F5B72A", grill:"#E8552B", sides:"#C8205E", drinks:"#5B8DEF", deals:"#7A4A2A", xmas:"#C0262D", other:"#B9B2A8"};
 const MENU = [
   ["jollof","rice","Jollof & grilled chicken",75],["fried-rice","rice","Fried rice & chicken",70],["assorted","rice","Assorted jollof",95],
   ["waakye","local","Waakye special",60],["banku","local","Banku & grilled tilapia",120],["redred","local","Red red & plantain",45],
@@ -547,6 +565,7 @@ function render(){
   renderForecast(all);
   renderInsights(all, cur, prev, w);
   renderBoosters(cur);
+  renderXmas(all);
   renderTable(cur);
   renderBanners();
 }
@@ -567,7 +586,7 @@ function renderBanners(){
 const tip = $("#tip");
 function showTip(e, html){ tip.innerHTML = html; tip.classList.add("show"); const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 10); const y = Math.max(10, e.clientY - tip.offsetHeight - 12); tip.style.left = x + "px"; tip.style.top = y + "px"; }
 function hideTip(){ tip.classList.remove("show"); }
-function barChart(el, data, {height = 240, color = "#0E5A3A", highlight, fmt = v => v, labelEvery = 1, minimal = false} = {}){
+function barChart(el, data, {height = 240, color = "#CC4A0A", highlight, fmt = v => v, labelEvery = 1, minimal = false} = {}){
   el.innerHTML = "";
   if (!data.length || data.every(d => !d.value)){ el.innerHTML = `<div class="empty-chart">No orders in this period yet.</div>`; return; }
   const W = Math.max(280, el.clientWidth || 600), H = height, padL = minimal ? 4 : 52, padB = 26, padT = 10, padR = 6;
@@ -626,7 +645,7 @@ function renderTop(cur, prev){
   const max = its[0].q;
   el.innerHTML = its.map((i, k) => {
     const pv = prevMap[i.name]; const ch = pv && pv.q ? Math.round((i.q - pv.q)/pv.q*100) : null;
-    return `<div class="hrow" data-k="${k}"><span class="nm" title="${esc(i.name)}">${esc(i.name)}</span><span class="track"><span class="fill" style="width:${(i.q/max*100).toFixed(1)}%;background:${CAT_COLORS[i.cat]||"#0E5A3A"};animation-delay:${k*50}ms"></span></span><span class="num">${i.q} sold<small>${money(i.rev)}${ch !== null && period !== "all" ? ` · ${ch>=0?"+":""}${ch}%` : ""}</small></span></div>`;
+    return `<div class="hrow" data-k="${k}"><span class="nm" title="${esc(i.name)}">${esc(i.name)}</span><span class="track"><span class="fill" style="width:${(i.q/max*100).toFixed(1)}%;background:${CAT_COLORS[i.cat]||"#CC4A0A"};animation-delay:${k*50}ms"></span></span><span class="num">${i.q} sold<small>${money(i.rev)}${ch !== null && period !== "all" ? ` · ${ch>=0?"+":""}${ch}%` : ""}</small></span></div>`;
   }).join("");
   el.querySelectorAll(".hrow").forEach(r => { const i = its[+r.dataset.k]; r.addEventListener("mousemove", e => showTip(e, `<b>${esc(i.name)}</b>${i.q} sold in ${i.orders} orders<br>${money(i.rev)} income<br>${esc(CATS[i.cat]||"")}`)); r.addEventListener("mouseleave", hideTip); });
 }
@@ -636,7 +655,7 @@ function renderHours(cur){
   const cnt = hours.map(h => cur.filter(o => new Date(o.ts).getHours() === h).length);
   const mx = Math.max(...cnt);
   barChart($("#hourChart"), hours.map((h,i) => ({label: (h%12||12) + (h<12?"am":"pm"), value:cnt[i], tip:`<b>${h}:00–${h}:59</b>${cnt[i]} orders`})),
-    {height:180, color:"#C8D9CE", highlight:(d) => d.value === mx && mx > 0 ? "#0E5A3A" : false, labelEvery: 2});
+    {height:180, color:"#F6D2BB", highlight:(d) => d.value === mx && mx > 0 ? "#CC4A0A" : false, labelEvery: 2});
   const order = [1,2,3,4,5,6,0];
   const dc = order.map(d => cur.filter(o => new Date(o.ts).getDay() === d));
   const dv = dc.map(os => os.reduce((s,o)=>s+o.total,0)); const dm = Math.max(...dv);
@@ -655,7 +674,7 @@ function renderStacks(cur){
   const cat = {}; cur.forEach(o => o.items.forEach(i => { const c = i.cat || (byName(i.name)||{}).cat || "other"; cat[c] = (cat[c]||0) + i.q*i.price; }));
   stackInto($("#catStack"), $("#catLegend"), Object.keys(CATS).map(k => ({l:CATS[k], v:cat[k]||0, c:CAT_COLORS[k], tip: money(cat[k]||0)})));
   const pay = {}; cur.forEach(o => pay[o.pay] = (pay[o.pay]||0) + 1);
-  stackInto($("#payStack"), $("#payLegend"), [["Mobile Money","#F5B72A"],["Cash","#0E5A3A"],["Bolt","#34D186"]].map(([l,c]) => ({l, v:pay[l]||0, c, tip:`${pay[l]||0} orders`})));
+  stackInto($("#payStack"), $("#payLegend"), [["Mobile Money","#F5B72A"],["Cash","#CC4A0A"],["Bolt","#34D186"]].map(([l,c]) => ({l, v:pay[l]||0, c, tip:`${pay[l]||0} orders`})));
   const mode = {}; cur.forEach(o => mode[o.mode] = (mode[o.mode]||0) + 1);
   stackInto($("#modeStack"), $("#modeLegend"), [["delivery","Delivery","#E8552B"],["pickup","Pickup","#F5B72A"],["walk-in","Walk-in","#C8205E"]].map(([k,l,c]) => ({l, v:mode[k]||0, c, tip:`${mode[k]||0} orders`})));
 }
@@ -761,13 +780,38 @@ function renderBoosters(cur){
     tile("Free rewards given", b.gifts.toLocaleString(), `Free gifts on big orders`) +
     tile("Discounts given", money(b.disc), `${b.codes} welcome code${b.codes === 1 ? "" : "s"} used`);
 }
+function renderXmas(all){
+  const now = new Date(), y = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+  const from = new Date(y, 11, 1).getTime(), to = new Date(y + 1, 0, 3).getTime();
+  const list = all.filter(o => o.ts >= from && o.ts < to);
+  const inSeason = (now.getMonth() === 11) || (now.getMonth() === 0 && now.getDate() < 15);
+  $("#xmasSec").hidden = !inSeason && !list.some(o => o.items.some(i => i.cat === "xmas"));
+  if ($("#xmasSec").hidden) return;
+  const items = {}; let xq = 0, xrev = 0;
+  list.forEach(o => o.items.forEach(i => { if (i.cat === "xmas" || /^xmas-/.test(i.id)){ xq += i.q; xrev += i.q * i.price; items[i.name] = (items[i.name] || 0) + i.q; } }));
+  const coded = list.filter(o => String(o.promo).toUpperCase() === "XMAS15");
+  const codeDisc = coded.reduce((s, o) => s + (o.discount || 0), 0);
+  const income = list.reduce((s, o) => s + o.total, 0);
+  const big = list.filter(o => o.items.some(i => /^(xmas-feast|family-box|xmas-office)$/.test(i.id))).length;
+  const tile = (label, val, sub) => `<div class="bt"><div class="label">${label}</div><div class="bv">${val}</div><div class="sub">${sub}</div></div>`;
+  $("#xmasRange").textContent = `1 Dec ${y} – 2 Jan ${y + 1}`;
+  $("#xmasTiles").innerHTML =
+    tile("Income this season", money(income), `${list.length} order${list.length === 1 ? "" : "s"}`) +
+    tile("Christmas specials sold", xq.toLocaleString(), `${money(xrev)} in sales`) +
+    tile("Share of income", income ? `${Math.round(xrev / income * 100)}%` : "0%", "from Christmas specials") +
+    tile("XMAS15 code used", coded.length.toLocaleString(), `${money(codeDisc)} discount given`) +
+    tile("Group orders", big.toLocaleString(), "feast boxes, family boxes, party packs") +
+    tile("Average order", money(list.length ? income / list.length : 0), "this season");
+  const rows = Object.entries(items).sort((a, b) => b[1] - a[1]);
+  $("#xmasItems").innerHTML = rows.length ? rows.map(([n, q]) => `<div><span>${esc(n)}</span><b>${q} sold</b></div>`).join("") : `<div><span style="color:var(--ink-soft)">No Christmas specials sold yet. They're live on the website now.</span></div>`;
+}
 function renderTable(cur){
   const rows = [...cur].sort((a,b) => b.ts - a.ts);
   $("#ordersCount").textContent = rows.length ? `${rows.length} in this period${rows.length > showRows ? `, showing latest ${showRows}` : ""}` : "";
   $("#orderRows").innerHTML = rows.length ? rows.slice(0, showRows).map(o => {
     const d = new Date(o.ts);
     return `<tr class="${o.status === "new" ? "is-new" : ""}"><td style="white-space:nowrap">${d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}<br><span style="color:var(--ink-soft);font-size:.84rem">${d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}</span></td>
-      <td><span class="pill ${o.source === "walk-in" ? "walk" : o.source === "website" ? "web" : o.source === "bolt" ? "bolt" : "wa"}">${esc(o.ref)}</span>${o.source === "website" || o.source === "bolt" ? `<br><span class="pill ${o.status === "new" ? "new" : "done"}" style="margin-top:.3rem">${o.status === "new" ? (o.source === "bolt" ? "New from Bolt" : "New from website") : "Confirmed"}</span>${o.status === "new" && canWrite && !demo ? `<div class="st-btns"><button data-st="confirmed" data-sid="${esc(o.id)}">Confirm</button><button data-st="cancelled" data-sid="${esc(o.id)}">Cancel</button></div>` : ""}` : ""}</td>
+      <td><span class="pill ${o.source === "walk-in" ? "walk" : o.source === "website" ? "web" : o.source === "bolt" ? "bolt" : "wa"}">${esc(o.ref)}</span>${o.source === "website" || o.source === "bolt" ? `<br><span class="pill st-${stageOf(o)}" style="margin-top:.3rem">${o.status === "new" ? (o.source === "bolt" ? "New from Bolt" : "New from website") : o.status === "cancelled" ? "Cancelled" : STAGE_LABEL[stageOf(o)]}</span>${canWrite && !demo && nextSteps(o).length ? `<div class="st-btns">${nextSteps(o).map(([v, l]) => `<button data-st="${v}" data-sid="${esc(o.id)}" data-mode="${esc(o.mode)}">${l}</button>`).join("")}</div>` : ""}` : ""}</td>
       <td>${esc(o.customer || "—")}${o.phone ? `<br><span style="color:var(--ink-soft);font-size:.84rem">${esc(o.phone)}</span>` : ""}${o.address ? `<br><span style="color:var(--ink-soft);font-size:.84rem">${esc(o.address)}</span>` : ""}${o.notes ? `<br><span style="font-size:.84rem">Note: ${esc(o.notes)}</span>` : ""}</td>
       <td class="items">${o.items.map(i => `${i.q} × ${esc(i.name)}`).join("<br>")}</td>
       <td>${esc(o.mode === "walk-in" ? "Walk-in" : o.mode === "pickup" ? "Pickup" : "Delivery")}</td>
@@ -1074,6 +1118,7 @@ function renderSettings(){
     <div class="status" id="importStatus" hidden><i></i><span></span></div>
   </section>`;
   if (apiMode){ $("#sBody").insertAdjacentHTML("afterbegin", `<section class="set-sec" id="boltSec"><h3>Bolt Food</h3><p class="help">Loading…</p></section>`); renderBoltSection(); }
+  $("#sBody").insertAdjacentHTML("beforeend", `<section class="set-sec"><h3>New order sound</h3><p class="help">Play a short chime when a new website or Bolt order arrives while this page is open.</p><button class="btn btn-line btn-sm" id="soundToggle">${soundOn ? "Sound is on · turn off" : "Sound is off · turn on"}</button></section>`);
   if (apiMode) $("#sBody").insertAdjacentHTML("beforeend", `<section class="set-sec"><h3>Admin login</h3><p class="help">You're logged in on this device. Orders are also kept on this device so the dashboard keeps working offline. Log out on shared or borrowed devices.</p><button class="btn btn-line btn-sm" id="logoutBtn">Log out</button></section>`);
 
   $("#sBody").querySelectorAll('input[name="prov"]').forEach(r => r.addEventListener("change", () => {
@@ -1198,11 +1243,13 @@ document.addEventListener("click", async e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.st && t.dataset.sid){
     t.disabled = true;
-    fb.fs.updateDoc(fb.fs.doc(fb.db, "orders", t.dataset.sid), {status: t.dataset.st, savedAt: Date.now()}).catch(e => toast(fbErr(e, "Couldn't update the order.")));
-    toast(t.dataset.st === "confirmed" ? "Order confirmed" : "Order cancelled");
+    const [status, stage] = t.dataset.st.split(":");
+    setStage(t.dataset.sid, status, stage, t.dataset.mode).catch(e => toast(fbErr(e, "Couldn't update the order.")));
+    toast(stage === "cancelled" ? "Order cancelled" : `Order marked: ${STAGE_LABEL[stage]}`);
     return;
   }
   if (t.id === "logoutBtn"){ closeSettings(); logout(); return; }
+  if (t.id === "soundToggle"){ soundOn = !soundOn; ls.set("cff-admin-sound", soundOn); t.textContent = soundOn ? "Sound is on · turn off" : "Sound is off · turn on"; if (soundOn) chime(); return; }
   if (t.id === "settingsBtn") openSettings();
   else if (t.id === "closeSettings") closeSettings();
   else if (t.dataset.act && t.dataset.p) handleAiAction(t);
@@ -1293,6 +1340,38 @@ document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (
 $("#chatForm").addEventListener("submit", e => { e.preventDefault(); ask($("#chatInput").value); });
 let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(render, 150); }).observe(document.querySelector("main"));
 
+/* New-order sound (turn on/off in Settings) */
+let soundOn = ls.get("cff-admin-sound", true), actx = null;
+function chime(){
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    [[0, 784], [.16, 988], [.32, 1319]].forEach(([t, f]) => { const o = actx.createOscillator(), g = actx.createGain(); o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(.0001, actx.currentTime + t); g.gain.exponentialRampToValueAtTime(.28, actx.currentTime + t + .02); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + t + .3); o.connect(g).connect(actx.destination); o.start(actx.currentTime + t); o.stop(actx.currentTime + t + .32); });
+  } catch(e){}
+}
+document.addEventListener("pointerdown", () => { if (!actx && soundOn){ try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} } }, {once:true});
+
+/* ============================================================
+   ORDER STAGES (customers see these live on the website)
+   ============================================================ */
+const STAGE_LABEL = {received:"New", cooking:"Cooking", onway:"On the way", ready:"Ready for pickup", delivered:"Delivered"};
+function stageOf(o){ if (o.status === "cancelled") return "cancelled"; if (o.status === "new") return "received"; return o.stage || (Date.now() - o.ts < 6 * 3600e3 ? "cooking" : "delivered"); }
+function nextSteps(o){
+  const st = stageOf(o), pick = o.mode === "pickup";
+  if (st === "received") return [["confirmed:cooking", "Confirm & cook"], ["cancelled:cancelled", "Cancel"]];
+  if (st === "cooking") return [[pick ? "confirmed:ready" : "confirmed:onway", pick ? "Ready for pickup" : "Out for delivery"]];
+  if (st === "onway" || st === "ready") return [["confirmed:delivered", pick ? "Collected" : "Delivered"]];
+  return [];
+}
+let trackWarned = false;
+async function setStage(id, status, stage, mode){
+  const now = Date.now();
+  await fb.fs.updateDoc(fb.fs.doc(fb.db, "orders", id), {status, stage, savedAt: now});
+  // Public tracking doc: status only, no customer details
+  fb.fs.setDoc(fb.fs.doc(fb.db, "track", id), {status: stage, mode: mode === "pickup" ? "pickup" : "delivery", updatedAt: now}, {merge: true})
+    .catch(() => { if (!trackWarned){ trackWarned = true; toast("Order updated. Customers will see live tracking once the new Firebase rules are published (see README)."); } });
+}
+
 /* ============================================================
    CONNECT TO SAVED ORDERS
    ============================================================ */
@@ -1303,7 +1382,7 @@ function normalise(snap){
   return {id:snap.id, ref:String(d.ref || snap.id), ts:+d.ts || 0, items, subtotal:+d.subtotal || 0, fee:+d.fee || 0, total:+d.total || 0,
     mode:["delivery","pickup","walk-in"].includes(d.mode) ? d.mode : "delivery", pay: d.pay === "Cash" ? "Cash" : d.pay === "Bolt" ? "Bolt" : "Mobile Money",
     source:String(d.source||""), customer:String(d.customer||""), phone:String(d.phone||""), discount:+d.discount || 0, promo:String(d.promo||"").slice(0,30),
-    status: ["new","confirmed","cancelled"].includes(d.status) ? d.status : "confirmed", address:String(d.address||"").slice(0,160), notes:String(d.notes||"").slice(0,300)};
+    status: ["new","confirmed","cancelled"].includes(d.status) ? d.status : "confirmed", stage: ["cooking","onway","ready","delivered"].includes(d.stage) ? d.stage : "", address:String(d.address||"").slice(0,160), notes:String(d.notes||"").slice(0,300)};
 }
 function loadLocal(){
   const all = ls.get("cff-orders", {});
@@ -1349,6 +1428,7 @@ function startLive(){
     const list = snap.docs.map(normalise).filter(o => o.ts > 0);
     if (knownIds){
       const fresh = list.filter(o => !knownIds.has(o.id) && (o.source === "website" || o.source === "bolt") && o.status === "new");
+      if (fresh.length) chime();
       if (fresh.length) toast(fresh.length === 1 ? `🔔 New ${fresh[0].source === "bolt" ? "Bolt" : "website"} order ${fresh[0].ref} (${money(fresh[0].total)})` : `🔔 ${fresh.length} new orders`);
     }
     knownIds = new Set(list.map(o => o.id));

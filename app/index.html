@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cynthia Orders</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0E5A3A">
+<meta name="theme-color" content="#CC4A0A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Gluten:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --green:#0E5A3A; --green-deep:#083A26; --mist:#E7F1EA; --gold:#F5B72A; --gold-soft:#FFF1C9;
+  --green:#CC4A0A; --green-deep:#7C2D0B; --mist:#FFF1E6; --gold:#F5B72A; --gold-soft:#FFF1C9;
   --hib:#C8205E; --pepper:#E8552B; --bg:#F5F6F2; --ink:#24170F; --soft:#6A5E55; --line:#E6E2DA;
   --display:"Gluten","Trebuchet MS",sans-serif; --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --top:env(safe-area-inset-top,0px); --bot:env(safe-area-inset-bottom,0px);
@@ -37,7 +37,7 @@ a{color:inherit}
 .top-row{display:flex;align-items:center;gap:.7rem}
 .top svg.logo{width:36px;height:36px;flex:none}
 .top h1{font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1;flex:1}
-.top h1 small{display:block;font-family:var(--body);font-weight:600;font-size:.75rem;color:var(--gold);margin-top:.2rem}
+.top h1 small{display:block;font-family:var(--body);font-weight:600;font-size:.75rem;color:#FFE3A6;margin-top:.2rem}
 .net{display:flex;align-items:center;gap:.35rem;font-size:.75rem;font-weight:600;background:rgba(255,255,255,.12);padding:.3rem .6rem;border-radius:999px;white-space:nowrap}
 .net i{width:8px;height:8px;border-radius:50%;background:#2BB673}
 .net.off i{background:var(--gold)}
@@ -93,7 +93,7 @@ main{padding:1rem 1rem calc(5.5rem + var(--bot))}
 .more{display:block;margin:1rem auto 0;padding:.7rem 1.3rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600}
 
 /* Bottom nav */
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;padding:.4rem .5rem calc(.4rem + var(--bot))}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1fr;padding:.4rem .5rem calc(.4rem + var(--bot))}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.4rem;border-radius:12px;font-size:.78rem;font-weight:700;color:var(--soft);position:relative}
 .nav button svg{width:24px;height:24px}
 .nav button[aria-selected="true"]{color:var(--green);background:var(--mist)}
@@ -143,6 +143,24 @@ main{padding:1rem 1rem calc(5.5rem + var(--bot))}
 .install b{display:block}
 .install button{background:var(--gold);color:var(--green-deep);font-weight:700;border-radius:10px;padding:.55rem .8rem;white-space:nowrap}
 .loading{text-align:center;color:var(--soft);padding:3rem 1rem}
+.tag.cook{background:#FFE9D6;color:#9A3412}
+.tag.way{background:#E3EEFD;color:#1D4E9E}
+.stage-btns{display:grid;gap:.5rem;margin:.2rem 0 .8rem}
+.stage-btns .btn{padding:1rem;font-size:1.05rem}
+.stage-btns .btn.ghost{background:#fff;color:#B5381A;border:1.5px solid #F2C9C0}
+.m-note{background:#fff;border:1px solid var(--line);border-radius:16px;padding:.8rem 1rem;font-size:.9rem;color:var(--soft);margin-bottom:.8rem}
+.m-note b{color:var(--ink)}
+.m-note.bad{border-color:#F2C9C0;color:#B5381A}
+.m-group{margin:1rem .2rem .45rem;font-size:.82rem;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.m-item{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.75rem .9rem;margin-bottom:.45rem;width:100%;text-align:left}
+.m-item b{display:block;font-size:.98rem;line-height:1.25}
+.m-item small{color:var(--soft);font-size:.82rem}
+.m-item.out{background:#FBF6F2}
+.m-item.out b{color:var(--soft);text-decoration:line-through}
+.sw{flex:none;width:52px;height:30px;border-radius:15px;background:#2BB673;position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:25px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .2s}
+.m-item.out .sw{background:#CFC8BF}
+.m-item.out .sw::after{left:3px}
 @media (min-width:700px){ main{max-width:640px;margin:0 auto} .top-in{max-width:640px;margin:0 auto} .sheet{max-width:600px;margin:0 auto} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -152,7 +170,7 @@ main{padding:1rem 1rem calc(5.5rem + var(--bot))}
 <!-- Login -->
 <section class="login" id="loginView" hidden>
   <form id="loginForm">
-    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#F5B72A"/><circle cx="24" cy="24" r="16" fill="#fff"/><path d="M13 26c0-6 5-10 11-10s11 4 11 10c0 4-5 7-11 7s-11-3-11-7z" fill="#E0662B"/><ellipse cx="29" cy="25" rx="5" ry="3.6" fill="#A0521D" transform="rotate(-25 29 25)"/></svg>
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#F26B1D"/><circle cx="24" cy="24" r="16" fill="#fff"/><path d="M13 26c0-6 5-10 11-10s11 4 11 10c0 4-5 7-11 7s-11-3-11-7z" fill="#E0662B"/><ellipse cx="29" cy="25" rx="5" ry="3.6" fill="#A0521D" transform="rotate(-25 29 25)"/></svg>
     <h1>Cynthia Orders</h1>
     <p>Log in to see your orders</p>
     <input type="email" id="email" placeholder="Email" autocomplete="username" required aria-label="Email">
@@ -167,7 +185,7 @@ main{padding:1rem 1rem calc(5.5rem + var(--bot))}
   <header class="top">
     <div class="top-in">
       <div class="top-row">
-        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#F5B72A"/><circle cx="24" cy="24" r="16" fill="#fff"/><path d="M13 26c0-6 5-10 11-10s11 4 11 10c0 4-5 7-11 7s-11-3-11-7z" fill="#E0662B"/><ellipse cx="29" cy="25" rx="5" ry="3.6" fill="#A0521D" transform="rotate(-25 29 25)"/></svg>
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#F26B1D"/><circle cx="24" cy="24" r="16" fill="#fff"/><path d="M13 26c0-6 5-10 11-10s11 4 11 10c0 4-5 7-11 7s-11-3-11-7z" fill="#E0662B"/><ellipse cx="29" cy="25" rx="5" ry="3.6" fill="#A0521D" transform="rotate(-25 29 25)"/></svg>
         <h1>Cynthia<small id="viewName">Orders</small></h1>
         <span class="net" id="net"><i></i><span>Live</span></span>
         <button class="icon-btn" id="menuBtn" aria-label="Menu" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
@@ -210,12 +228,17 @@ main{padding:1rem 1rem calc(5.5rem + var(--bot))}
       <div id="histList"></div>
       <button class="more" id="moreBtn" hidden>Show more</button>
     </section>
+    <section id="menuTab" hidden>
+      <div class="m-note" id="menuNote">Tap a dish to mark it <b>sold out today</b>. Customers can't order it on the website until you switch it back on. Everything switches back on by itself tomorrow.</div>
+      <div id="menuList"></div>
+    </section>
     <div class="loading" id="loading">Loading orders…</div>
   </main>
 
   <nav class="nav" role="tablist" aria-label="Sections">
     <button role="tab" aria-selected="true" data-tab="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l1 4H5z"/><path d="M5 7h14v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M9 12h6M9 16h4"/></svg>Orders<span class="badge" id="navBadge" hidden>0</span></button>
     <button role="tab" aria-selected="false" data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>History</button>
+    <button role="tab" aria-selected="false" data-tab="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M12 3v4M8 5v2M16 5v2"/><path d="M3 21h18"/></svg>Menu<span class="badge" id="soldBadge" hidden>0</span></button>
   </nav>
 </div>
 
@@ -253,7 +276,7 @@ function norm(id, d){
     discounts: Array.isArray(d.discounts) ? d.discounts.map(x => ({label:String(x.label||""), amount:+x.amount||0})) : [],
     mode: ["delivery","pickup","walk-in"].includes(d.mode) ? d.mode : "delivery", pay: d.pay === "Cash" ? "Cash" : d.pay === "Bolt" ? "Bolt" : "Mobile Money",
     customer:String(d.customer||""), phone:String(d.phone||""), address:String(d.address||""), notes:String(d.notes||""),
-    source:String(d.source||""), status:["new","confirmed","cancelled"].includes(d.status) ? d.status : "confirmed"};
+    source:String(d.source||""), status:["new","confirmed","cancelled"].includes(d.status) ? d.status : "confirmed", stage:["cooking","onway","ready","delivered"].includes(d.stage) ? d.stage : ""};
 }
 const sod = (t = Date.now()) => { const d = new Date(t); d.setHours(0,0,0,0); return d.getTime(); };
 function ago(ts){
@@ -268,6 +291,9 @@ function dayLabel(t){
   return new Date(t).toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short"});
 }
 const modeLabel = m => m === "walk-in" ? "Walk-in" : m === "pickup" ? "Pickup" : "Delivery";
+const STAGE = {cooking:["cook","Cooking"], onway:["way","On the way"], ready:["way","Ready for pickup"], delivered:["ok","Delivered"]};
+const stageOf = o => o.status === "cancelled" ? "cancelled" : o.status === "new" ? "received" : (o.stage || ((o.source === "website" || o.source === "bolt") && Date.now() - o.ts < 6 * 3600e3 ? "cooking" : "delivered"));
+const stTagO = o => { const st = stageOf(o); return st === "received" ? `<span class="tag new">New</span>` : st === "cancelled" ? `<span class="tag no">Cancelled</span>` : `<span class="tag ${STAGE[st][0]}">${o.mode === "pickup" && st === "delivered" ? "Collected" : STAGE[st][1]}</span>`; };
 const stTag = s => s === "new" ? `<span class="tag new">New</span>` : s === "cancelled" ? `<span class="tag no">Cancelled</span>` : `<span class="tag ok">Confirmed</span>`;
 
 /* ---------- Render ---------- */
@@ -277,7 +303,7 @@ function card(o){
     <div class="card-top"><span class="ref">${esc(o.ref)}</span><span class="ago">${ago(o.ts)}</span></div>
     <div class="cust">${esc(who)}</div>
     <div class="items">${o.items.map(i => `${i.q}× ${esc(i.name)}`).join(", ")}</div>
-    <div class="card-bot"><div class="tags">${stTag(o.status)}<span class="tag ${o.mode === "walk-in" ? "walk" : ""}">${modeLabel(o.mode)}</span>${o.source === "bolt" ? `<span class="tag bolt">Bolt</span>` : `<span class="tag ${o.pay === "Cash" ? "" : "mm"}">${o.pay === "Cash" ? "Cash" : "MoMo"}</span>`}</div><span class="amt">${money(o.total)}</span></div>
+    <div class="card-bot"><div class="tags">${stTagO(o)}<span class="tag ${o.mode === "walk-in" ? "walk" : ""}">${modeLabel(o.mode)}</span>${o.source === "bolt" ? `<span class="tag bolt">Bolt</span>` : `<span class="tag ${o.pay === "Cash" ? "" : "mm"}">${o.pay === "Cash" ? "Cash" : "MoMo"}</span>`}</div><span class="amt">${money(o.total)}</span></div>
   </button>`;
 }
 const emptyBox = (t, s) => `<div class="empty"><b>${t}</b>${s}</div>`;
@@ -319,13 +345,14 @@ function renderHistory(){
 
 /* ---------- Order detail ---------- */
 function intlPhone(p){ const d = String(p).replace(/\D/g, ""); return d.startsWith("0") ? "233" + d.slice(1) : d; }
-function openOrder(id){
+function openOrder(id, keep){
   const o = orders.find(x => x.id === id); if (!o) return;
   const d = new Date(o.ts);
   $("#sheet").innerHTML = `<div class="grab"></div>
     <h3 id="sheetTitle">${esc(o.customer || (o.mode === "walk-in" ? "Walk-in customer" : "Customer"))}</h3>
     <div class="meta">${esc(o.ref)} · ${d.toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short"})}, ${d.toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"})}</div>
-    <div class="tags" style="margin-bottom:.9rem">${stTag(o.status)}<span class="tag">${modeLabel(o.mode)}</span><span class="tag ${o.pay === "Cash" ? "" : "mm"}">${esc(o.pay)}</span>${o.source === "website" ? `<span class="tag">Website</span>` : o.source === "bolt" ? `<span class="tag bolt">Bolt</span>` : ""}</div>
+    <div class="tags" style="margin-bottom:.9rem">${stTagO(o)}<span class="tag">${modeLabel(o.mode)}</span><span class="tag ${o.pay === "Cash" ? "" : "mm"}">${esc(o.pay)}</span>${o.source === "website" ? `<span class="tag">Website</span>` : o.source === "bolt" ? `<span class="tag bolt">Bolt</span>` : ""}</div>
+    ${stageButtons(o)}
     ${o.phone ? `<div class="actions">
       <a class="act call" href="tel:${esc(o.phone.replace(/[^\d+]/g, ""))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
       <a class="act wa" href="https://wa.me/${intlPhone(o.phone)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>WhatsApp</a>
@@ -343,9 +370,70 @@ function openOrder(id){
       <div class="row tot"><span>Total (${esc(o.pay === "Bolt" ? "paid on Bolt" : o.pay)})</span><span>${money(o.total)}</span></div>
     </div>
     <button class="btn" id="closeSheet" style="margin-top:.4rem">Close</button>`;
+  if (keep) return;
   $("#sheet").classList.add("open"); $("#scrim").classList.add("open");
   history.pushState({sheet:1}, "");
 }
+/* ---------- Stages: customers see these live on the website ---------- */
+function stageButtons(o){
+  if (o.mode === "walk-in") return "";
+  const st = stageOf(o), pick = o.mode === "pickup", b = (v, l, cls = "") => `<button class="btn ${cls}" data-stage="${v}" data-oid="${esc(o.id)}">${l}</button>`;
+  if (st === "received") return `<div class="stage-btns">${b("confirmed:cooking", "✓ Confirm & start cooking")}${b("cancelled:cancelled", "Cancel order", "ghost")}</div>`;
+  if (st === "cooking") return `<div class="stage-btns">${b(pick ? "confirmed:ready" : "confirmed:onway", pick ? "🛍️ Ready for pickup" : "🛵 Out for delivery")}</div>`;
+  if (st === "onway" || st === "ready") return `<div class="stage-btns">${b("confirmed:delivered", pick ? "✓ Collected" : "✓ Delivered")}</div>`;
+  return "";
+}
+async function setStage(id, val){
+  const [status, stage] = val.split(":"), o = orders.find(x => x.id === id), now = Date.now();
+  try {
+    await fb.f.updateDoc(fb.f.doc(fb.db, "orders", id), {status, stage, savedAt: now});
+    fb.f.setDoc(fb.f.doc(fb.db, "track", id), {status: stage, mode: o && o.mode === "pickup" ? "pickup" : "delivery", updatedAt: now}, {merge: true}).catch(() => {});
+    if (o){ o.status = status; o.stage = stage; }
+    openOrder(id, true); render();
+  } catch(e){ $("#alertText").textContent = "Couldn't update this order. Check your internet and try again."; alertId = null; $("#alert").classList.add("show"); setTimeout(() => $("#alert").classList.remove("show"), 5000); openOrder(id, true); }
+}
+
+/* ---------- Menu: sold out today ---------- */
+let MENU = [], soldDoc = {soldOut:[], day:""}, menuErr = "";
+const today = () => new Date().toISOString().slice(0, 10);
+const soldNow = () => soldDoc.day === today() ? soldDoc.soldOut : [];
+const XMAS_ITEMS = [["xmas-feast","Christmas","Christmas feast box (feeds 6)"],["xmas-plate","Christmas","Christmas plate"],["xmas-two","Christmas","Christmas date for two"],["xmas-office","Christmas","Office party pack (10 shawarmas)"]];
+async function loadMenu(){
+  try {
+    const m = await fetch("/menu.json", {cache:"no-store"}).then(r => r.json());
+    MENU = m.items.map(i => ({id:i.id, cat:i.category || "Menu", name:i.name}));
+  } catch(e){ MENU = []; }
+  const mo = new Date().getMonth();
+  if (mo === 11 || mo === 0) MENU = [...XMAS_ITEMS.map(([id, cat, name]) => ({id, cat, name})), ...MENU];
+  renderMenuTab();
+}
+function renderMenuTab(){
+  const sold = new Set(soldNow());
+  $("#soldBadge").hidden = !sold.size; $("#soldBadge").textContent = sold.size;
+  if (menuErr){ $("#menuNote").className = "m-note bad"; $("#menuNote").innerHTML = menuErr; }
+  if (!MENU.length){ $("#menuList").innerHTML = emptyBox("Menu not loaded", "Check your internet connection and reopen the app."); return; }
+  let last = "", html = "";
+  MENU.forEach(i => {
+    if (i.cat !== last){ html += `<div class="m-group">${esc(i.cat)}</div>`; last = i.cat; }
+    const out = sold.has(i.id);
+    html += `<button class="m-item ${out ? "out" : ""}" data-sold="${esc(i.id)}" role="switch" aria-checked="${!out}"><span><b>${esc(i.name)}</b><small>${out ? "Sold out today" : "Available"}</small></span><span class="sw" aria-hidden="true"></span></button>`;
+  });
+  $("#menuList").innerHTML = html;
+}
+async function toggleSold(id){
+  const list = new Set(soldNow());
+  list.has(id) ? list.delete(id) : list.add(id);
+  const next = {soldOut:[...list], day: today(), updatedAt: Date.now()};
+  soldDoc = next; renderMenuTab();
+  try { await fb.f.setDoc(fb.f.doc(fb.db, "public", "menu"), next); menuErr = ""; }
+  catch(e){ menuErr = "Couldn't save. If this keeps happening, the new Firebase rules haven't been published yet (see the README on GitHub)."; renderMenuTab(); }
+}
+let unsubMenu = null;
+function watchMenu(){
+  unsubMenu = fb.f.onSnapshot(fb.f.doc(fb.db, "public", "menu"), d => { const v = d.data() || {}; soldDoc = {soldOut: Array.isArray(v.soldOut) ? v.soldOut : [], day: String(v.day || "")}; renderMenuTab(); },
+    () => { menuErr = "Sold-out switches need the new Firebase rules. Ask whoever set up your Firebase, or see the README on GitHub."; renderMenuTab(); });
+}
+
 function closeSheet(fromPop){ if (!$("#sheet").classList.contains("open")) return; $("#sheet").classList.remove("open"); $("#scrim").classList.remove("open"); if (!fromPop && history.state && history.state.sheet) history.back(); }
 window.addEventListener("popstate", () => closeSheet(true));
 
@@ -378,6 +466,7 @@ async function loadFb(){
 function showLogin(msg){ $("#appView").hidden = true; $("#loginView").hidden = false; $("#loginMsg").innerHTML = msg || ""; }
 function startLive(user){
   $("#loginView").hidden = true; $("#appView").hidden = false; $("#who").textContent = user.email || "";
+  loadMenu(); watchMenu();
   $("#loading").hidden = false;
   unsub = fb.f.onSnapshot(fb.f.collection(fb.db, "orders"), {includeMetadataChanges:true}, snap => {
     $("#loading").hidden = true;
@@ -393,13 +482,15 @@ function startLive(user){
     else $("#loading").hidden = false, $("#loading").textContent = "Lost connection. Orders will update when you're back online.";
   });
 }
-function stopLive(){ if (unsub){ unsub(); unsub = null; } orders = []; known = null; }
+function stopLive(){ if (unsub){ unsub(); unsub = null; } if (unsubMenu){ unsubMenu(); unsubMenu = null; } orders = []; known = null; }
 
 /* ---------- Events ---------- */
 document.addEventListener("click", e => {
   const c = e.target.closest(".card"); if (c){ openOrder(c.dataset.id); return; }
   const t = e.target.closest("button"); if (!t) { if (!e.target.closest("#menu") && !$("#menu").hidden) $("#menu").hidden = true; return; }
-  if (t.dataset.tab){ tab = t.dataset.tab; document.querySelectorAll(".nav button").forEach(b => b.setAttribute("aria-selected", b === t)); $("#ordersTab").hidden = tab !== "orders"; $("#historyTab").hidden = tab !== "history"; $("#viewName").textContent = tab === "orders" ? "Orders" : "Order history"; window.scrollTo(0, 0); }
+  if (t.dataset.stage){ t.disabled = true; setStage(t.dataset.oid, t.dataset.stage); return; }
+  if (t.dataset.sold){ toggleSold(t.dataset.sold); return; }
+  if (t.dataset.tab){ tab = t.dataset.tab; document.querySelectorAll(".nav button").forEach(b => b.setAttribute("aria-selected", b === t)); $("#ordersTab").hidden = tab !== "orders"; $("#historyTab").hidden = tab !== "history"; $("#menuTab").hidden = tab !== "menu"; $("#viewName").textContent = tab === "orders" ? "Orders" : tab === "menu" ? "Menu" : "Order history"; window.scrollTo(0, 0); }
   else if (t.dataset.range){ range = t.dataset.range; shown = 60; document.querySelectorAll("#rangeChips .chip").forEach(b => b.setAttribute("aria-pressed", b === t)); renderHistory(); }
   else if (t.dataset.status){ status = t.dataset.status; shown = 60; document.querySelectorAll("#statusChips .chip").forEach(b => b.setAttribute("aria-pressed", b === t)); renderHistory(); }
   else if (t.id === "moreBtn"){ shown += 60; renderHistory(); }

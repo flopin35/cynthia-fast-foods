@@ -39,9 +39,14 @@
   "hasMenu": "https://cynthia-fast-foods.vercel.app/#menu"
 }
 </script>
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gluten:wght@500;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://firestore.googleapis.com">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Gluten:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Gluten:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Gluten:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --orange:#F26B1D;
@@ -566,6 +571,42 @@ fieldset.field{border:0}
 .xmas .drawer-head::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.2) 0 1.5px,transparent 2px) 0 0/22px 22px;pointer-events:none}
 .burst{position:fixed;z-index:96;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px}
 
+/* Live order tracking */
+.track{margin:1rem 0 .4rem;text-align:left;background:var(--orange-50);border:1.5px solid var(--orange-200);border-radius:20px;padding:1.1rem 1.2rem}
+.track-steps{list-style:none;display:grid;gap:0;position:relative}
+.track-steps li{display:grid;grid-template-columns:30px 1fr;gap:.8rem;align-items:start;position:relative;padding-bottom:1.05rem;color:var(--ink-soft)}
+.track-steps li:last-child{padding-bottom:0}
+.track-steps li::before{content:"";position:absolute;left:14px;top:28px;bottom:-2px;width:2.5px;background:var(--line);border-radius:2px}
+.track-steps li:last-child::before{display:none}
+.track-steps li.past::before{background:var(--orange)}
+.track-steps .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2.5px solid var(--line);font-size:.9rem;position:relative;z-index:1}
+.track-steps li.past .dot{background:var(--orange);border-color:var(--orange);color:#fff}
+.track-steps li.now .dot{background:#fff;border-color:var(--orange-btn);box-shadow:0 0 0 5px rgba(242,107,29,.18);animation:pulseO 1.8s ease-in-out infinite}
+@keyframes pulseO{50%{box-shadow:0 0 0 9px rgba(242,107,29,.06)}}
+.track-steps b{display:block;color:var(--ink);font-size:1rem;line-height:1.3;padding-top:.2rem}
+.track-steps li:not(.past):not(.now) b{color:var(--ink-soft);font-weight:600}
+.track-steps small{font-size:.84rem}
+.track-note{font-size:.86rem;color:var(--ink-soft);margin-top:.9rem;display:flex;gap:.45rem;align-items:center}
+.track-note i{width:8px;height:8px;border-radius:50%;background:#22A06B;flex:none;animation:pulse 2s ease-in-out infinite}
+.track-note.off i{background:var(--line);animation:none}
+.track.cancelled{background:var(--red-soft);border-color:#F3C2C4}
+.track-card{text-align:left;max-width:420px;position:relative}
+.track-card h3{font-size:1.7rem}
+.track-card .ref{display:inline-block;background:var(--orange-100);color:var(--orange-deep);font-weight:700;padding:.3rem .85rem;border-radius:var(--r-pill);margin:.5rem 0 .2rem}
+.track-card .act-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1rem}
+.track-pill{position:fixed;left:1rem;bottom:1rem;z-index:52;display:flex;align-items:center;gap:.7rem;background:#fff;color:var(--ink);border:1.5px solid var(--orange-200);border-radius:var(--r-pill);padding:.6rem 1.1rem .6rem .8rem;box-shadow:0 12px 30px rgba(31,20,16,.16);text-align:left;animation:upIn .45s cubic-bezier(.34,1.56,.64,1) both}
+.track-pill[hidden]{display:none}
+.track-pill b{display:block;font-size:.92rem;line-height:1.2}
+.track-pill small{display:block;font-size:.8rem;color:var(--orange-btn);font-weight:700}
+.tp-dot{width:12px;height:12px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(242,107,29,.2);animation:pulseO 1.8s ease-in-out infinite;flex:none}
+.track-pill.final .tp-dot{background:#22A06B;box-shadow:0 0 0 4px rgba(34,160,107,.2);animation:none}
+@media (max-width:760px){ body.has-items .track-pill{bottom:5.8rem} .track-pill{left:.75rem} }
+
+/* Sold out */
+.dish.sold-out .dish-art{filter:grayscale(.85);opacity:.6}
+.dish.sold-out h3,.dish.sold-out .price{opacity:.6}
+.sold-tag{display:inline-flex;align-items:center;font-weight:700;font-size:.88rem;color:var(--ink-soft);background:#F4EFEA;border-radius:var(--r-pill);padding:.55rem 1rem;white-space:nowrap}
+
 /* Responsive */
 @media (max-width:960px){
   .hero-grid{grid-template-columns:1fr;padding:3rem 0 4rem;gap:2rem}
@@ -738,6 +779,7 @@ section[id]{scroll-margin-top:80px}
 <body>
 
 <div class="loader" id="loader" aria-hidden="true"><div class="loader-inner"><div class="loader-plate"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#fff"/><circle cx="24" cy="24" r="16" fill="#FFF3E8"/><path d="M13 26c0-6 5-10 11-10s11 4 11 10c0 4-5 7-11 7s-11-3-11-7z" fill="#E0662B"/><ellipse cx="29" cy="25" rx="5" ry="3.6" fill="#A0521D" transform="rotate(-25 29 25)"/><ellipse cx="18" cy="24" rx="2.4" ry="1.6" fill="#F5B72A"/></svg></div><div class="loader-word"><span style="--i:0">C</span><span style="--i:1">y</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">h</span><span style="--i:5">i</span><span style="--i:6">a</span></div><div class="loader-sub">Fast Foods</div><div class="loader-bar"><i></i></div></div></div>
+<script>try{var c=navigator.connection;if(sessionStorage.getItem("cff-seen")||(c&&c.saveData)){document.getElementById("loader").remove();document.documentElement.classList.add("fast")}sessionStorage.setItem("cff-seen","1")}catch(e){}</script>
 <div class="progress-bar" id="progressBar"></div>
 <a class="skip" href="#menu">Skip to menu</a>
 
@@ -992,6 +1034,15 @@ section[id]{scroll-margin-top:80px}
   <p id="wText"></p>
   <button class="btn btn-orange btn-sm" id="wApply">Apply to my order</button>
 </div>
+<button class="track-pill" id="trackPill" type="button" hidden><span class="tp-dot"></span><span><b id="tpTitle">Track your order</b><small id="tpSub"></small></span></button>
+<div class="upsell" id="trackPop" role="dialog" aria-modal="true" aria-labelledby="trackTitle" hidden>
+  <div class="upsell-card track-card">
+    <button class="w-x" id="trackClose" aria-label="Close tracking">×</button>
+    <h3 id="trackTitle">Your order</h3>
+    <div class="ref" id="trackRef"></div>
+    <div id="trackBody"></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"><i>✓</i><span id="toastText"></span></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -1234,6 +1285,7 @@ function renderTabs(){
 }
 function controlFor(id){
   const q = cart[id] || 0;
+  if (isSold(id) && !q) return `<span class="sold-tag">Sold out today</span>`;
   if (!q) return `<button class="add-btn" data-add="${id}" aria-label="Add ${byId(id).name}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button>`;
   return `<div class="stepper" role="group" aria-label="Quantity for ${byId(id).name}"><button data-dec="${id}" aria-label="Remove one">−</button><output aria-live="polite">${q}</output><button data-inc="${id}" aria-label="Add one">+</button></div>`;
 }
@@ -1249,7 +1301,7 @@ function renderMenu(){
     return;
   }
   $("#menuGrid").innerHTML = items.map(d => `
-    <article class="dish${d.xmas ? " is-xmas" : ""}" data-id="${d.id}">
+    <article class="dish${d.xmas ? " is-xmas" : ""}${isSold(d.id) ? " sold-out" : ""}" data-id="${d.id}">
       ${d.tag ? `<span class="dish-tag${d.xmas ? " xmas-tag" : ""}">${d.xmas ? "🎄 " : ""}${d.tag}</span>` : ""}
       <div class="dish-art ${bgFor(d.cat)}" aria-hidden="true">${ART[d.art]()}${d.xmas ? HOLLY : ""}</div>
       <h3>${d.name}</h3>
@@ -1359,7 +1411,9 @@ function renderDrawer(){
         ${road}
         <h3>Order placed, ${first}!</h3>
         <div class="ref">Order ${o.ref}</div>
-        <p style="color:var(--ink-soft)">Our kitchen has your order and is getting it ready. We'll call you on <b style="color:var(--ink)">${escapeHtml(o.phone)}</b> if we need anything.</p>
+        <p style="color:var(--ink-soft)">Our kitchen has your order. Follow it here, and we'll call you on <b style="color:var(--ink)">${escapeHtml(o.phone)}</b> if we need anything.</p>
+        <div data-track-slot>${track && track.ref === o.ref ? trackHTML(track) : ""}</div>
+        <p class="small-note" style="margin-top:0">Follow it on another phone: <a href="/?track=${o.ref}">${location.host}/?track=${o.ref}</a></p>
         <p class="placed-pay">Pay ${o.pay === "Cash" ? "in cash" : "with Mobile Money"} ${o.mode === "pickup" ? "when you pick up your food" : "when your food arrives"}.</p>
         ${receipt}
         <a class="btn btn-block" style="border:2px solid var(--line)" href="tel:${BUSINESS.phoneDisplay.replace(/\s/g, "")}">Call us: ${BUSINESS.phoneDisplay}</a>
@@ -1455,6 +1509,7 @@ async function submitOrder(e){
   lastOrder = {ref, placed: placed === true, offline: placed === null, phone:data.phone, name:data.name, items, discounts:pr.discounts, fee, total, mode:data.mode, pay:data.pay, text:lines,
     waLink:`https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(lines)}`};
   if (placed === true){
+    createTrack(ref, data.mode); startTrack(ref, data.mode);
     lsSet("cff-last-order", {ts: Date.now(), name: String(data.name || "").slice(0, 40), items: pr.lines.filter(l => !l.extra).map(l => [l.id, l.q])});
     cart = {}; save(); renderBadge(); refreshControls();
   }
@@ -1473,6 +1528,7 @@ function toast(msg){
   toastTimer = setTimeout(() => $("#toast").classList.remove("show"), 2200);
 }
 function changeQty(id, delta){
+  if (delta > 0 && isSold(id)){ toast(`Sorry, ${byId(id).name} is sold out today`); return; }
   if (step === "done") step = "cart";
   const before = cart[id] || 0;
   let q = Math.max(0, before + delta);
@@ -1493,7 +1549,7 @@ function openDrawer(){
   lastFocus = document.activeElement;
   renderDrawer();
   $("#drawer").classList.add("open"); $("#scrim").classList.add("open");
-  $("#drawer").setAttribute("aria-hidden","false");
+  $("#drawer").setAttribute("aria-hidden","false"); $("#trackPill").hidden = true;
   document.body.style.overflow = "hidden"; lenis && lenis.stop(); $(".site-header").classList.remove("tuck");
   setTimeout(() => $("#closeCart").focus(), 60);
 }
@@ -1502,6 +1558,7 @@ function closeDrawer(){
   $("#drawer").setAttribute("aria-hidden","true");
   document.body.style.overflow = ""; lenis && lenis.start();
   lastFocus && lastFocus.focus && lastFocus.focus();
+  paintTrack();
 }
 
 document.addEventListener("click", e => {
@@ -1604,6 +1661,104 @@ async function saveOrderOnline(order){
 function retryPendingOrders(){
   if (!/^https?:$/.test(location.protocol)) return;
   pending().forEach(o => sendOrder(o).then(() => lsSet("cff-pending-orders", pending().filter(x => x.ref !== o.ref))).catch(() => {}));
+}
+
+/* ============================================================
+   LIVE ORDER TRACKING + SOLD OUT (public, no personal data)
+   track/{ref}  = {status, mode, createdAt, updatedAt}   updated by the admin panel / orders app
+   public/menu  = {soldOut:[item ids]}                      set from the orders app
+   ============================================================ */
+const FS_BASE = `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents`;
+const fromFs = v => !v ? null : "stringValue" in v ? v.stringValue : "integerValue" in v ? +v.integerValue : "doubleValue" in v ? v.doubleValue : "booleanValue" in v ? v.booleanValue
+  : "arrayValue" in v ? (v.arrayValue.values || []).map(fromFs) : "mapValue" in v ? Object.fromEntries(Object.entries(v.mapValue.fields || {}).map(([k, x]) => [k, fromFs(x)])) : null;
+const ONLINE = /^https?:$/.test(location.protocol);
+function createTrack(ref, mode){
+  if (!ONLINE) return;
+  const now = Date.now();
+  fetch(`${FS_BASE}/track?documentId=${encodeURIComponent(ref)}&key=${FIREBASE_CONFIG.apiKey}`, {method:"POST", headers:{"Content-Type":"application/json"}, keepalive:true,
+    body: JSON.stringify({fields: toFs({status:"received", mode, createdAt:now, updatedAt:now}).mapValue.fields})}).catch(() => {});
+}
+async function fetchTrack(ref){
+  const r = await fetch(`${FS_BASE}/track/${encodeURIComponent(ref)}?key=${FIREBASE_CONFIG.apiKey}`, {cache:"no-store"});
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const j = await r.json(); return fromFs({mapValue:{fields:j.fields || {}}});
+}
+const STAGES = {
+  delivery: [["received", "Order received", "Our kitchen has your order"], ["cooking", "Cooking", "Your food is being freshly cooked"], ["onway", "On the way", "Our rider is heading to you"], ["delivered", "Delivered", "Enjoy your meal!"]],
+  pickup:   [["received", "Order received", "Our kitchen has your order"], ["cooking", "Cooking", "Your food is being freshly cooked"], ["ready", "Ready for pickup", "Come and collect it while it's hot"], ["delivered", "Collected", "Enjoy your meal!"]]
+};
+let track = lsGet("cff-track", null), trackTimer = null, trackFails = 0, trackLive = null;
+const trackFinal = t => t && (t.status === "delivered" || t.status === "cancelled");
+function trackHTML(t){
+  if (!t) return "";
+  if (t.status === "cancelled") return `<div class="track cancelled"><b>This order was cancelled.</b><p class="track-note off" style="margin-top:.4rem">Questions? Call us on ${BUSINESS.phoneDisplay}.</p></div>`;
+  const list = STAGES[t.mode === "pickup" ? "pickup" : "delivery"], idx = Math.max(0, list.findIndex(s => s[0] === (t.status === "collected" ? "delivered" : t.status)));
+  const when = t.updatedAt ? new Date(t.updatedAt).toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"}) : "";
+  const note = trackLive === false ? `<p class="track-note off"><i></i>We'll call you if anything changes. You can also call us on ${BUSINESS.phoneDisplay}.</p>`
+    : trackFinal(t) ? `<p class="track-note off"><i></i>Thank you for ordering with us!</p>` : `<p class="track-note"><i></i>Live: this updates by itself${when ? ` · last change ${when}` : ""}</p>`;
+  return `<div class="track"><ol class="track-steps">${list.map((s, i) => `<li class="${i < idx || (i === idx && trackFinal(t)) ? "past" : i === idx ? "now" : ""}"><span class="dot" aria-hidden="true">${i < idx || (i === idx && trackFinal(t)) ? "✓" : ""}</span><span><b>${s[1]}</b>${i === idx ? `<small>${s[2]}</small>` : ""}</span></li>`).join("")}</ol>${note}</div>`;
+}
+function paintTrack(){
+  const t = track;
+  document.querySelectorAll("[data-track-slot]").forEach(el => el.innerHTML = trackHTML(t));
+  const pill = $("#trackPill"), old = !t || Date.now() - t.ts > 6 * 3600e3 || (trackFinal(t) && Date.now() - (t.updatedAt || t.ts) > 45 * 60e3);
+  pill.hidden = old || $("#drawer").classList.contains("open");
+  if (!old){
+    const list = STAGES[t.mode === "pickup" ? "pickup" : "delivery"], st = list.find(s => s[0] === t.status);
+    $("#tpTitle").textContent = `Order ${t.ref}`;
+    $("#tpSub").textContent = t.status === "cancelled" ? "Cancelled" : st ? st[1] : "Order received";
+    pill.classList.toggle("final", trackFinal(t));
+  }
+  if (!$("#trackPop").hidden){ $("#trackRef").textContent = `Order ${t ? t.ref : ""}`; $("#trackBody").innerHTML = trackHTML(t) + `<div class="act-row"><a class="btn btn-line btn-sm" href="tel:${BUSINESS.phoneDisplay.replace(/\s/g, "")}">Call us</a><a class="btn wa btn-sm" href="https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent("Hi Cynthia Fast Foods, about my order " + (t ? t.ref : ""))}" target="_blank" rel="noopener">WhatsApp</a></div>`; }
+}
+async function pollTrack(){
+  clearTimeout(trackTimer);
+  if (!track || !ONLINE || trackFinal(track) || Date.now() - track.ts > 6 * 3600e3) { paintTrack(); return; }
+  if (!document.hidden){
+    try {
+      const d = await fetchTrack(track.ref); trackFails = 0; trackLive = true;
+      if (d && d.status && d.status !== track.status){ const was = track.status; track = {...track, status:d.status, mode:d.mode || track.mode, updatedAt:d.updatedAt}; lsSet("cff-track", track); if (was) announceTrack(); }
+      else if (d) { track = {...track, mode:d.mode || track.mode, updatedAt:d.updatedAt}; lsSet("cff-track", track); }
+    } catch(e){ trackFails++; if (trackFails >= 2) trackLive = false; }
+  }
+  paintTrack();
+  if (trackLive !== false && !trackFinal(track)) trackTimer = setTimeout(pollTrack, 20000);
+}
+function announceTrack(){
+  const list = STAGES[track.mode === "pickup" ? "pickup" : "delivery"], st = list.find(s => s[0] === track.status);
+  toast(track.status === "cancelled" ? `Order ${track.ref} was cancelled` : `Order ${track.ref}: ${st ? st[1] : "updated"}`);
+  try { navigator.vibrate && navigator.vibrate(120); } catch(e){}
+}
+function startTrack(ref, mode){
+  track = {ref, mode, status:"received", ts:Date.now(), updatedAt:Date.now()}; lsSet("cff-track", track); trackFails = 0; trackLive = null;
+  setTimeout(pollTrack, 4000);
+}
+function openTrack(){ if (!track) return; $("#trackPop").hidden = false; paintTrack(); setTimeout(() => $("#trackClose").focus(), 50); pollTrack(); }
+$("#trackPill").addEventListener("click", openTrack);
+$("#trackClose").addEventListener("click", () => { $("#trackPop").hidden = true; });
+$("#trackPop").addEventListener("click", e => { if (e.target.id === "trackPop") $("#trackPop").hidden = true; });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && track && !trackFinal(track)) pollTrack(); });
+(function(){
+  const q = new URLSearchParams(location.search).get("track");
+  if (q && /^CFF-[A-Z0-9]{4,8}$/i.test(q)){ const ref = q.toUpperCase(); if (!track || track.ref !== ref){ track = {ref, mode:"delivery", status:"", ts:Date.now()}; lsSet("cff-track", track); } setTimeout(openTrack, 600); }
+})();
+
+/* Sold out today: set from the orders app */
+let SOLD = new Set(lsGet("cff-sold", []));
+const isSold = id => SOLD.has(id);
+async function loadSoldOut(){
+  if (!ONLINE) return;
+  try {
+    const r = await fetch(`${FS_BASE}/public/menu?key=${FIREBASE_CONFIG.apiKey}`, {cache:"no-store"});
+    if (!r.ok) return;
+    const d = fromFs({mapValue:{fields:(await r.json()).fields || {}}}) || {};
+    const fresh = new Set(Array.isArray(d.soldOut) && d.day === new Date().toISOString().slice(0, 10) ? d.soldOut.map(String) : []);
+    const changed = [...fresh].join() !== [...SOLD].join();
+    SOLD = fresh; lsSet("cff-sold", [...SOLD]);
+    const gone = Object.keys(cart).filter(id => SOLD.has(id) && cart[id] > 0);
+    if (gone.length){ gone.forEach(id => delete cart[id]); save(); renderBadge(); if ($("#drawer").classList.contains("open")) renderDrawer(); toast(`${gone.map(id => byId(id).name).join(", ")} just sold out and was removed from your order`); }
+    if (changed){ renderMenu(); renderPlanner(); }
+  } catch(e){}
 }
 
 /* ============================================================
@@ -1732,7 +1887,8 @@ function burst(el, id){
    ============================================================ */
 let plN = 10;
 function planFor(n){
-  const packs = [XMAS && byId("xmas-feast") ? {id:"xmas-feast", n:6} : null, {id:"family-box", n:4}, {id:"deal-jollof", n:1}].filter(p => p && byId(p.id));
+  const packs = [XMAS && byId("xmas-feast") ? {id:"xmas-feast", n:6} : null, {id:"family-box", n:4}, {id:"deal-jollof", n:1}, {id:"jollof", n:1}].filter(p => p && byId(p.id) && !isSold(p.id));
+  if (!packs.length) return null;
   const top = n + 6, best = Array(top + 1).fill(null); best[0] = {cost:0, items:{}, count:0};
   for (let k = 1; k <= top; k++) for (const p of packs){
     const prev = best[Math.max(0, k - p.n)]; if (!prev) continue;
@@ -1743,7 +1899,9 @@ function planFor(n){
   return pick;
 }
 function renderPlanner(){
-  const plan = planFor(plN), entries = Object.entries(plan.items).sort((a, b) => byId(b[0]).price - byId(a[0]).price);
+  const plan = planFor(plN);
+  $("#planner").hidden = !plan; if (!plan) return;
+  const entries = Object.entries(plan.items).sort((a, b) => byId(b[0]).price - byId(a[0]).price);
   const was = entries.reduce((s, [id, q]) => s + (byId(id).was || byId(id).price) * q, 0);
   $("#plNum").textContent = plN; $("#plRange").value = plN;
   $("#plFor").textContent = `Your order for ${plN} people`;
@@ -1778,7 +1936,7 @@ function initPlanner(){
 function initAgain(){
   const last = lsGet("cff-last-order", null);
   if (!last || count() || lsGet("cff-again-hidden", 0) === last.ts) return;
-  const items = (last.items || []).filter(([id, q]) => byId(id) && !byId(id).extra && q > 0);
+  const items = (last.items || []).filter(([id, q]) => byId(id) && !byId(id).extra && q > 0 && !isSold(id));
   if (!items.length) return;
   const total = items.reduce((s, [id, q]) => s + byId(id).price * q, 0);
   $("#againThumbs").innerHTML = items.slice(0, 3).map(([id]) => `<span>${ART[byId(id).art]()}</span>`).join("");
@@ -1799,7 +1957,7 @@ function initAgain(){
    ============================================================ */
 function pairsHTML(){
   const inCart = id => cart[id] > 0, cats = new Set(Object.keys(cart).map(id => byId(id).cat));
-  const pool = ["sobolo", "kelewele", "pineginger", "fries", "soda", "yam", "water"].filter(id => byId(id) && !inCart(id));
+  const pool = ["sobolo", "kelewele", "pineginger", "fries", "soda", "yam", "water"].filter(id => byId(id) && !inCart(id) && !isSold(id));
   pool.sort((a, b) => (cats.has(byId(a).cat) ? 1 : 0) - (cats.has(byId(b).cat) ? 1 : 0));
   const pick = pool.slice(0, 3); if (pick.length < 2) return "";
   return `<div class="pairs"><h4>Goes well with your order</h4><div class="pair-row">${pick.map(id => { const d = byId(id); return `<button class="pair" type="button" data-add="${id}" aria-label="Add ${escapeHtml(d.name)}, ${money(d.price)}"><span class="thumb ${bgFor(d.cat)}" aria-hidden="true">${ART[d.art]()}</span><span class="pn">${escapeHtml(d.name)}</span><span class="pp">+ ${money(d.price)}</span></button>`; }).join("")}</div></div>`;
@@ -2058,7 +2216,7 @@ function animateCards(){
 
 function initMotion(){
   $("#rider").innerHTML = RIDER_SVG;
-  if (!HAS_GSAP){ setTimeout(hideLoader, REDUCED ? 0 : 900); return; }
+  if (!HAS_GSAP){ setTimeout(hideLoader, REDUCED || !$("#loader") ? 0 : 900); return; }
 
   gsap.registerPlugin(ScrollTrigger);
   document.documentElement.classList.add("anim");
@@ -2071,8 +2229,9 @@ function initMotion(){
   }
 
   /* ---- Intro ---- */
+  const FAST = document.documentElement.classList.contains("fast");
   const heroWords = splitWords($("#heroTitle"));
-  gsap.set(heroWords, {yPercent:115, rotate:8});
+  if (!FAST) gsap.set(heroWords, {yPercent:115, rotate:8});
   const tl = gsap.timeline({delay: matchMedia("(max-width:760px)").matches ? .75 : 1});
   tl.add(hideLoader, 0)
     .from("#heroArt", {rotation:-240, scale:.3, opacity:0, duration:1.4, ease:"back.out(1.3)"}, .2)
@@ -2084,6 +2243,7 @@ function initMotion(){
     .from(".hero-note", {x:-50, opacity:0, duration:.7, ease:"power3.out"}, 1.2)
     .from(".floater", {scale:0, opacity:0, x:(i,el) => (50 - parseFloat(el.style.left)) * 3, y:(i,el) => (50 - parseFloat(el.style.top)) * 3, duration:1, stagger:.06, ease:"back.out(2)"}, .9)
     .from(".ring", {scale:.6, opacity:0, duration:1.2, ease:"power3.out"}, .3);
+  if (FAST) tl.progress(1);
 
   /* Floaters: bob forever + follow the mouse at different depths */
   document.querySelectorAll(".floater svg").forEach(svg => {
@@ -2179,6 +2339,9 @@ retryPendingOrders();
 renderTabs(); renderMenu(); renderBadge(); renderHours(); tabFade();
 initMotion();
 initWelcome();
+paintTrack(); if (track && !trackFinal(track)) pollTrack();
+loadSoldOut(); setInterval(loadSoldOut, 180000);
+if ("serviceWorker" in navigator && ONLINE && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 </script>
 </body>
 </html>
