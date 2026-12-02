@@ -549,7 +549,7 @@ fieldset.field{border:0}
 @keyframes hatDrop{from{translate:0 -60px;opacity:0}to{translate:0 0;opacity:1}}
 .gift{cursor:pointer;overflow:visible}
 .gift .g-lid{transform-box:fill-box;transform-origin:0% 100%;transition:transform .75s cubic-bezier(.34,1.56,.64,1)}
-.gift.open .g-lid{transform:translate(-46px,-20px) rotate(-34deg)}
+.gift.open .g-lid{transform:translate(-60px,-8px) rotate(-40deg)}
 .gift .g-pop{transition:transform .85s .12s cubic-bezier(.34,1.56,.64,1)}
 .gift.open .g-pop{transform:translateY(-62px)}
 .gift .g-spark > *{opacity:0;transform-box:fill-box;transform-origin:center}
@@ -634,7 +634,11 @@ fieldset.field{border:0}
   .boxdeal{padding:2rem 1.3rem;border-radius:28px}
   .boxdeal-art{width:130px}
   .again{grid-template-columns:auto 1fr;padding:.9rem 2.6rem .9rem .9rem}
-  .again-thumbs span{width:44px;height:44px}
+  .again-thumbs{align-self:start;padding-top:.15rem}
+  .again-thumbs span{width:38px;height:38px;margin-left:-12px}
+  .again-thumbs span:nth-child(3){display:none}
+  .again-txt b{font-size:1.12rem}
+  .again-txt span{font-size:.86rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .again-act{grid-column:1/-1;justify-content:space-between}
   .planner{padding:1.4rem;border-radius:28px;gap:1.4rem}
   .pl-count{justify-content:center}
@@ -2131,7 +2135,7 @@ function initMotion(){
   const now = $(".boxdeal-buy .now"), counter = {v:0};
   now.textContent = `${BUSINESS.currency} 0`;
   boxTl.to(counter, {v:BOX.price, duration:1.4, ease:"power2.out", onUpdate:() => now.textContent = `${BUSINESS.currency} ${Math.round(counter.v)}`}, .4);
-  gsap.to("#boxArt", {rotation:6, y:-6, duration:1.2, yoyo:true, repeat:-1, ease:"sine.inOut", delay:2});
+  boxTl.to("#boxArt > svg", {rotation:4, y:-6, duration:1.4, yoyo:true, repeat:-1, ease:"sine.inOut"}, 1.6);
 
   /* ---- Steps + delivery scooter ---- */
   const steps = gsap.utils.toArray(".step");
