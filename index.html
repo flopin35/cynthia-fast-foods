@@ -550,7 +550,7 @@ fieldset.field{border:0}
 
 /* Christmas extras */
 .hero h1{position:relative}
-.h1-hat{position:absolute;left:-.2em;top:-.44em;width:.92em;rotate:-20deg;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(80,20,0,.3));animation:hatDrop .8s 1.7s cubic-bezier(.34,1.56,.64,1) both}
+.h1-hat{position:absolute;left:-.34em;top:-.62em;width:.8em;rotate:-24deg;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(80,20,0,.3));animation:hatDrop .8s 1.7s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes hatDrop{from{translate:0 -60px;opacity:0}to{translate:0 0;opacity:1}}
 .gift{cursor:pointer;overflow:visible}
 .gift .g-lid{transform-box:fill-box;transform-origin:0% 100%;transition:transform .75s cubic-bezier(.34,1.56,.64,1)}
@@ -674,6 +674,8 @@ fieldset.field{border:0}
   .stepper output{min-width:28px}
   .boxdeal{padding:2rem 1.3rem;border-radius:28px}
   .boxdeal-art{width:130px}
+  .ornaments{display:none!important}
+  #waLink{white-space:nowrap}
   .again{grid-template-columns:auto 1fr;padding:.9rem 2.6rem .9rem .9rem}
   .again-thumbs{align-self:start;padding-top:.15rem}
   .again-thumbs span{width:38px;height:38px;margin-left:-12px}
@@ -931,7 +933,7 @@ section[id]{scroll-margin-top:80px}
       <ol class="steps">
         <li class="step"><h3>Pick your food</h3><p>Add dishes from the menu. You can change quantities any time before you confirm.</p></li>
         <li class="step"><h3>Tell us where</h3><p>Choose delivery or pickup, add your phone number and how you'd like to pay.</p></li>
-        <li class="step"><h3>We cook and deliver</h3><p>Place your order and it goes straight to our kitchen. We cook it fresh and bring it hot. Pay when it arrives.</p></li>
+        <li class="step"><h3>We cook and deliver</h3><p>Your order goes straight to our kitchen. Follow it live while we cook it fresh and bring it hot. Pay when it arrives.</p></li>
       </ol></div>
     </div>
   </section>
@@ -1097,7 +1099,7 @@ const CHRISTMAS = {
   specials: [
     {id:"xmas-feast",  name:"Christmas feast box (feeds 6)", desc:"Six jollof & grilled chicken, three kelewele and six chilled sobolo. Your whole Christmas lunch, sorted.", price:499, was:615, art:"xmasbox", tag:"Feeds 6"},
     {id:"xmas-plate",  name:"Christmas plate", desc:"Assorted jollof loaded with chicken, beef, sausage and egg, plus kelewele and a chilled sobolo.", price:115, was:135, art:"assorted", tag:"Festive pick"},
-    {id:"xmas-two",    name:"Christmas date for two", desc:"Two assorted jollof, a big kelewele to share and two cold pineapple ginger drinks.", price:210, was:245, art:"jollof", tag:"For two"},
+    {id:"xmas-two",    name:"Christmas date for two", desc:"Two assorted jollof, a big kelewele to share and two cold pineapple ginger drinks.", price:210, was:245, art:"pair", tag:"For two"},
     {id:"xmas-office", name:"Office party pack (10 shawarmas)", desc:"Ten chicken shawarmas and ten chilled sodas for the end-of-year party. Order early.", price:560, was:670, art:"shawarma", tag:"Party pack"}
   ]
 };
@@ -1209,6 +1211,7 @@ const ART = {
   soda: () => `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="184" rx="40" ry="7" fill="rgba(36,23,15,.15)"/><rect x="66" y="44" width="68" height="138" rx="14" fill="#E23A2E"/><rect x="66" y="44" width="68" height="16" rx="8" fill="#C9CCD3"/><rect x="66" y="166" width="68" height="16" rx="8" fill="#B8BBC2"/><path d="M70 104c20-12 40 12 60 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="76" y="66" width="8" height="90" rx="4" fill="#fff" opacity=".25"/><circle cx="120" cy="84" r="3" fill="#fff" opacity=".6"/><circle cx="112" cy="132" r="2.5" fill="#fff" opacity=".6"/></svg>`,
   water: () => `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="186" rx="34" ry="6" fill="rgba(36,23,15,.15)"/><rect x="88" y="22" width="24" height="16" rx="3" fill="#F26B1D"/><path d="M84 38h32c0 12 14 16 14 32v104c0 6-4 10-10 10H80c-6 0-10-4-10-10V70c0-16 14-20 14-32z" fill="#CFE9F5"/><path d="M70 98h60v54H70z" fill="#4BA3D9"/><path d="M70 98h60" stroke="#fff" stroke-width="3"/><rect x="78" y="70" width="6" height="96" rx="3" fill="#fff" opacity=".6"/><path d="M100 110c-6 10-10 14-10 20a10 10 0 0 0 20 0c0-6-4-10-10-20z" fill="#fff"/></svg>`,
   xmasbox: () => `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="184" rx="78" ry="10" fill="rgba(31,20,16,.18)"/><rect x="32" y="88" width="136" height="90" rx="12" fill="#F26B1D"/><path d="M44 104c10 4 18-4 28 0M108 150c10 4 18-4 28 0M50 160c8 3 14-3 22 0M120 112c8 3 14-3 22 0" stroke="#FF9A55" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="90" y="88" width="20" height="90" fill="#C0262D"/><rect x="24" y="68" width="152" height="28" rx="9" fill="#FF8A3D"/><path d="M24 77c0-5 4-9 9-9h134c5 0 9 4 9 9v1c-10 6-18-2-28 3s-18-3-28 1-18-3-28 1-18-3-28 1-18-3-28 1-12 0-12-2z" fill="#fff"/><rect x="88" y="68" width="24" height="28" fill="#D62839"/><path d="M100 66C86 46 60 44 62 58s26 12 38 8z" fill="#C0262D"/><path d="M100 66c14-20 40-22 38-8s-26 12-38 8z" fill="#C0262D"/><path d="M98 64c-10-10-26-12-28-6" stroke="#E14A50" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M102 64c10-10 26-12 28-6" stroke="#E14A50" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M96 68l-12 22M104 68l12 22" stroke="#A81F26" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="66" r="9" fill="#E0353F"/><g transform="translate(132 112) rotate(-12)"><rect x="-17" y="-11" width="34" height="22" rx="4" fill="#fff"/><circle cx="-11" cy="0" r="2.5" fill="#F26B1D"/><text x="3" y="4.5" text-anchor="middle" font-family="Gluten, sans-serif" font-size="11" font-weight="800" fill="#C0262D">x6</text></g><path d="M44 46l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#F5B72A"/><path d="M160 40l2 4 4.5.7-3.2 3 .8 4.5-4.1-2.2-4.1 2.2.8-4.5-3.2-3 4.5-.7z" fill="#F5B72A"/></svg>`,
+  pair: () => { const inner = ART.assorted().replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, ""); return `<svg viewBox="0 0 200 200"><svg x="-6" y="10" width="132" height="132" viewBox="0 0 200 200">${inner}</svg><svg x="74" y="58" width="132" height="132" viewBox="0 0 200 200">${inner}</svg><path d="M100 24c-6-8-18-6-18 3 0 8 18 16 18 16s18-8 18-16c0-9-12-11-18-3z" fill="#C0262D"/></svg>`; },
   gift: () => `<svg class="gift" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="184" rx="78" ry="10" fill="rgba(31,20,16,.22)"/>
     <g class="g-spark"><path d="M40 40l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#F5B72A"/><circle cx="160" cy="36" r="5" fill="#fff"/><path d="M168 70l2 5 5 .7-3.6 3.4.9 5-4.3-2.3-4.3 2.3.9-5-3.6-3.4 5-.7z" fill="#FFE3A6"/><circle cx="30" cy="84" r="4" fill="#FFE3A6"/><path d="M104 8l2.4 5.4 5.6.6-4.2 3.8 1.2 5.6-5-3-5 3 1.2-5.6-4.2-3.8 5.6-.6z" fill="#fff"/></g>
     <g class="g-pop"><circle cx="100" cy="112" r="38" fill="#fff"/><circle cx="100" cy="112" r="31" fill="#FAF6EE"/><path d="M76 116c-2-14 10-24 24-24s23 8 22 20-12 22-26 21-18-6-20-17z" fill="#DD5F25"/>${grains("#F08A4B", 18, 98, 113, 18, 15, 91)}<g transform="translate(112 118) rotate(-28) scale(.5)"><ellipse rx="27" ry="19" fill="#8E4416"/><ellipse cx="-3" cy="-4" rx="22" ry="13" fill="#B85F24"/><rect x="22" y="-4.5" width="20" height="9" rx="4.5" fill="#F6E9D2"/><circle cx="44" cy="-5" r="5.5" fill="#F6E9D2"/><circle cx="44" cy="5" r="5.5" fill="#F6E9D2"/></g><path d="M88 80c-4-8 2-14 0-20M104 78c-4-8 2-14 0-20" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/></g>
@@ -1887,7 +1890,7 @@ function burst(el, id){
    ============================================================ */
 let plN = 10;
 function planFor(n){
-  const packs = [XMAS && byId("xmas-feast") ? {id:"xmas-feast", n:6} : null, {id:"family-box", n:4}, {id:"deal-jollof", n:1}, {id:"jollof", n:1}].filter(p => p && byId(p.id) && !isSold(p.id));
+  const packs = [XMAS && byId("xmas-feast") ? {id:"xmas-feast", n:6} : null, {id:"family-box", n:4}, {id:"deal-jollof", n:1}].filter(p => p && byId(p.id) && !isSold(p.id));
   if (!packs.length) return null;
   const top = n + 6, best = Array(top + 1).fill(null); best[0] = {cost:0, items:{}, count:0};
   for (let k = 1; k <= top; k++) for (const p of packs){
@@ -2135,6 +2138,7 @@ function renderFaq(){
     ["How long does delivery take?", "Most deliveries arrive in 30 to 45 minutes. Pickup orders are usually ready in about 20 minutes."],
     ["How much is delivery?", `Delivery is ${money(BUSINESS.deliveryFee)}. It's free when your order comes to ${money(BUSINESS.freeDeliveryOver)} or more.`],
     ["How do I pay?", "Pay with Mobile Money or cash when your food arrives, or when you pick it up. There's nothing to pay online."],
+    ["Can I track my order?", "Yes. After you order, you can follow it live: received, cooking, on the way and delivered. Tap the order button at the bottom of the screen any time, or open the tracking link on another phone."],
     xmasPromoLive() ? ["How do I use the Christmas discount?", `Enter <b>${X.code}</b> at checkout for ${X.percent}% off orders over ${money(X.minSpend)}. It works until ${fmtMD(X.until)}.`] : null,
     [XMAS ? "Can I order for a Christmas party or office event?" : "Can I order for a party or office event?", `Yes. Add a ${XMAS ? "party pack or feast box" : "family box or meal deals"} to your order, or call ${call} or ${wa} us early for big orders so we can plan your food.`],
     ["When are you open?", `${hoursSummary() || "Seven days a week. See our opening hours above"}. You can browse the menu any time, and we take orders while the kitchen is open.`],
