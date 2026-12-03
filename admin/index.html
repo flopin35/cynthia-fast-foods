@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cynthia Fast Foods Admin</title>
+<title>Cyn&amp;Sip Admin</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -258,7 +258,7 @@ tr.is-new td{background:#FFFBEA}
   <div class="wrap top-in">
     <div class="brand">
       <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#F26B1D"/><circle cx="24" cy="24" r="16" fill="#fff"/><path d="M13 26c0-6 5-10 11-10s11 4 11 10c0 4-5 7-11 7s-11-3-11-7z" fill="#E0662B"/><ellipse cx="29" cy="25" rx="5" ry="3.6" fill="#A0521D" transform="rotate(-25 29 25)"/></svg>
-      <div><b>Cynthia</b><span>Sales dashboard</span></div>
+      <div><b>Cyn&amp;Sip</b><span>Sales dashboard</span></div>
     </div>
     <div class="seg" role="group" aria-label="Time period" id="periods">
       <button data-p="today">Today</button>
@@ -394,7 +394,7 @@ tr.is-new td{background:#FFFBEA}
   <form class="login-card" id="loginForm">
     <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#F26B1D"/><circle cx="24" cy="24" r="16" fill="#fff"/><path d="M13 26c0-6 5-10 11-10s11 4 11 10c0 4-5 7-11 7s-11-3-11-7z" fill="#E0662B"/><ellipse cx="29" cy="25" rx="5" ry="3.6" fill="#A0521D" transform="rotate(-25 29 25)"/></svg>
     <h1>Admin login</h1>
-    <p>Cynthia Fast Foods sales dashboard</p>
+    <p>Cyn&amp;Sip sales dashboard</p>
     <input type="email" id="loginEmail" placeholder="Admin email" autocomplete="username" aria-label="Admin email" required>
     <input type="password" id="loginPass" placeholder="Password" autocomplete="current-password" aria-label="Password" required>
     <button class="btn btn-green" type="submit" id="loginBtn">Log in</button>
@@ -422,7 +422,7 @@ const CAT_COLORS = {rice:"#CC4A0A", local:"#F5B72A", grill:"#E8552B", sides:"#C8
 const MENU = [
   ["jollof","rice","Jollof & grilled chicken",75],["fried-rice","rice","Fried rice & chicken",70],["assorted","rice","Assorted jollof",95],
   ["waakye","local","Waakye special",60],["banku","local","Banku & grilled tilapia",120],["redred","local","Red red & plantain",45],
-  ["burger","grill","Cynthia's beef burger",65],["chicken-burger","grill","Crispy chicken burger",60],["shawarma","grill","Chicken shawarma",55],
+  ["burger","grill","Signature beef burger",65],["chicken-burger","grill","Crispy chicken burger",60],["shawarma","grill","Chicken shawarma",55],
   ["kelewele","sides","Kelewele",25],["fries","sides","Fries",25],["yam","sides","Fried yam & pepper",30],
   ["sobolo","drinks","Sobolo",15],["pineginger","drinks","Pineapple ginger",15],["soda","drinks","Chilled soda",12],["water","drinks","Bottled water",5],
   ["family-box","deals","Family box (feeds 4)",340],
@@ -860,7 +860,7 @@ function renderDrawer(){
   const body = $("#dBody"), foot = $("#dFoot");
   if (tab === "paste"){
     body.innerHTML = `<p class="help">Open the order in WhatsApp, press and hold the message, choose <b>Copy</b>, then paste it below. The dashboard reads the items, total and customer details for you.</p>
-      <textarea class="paste" id="pasteBox" placeholder="Hello Cynthia Fast Foods! New order CFF-AB12&#10;&#10;• 2 x Jollof & grilled chicken — GH₵ 150&#10;...">${esc(parsed ? parsed._text : "")}</textarea>
+      <textarea class="paste" id="pasteBox" placeholder="Hello Cyn&amp;Sip! New order CFF-AB12&#10;&#10;• 2 x Jollof & grilled chicken — GH₵ 150&#10;...">${esc(parsed ? parsed._text : "")}</textarea>
       <div id="pv"></div>`;
     const box = $("#pasteBox");
     const update = () => { const txt = box.value; parsed = txt.trim() ? {...parseOrder(txt), _text: txt, ts: parsed && parsed.ts || Date.now()} : null; renderPreview(); };
@@ -937,7 +937,7 @@ function summaryForAI(){
   const pick = list => itemStats(list).map(i => ({item:i.name, sold:i.q, income:i.rev}));
   const w = windows(), cur = all.filter(o => inWin(o, w.cur)), prev = w.prev ? all.filter(o => inWin(o, w.prev)) : [];
   return {
-    business: "Cynthia Fast Foods, a Ghanaian fast-food restaurant. Prices in GH₵ (Ghana cedis). Orders come via WhatsApp (delivery/pickup) and walk-ins.",
+    business: "Cyn&Sip (formerly Cynthia Fast Foods), a Ghanaian fast-food restaurant. Prices in GH₵ (Ghana cedis). Orders come via WhatsApp (delivery/pickup) and walk-ins.",
     data_kind: demo ? "SAMPLE DATA for demonstration, not real sales" : "real recorded orders",
     today: new Date().toDateString(),
     menu: MENU.map(m => `${m.name} (${m.price})`),
@@ -998,7 +998,7 @@ const PROVIDERS = {
                def:"openai/gpt-oss-120b", models:[["openai/gpt-oss-120b","GPT-OSS 120B"],["openai/gpt-oss-20b","GPT-OSS 20B (fastest)"]]},
   openrouter: {name:"OpenRouter", by:"hundreds of models, one key", kind:"oai", base:"https://openrouter.ai/api/v1", hint:"sk-or-…", keyUrl:"https://openrouter.ai/keys",
                def:"openrouter/auto", models:[["openrouter/auto","Auto (picks a good model for you)"]],
-               headers: () => ({"HTTP-Referer": location.origin, "X-Title": "Cynthia Fast Foods Admin"})}
+               headers: () => ({"HTTP-Referer": location.origin, "X-Title": "Cyn&Sip Admin"})}
 };
 const getKey = p => ls.get("cff-key-" + p, "");
 const modelFor = p => (aiSettings.models && aiSettings.models[p]) || PROVIDERS[p].def;
@@ -1185,7 +1185,7 @@ async function renderBoltSection(){
   catch(e){ denied = String(e && e.code).includes("permission-denied"); }
   const last = cfg.lastEventAt ? new Date(cfg.lastEventAt).toLocaleString("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}) : null;
   box.innerHTML = `<h3>Bolt Food</h3>
-    <p class="help">Bolt orders appear here and in the Cynthia Orders app, marked <b>Bolt</b>. Give Bolt the two details below when they set up your integration.</p>
+    <p class="help">Bolt orders appear here and in the Cyn&amp;Sip Orders app, marked <b>Bolt</b>. Give Bolt the two details below when they set up your integration.</p>
     ${denied ? `<p class="note warn">Firebase won't let the dashboard save Bolt settings yet. Add the <b>config</b> rule to your Firestore rules (I sent it in our chat), then reopen Settings.</p>` : `
     <div class="fld"><label>Webhook address (for Bolt)</label><div class="keyrow"><input readonly value="${esc(BOLT_URL)}" aria-label="Webhook address"><button class="btn btn-line btn-sm" data-bolt="copyUrl">Copy</button></div></div>
     <div class="fld"><label>Connection token (send as a Bearer token)</label>
@@ -1224,7 +1224,7 @@ async function boltAction(t){
       const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
       const rows = [["Category","Name","Description","Price (GHS)"], ...m.items.map(i => [i.category, i.name, i.description, i.price])];
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(q).join(",")).join("\r\n")], {type:"text/csv"}));
-      a.download = "cynthia-menu-for-bolt.csv"; document.body.appendChild(a); a.click(); a.remove();
+      a.download = "cynsip-menu-for-bolt.csv"; document.body.appendChild(a); a.click(); a.remove();
     } catch(e){ toast("Couldn't load the menu. Try again."); }
   }
 }
@@ -1434,7 +1434,7 @@ function startLive(){
     knownIds = new Set(list.map(o => o.id));
     realOrders = list;
     const newCount = list.filter(o => o.status === "new").length;
-    document.title = (newCount ? `(${newCount}) ` : "") + "Cynthia Fast Foods Admin";
+    document.title = (newCount ? `(${newCount}) ` : "") + "Cyn&Sip Admin";
     if (!demo) render(); else renderBanners();
     if (parsed) renderPreview();
   }, err => {

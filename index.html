@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="v-dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cynthia Fast Foods | Jollof, waakye, burgers & shawarma delivered</title>
-<meta name="description" content="Order jollof, fried rice, waakye, banku & tilapia, burgers, shawarma and kelewele from Cynthia Fast Foods. Freshly cooked, delivered hot or ready for pickup. Pay with Mobile Money or cash.">
-<meta name="theme-color" content="#E2560F">
+<title>Cyn&amp;Sip | Jollof, burgers, shawarma &amp; cold drinks delivered</title>
+<meta name="description" content="Order jollof, fried rice, waakye, banku &amp; tilapia, burgers, shawarma, kelewele and cold drinks from Cyn&amp;Sip. Freshly cooked, delivered hot or ready for pickup. Pay with Mobile Money or cash.">
+<meta name="theme-color" content="#0C0907">
 <link rel="canonical" href="https://cynthia-fast-foods.vercel.app/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23F26B1D'/%3E%3Ccircle cx='24' cy='24' r='16' fill='%23fff'/%3E%3Cpath d='M13 26c0-6 5-10 11-10s11 4 11 10c0 4-5 7-11 7s-11-3-11-7z' fill='%23E0662B'/%3E%3Cellipse cx='29' cy='25' rx='5' ry='3.6' fill='%23A0521D' transform='rotate%28-25 29 25%29'/%3E%3Cellipse cx='18' cy='24' rx='2.4' ry='1.6' fill='%23F5B72A'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2223%22 fill=%22%23F26B1D%22/%3E%3Cpath d=%22M15.5 18h17l-2.1 18.6a3 3 0 0 1-3 2.6h-6.8a3 3 0 0 1-3-2.6z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M16.6 25.5h14.8l-.9 7.5H17.5z%22 fill=%22%23E9B949%22/%3E%3Crect x=%2213.5%22 y=%2214%22 width=%2221%22 height=%225%22 rx=%222.5%22 fill=%22%23E9B949%22/%3E%3Cpath d=%22M26.5 14l3.4-7.6h3.6%22 stroke=%22%23fff%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 fill=%22none%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Cynthia Fast Foods">
-<meta property="og:title" content="Cynthia Fast Foods: hot jollof, crispy chicken, at your door">
+<meta property="og:site_name" content="Cyn&amp;Sip">
+<meta property="og:title" content="Cyn&amp;Sip: hot food, cold sips, at your door">
 <meta property="og:description" content="Freshly cooked rice dishes, local favourites, burgers and shawarma. Order online for delivery or pickup.">
 <meta property="og:url" content="https://cynthia-fast-foods.vercel.app/">
 <meta property="og:image" content="https://cynthia-fast-foods.vercel.app/og-image.jpg">
@@ -22,7 +22,8 @@
 {
   "@context": "https://schema.org",
   "@type": "Restaurant",
-  "name": "Cynthia Fast Foods",
+  "name": "Cyn&Sip",
+  "alternateName": "Cynthia Fast Foods",
   "url": "https://cynthia-fast-foods.vercel.app/",
   "image": "https://cynthia-fast-foods.vercel.app/og-image.jpg",
   "telephone": "+233508739020",
@@ -119,6 +120,8 @@ a{color:inherit}
 .xmas .santa-hat{display:block}
 .logo-text{display:flex;flex-direction:column;line-height:1}
 .logo-text b{font-family:var(--display);font-weight:800;font-size:1.65rem;letter-spacing:.01em;color:var(--ink)}
+.logo-text b i{font-style:normal;color:var(--orange)}
+.loader-word .amp{color:#FFE3A6}
 .logo-text span{font-size:.8rem;font-weight:700;color:var(--orange-btn);margin-top:.2rem;letter-spacing:.06em;text-transform:uppercase}
 .nav-links{display:flex;gap:1.9rem;margin-left:auto;list-style:none}
 .nav-links a{text-decoration:none;font-weight:600;color:var(--ink-soft);transition:color .15s}
@@ -193,6 +196,9 @@ a{color:inherit}
 .price-sticker .sticker-hat{position:absolute;width:62px;top:-30px;left:34px;transform:rotate(-14deg);display:none}
 .xmas .price-sticker .sticker-hat{display:block}
 @keyframes pop{from{transform:rotate(12deg) scale(0)}to{transform:rotate(12deg) scale(1)}}
+.hero-cup{position:absolute;right:-6%;bottom:-4%;width:30%;z-index:3;filter:drop-shadow(0 22px 26px rgba(0,0,0,.5));animation:pop2 .7s 1s ease both}
+.hero-cup svg{width:100%;height:auto;animation:bob 5s ease-in-out infinite alternate}
+.anim .hero-cup{animation:none}
 .hero-note{position:absolute;left:-4%;bottom:10%;background:#fff;color:var(--ink);border-radius:var(--r-md);padding:.8rem 1.1rem;font-size:.92rem;font-weight:600;box-shadow:0 14px 34px rgba(60,15,0,.28);display:flex;gap:.6rem;align-items:center;animation:pop2 .6s .9s ease both;z-index:3}
 .hero-note i{width:10px;height:10px;border-radius:50%;background:#22A06B;box-shadow:0 0 0 4px rgba(34,160,107,.2);flex:none;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(34,160,107,.08)}}
@@ -776,23 +782,150 @@ section[id]{scroll-margin-top:80px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+/* ===== Cyn&Sip: black, white, gold & orange ===== */
+:root{--ink:#F7F1EA;--ink-soft:#B9ADA2;--line:#2E251E;--orange-50:#17110D;--orange-100:#2A1D14;--orange-200:#5A3920;--orange-deep:#FFC08F;--red-soft:#2A1416;--pine:#5BD08F;
+  --gold2:#E9B949;--gold2-hi:#F6D27A;--bg0:#0C0907;--bg1:#120E0B;--card:#18120F;--card2:#1F1813;--o-text:#FF8A3D;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);--shadow-md:0 2px 6px rgba(0,0,0,.5),0 22px 44px rgba(0,0,0,.45)}
+body{background:var(--bg0);color:var(--ink)}
+::selection{background:var(--gold2);color:#0C0907}
+.site-header{background:rgba(12,9,7,.9);border-bottom-color:#2A211A}
+.site-header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.logo-text b{color:#fff}.logo-text b i{color:var(--gold2)}.logo-text span{color:var(--gold2)}
+.nav-links a{color:#D8CDC2}.nav-links a:hover{color:var(--gold2);text-decoration-color:var(--gold2)}
+.nav-links .nav-xmas{color:#F4A3A6}
+.cart-count{border-color:var(--bg0)}
+.lights .wire{stroke:#D9C9A8;opacity:.4}
+.promo-strip{background:linear-gradient(90deg,#1A120C,#241710 50%,#1A120C);border-bottom:1px solid rgba(233,185,73,.35);color:#fff}
+.promo-strip::before{opacity:.45}
+.promo-strip .clock{background:rgba(233,185,73,.16);color:var(--gold2-hi)}
+.promo-strip code{background:var(--gold2);color:#0C0907;border-color:transparent}
+.promo-strip button{background:var(--gold2);color:#0C0907}.promo-strip button:hover{background:var(--gold2-hi)}
+.promo-strip .offer-sm{background:none;color:#fff}
+.promo-strip.lunch{background:var(--orange-btn);border-bottom:0}.promo-strip.lunch button,.promo-strip.lunch code{background:#fff;color:var(--orange-btn)}
+.promo-strip.off{background:#17110D;color:var(--gold2-hi)}
+.hero{background:radial-gradient(52% 72% at 76% 46%, rgba(242,107,29,.55) 0%, rgba(242,107,29,.16) 46%, transparent 72%),radial-gradient(40% 50% at 10% 100%, rgba(233,185,73,.14), transparent 70%),linear-gradient(100deg,#0A0706 0%,#120D0A 50%,#1B120C 100%)}
+.hero::before{background:radial-gradient(circle,rgba(233,185,73,.12) 0 1.5px,transparent 2px) 0 0/34px 34px}
+.hero h1{text-shadow:none}.hero-lede{color:#E9E1D9}
+.hero-facts{color:#E9E1D9}.hero-facts svg{stroke:var(--gold2)}
+.xmas-pill{background:rgba(233,185,73,.1);border-color:rgba(233,185,73,.45)}.xmas-pill b{background:var(--gold2);color:#0C0907}
+.hero .btn-white{background:var(--gold2);color:#0C0907;box-shadow:0 4px 0 #8C6A1E}.hero .btn-white:hover{background:var(--gold2-hi)}
+.hero .btn-ghost{border-color:rgba(255,255,255,.5)}
+.hero-plate .ring{border-color:rgba(233,185,73,.55)}
+.hero-plate::before{background:radial-gradient(circle,rgba(242,107,29,.28),rgba(242,107,29,.06) 62%,transparent 70%)}
+.price-sticker{background:var(--orange-btn)}.xmas .price-sticker{background:var(--orange-btn)}
+.price-sticker::after{border-color:rgba(255,227,166,.6)}
+.hero-note{background:var(--card);color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.5);border:1px solid #2E251E}
+.kente{background:repeating-linear-gradient(90deg,#0C0907 0 10px,var(--gold2) 10px 16px,var(--orange) 16px 58px,#fff 58px 62px,#0C0907 62px 78px,var(--gold2) 78px 96px,var(--orange-btn) 96px 118px,#fff 118px 122px,#2A1D14 122px 146px)}
+.marquee{background:var(--gold2);color:#0C0907}
+.marquee-group svg path[fill="#FFE3A6"]{fill:#0C0907}.marquee-group svg circle[fill="#fff"]{fill:#0C0907}
+.eyebrow{color:var(--gold2)}.eyebrow::before{background:var(--gold2)}
+.section-title{color:#fff}
+.menu-bar{background:rgba(12,9,7,.92)}.menu-bar.stuck{box-shadow:0 12px 26px rgba(0,0,0,.45)}
+.tab{background:var(--card);border-color:#2E251E;color:#E9E1D9}.tab:hover{border-color:var(--gold2)}
+.tab[aria-pressed="true"]{background:var(--orange-btn);border-color:var(--orange-btn);color:#fff}
+.tab.tab-xmas{border-color:#4A2326;color:#F4A3A6}
+.search input{background:var(--card);border-color:#2E251E;color:#fff}.search svg{color:#9C9086}
+.search input:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(233,185,73,.2)}
+.dish{background:var(--card);border-color:#2A211A}
+@media (hover:hover){.dish:hover{border-color:rgba(233,185,73,.55);box-shadow:var(--shadow-md)}}
+.dish.is-xmas{border-color:#3A1D1F}
+.bg-rice{background:#2A1A10}.bg-local{background:#2A2110}.bg-grill{background:#2C1810}.bg-sides{background:#2B2312}.bg-drinks{background:#2A1520}.bg-deals{background:#2E1B0E}
+.bg-xmas{background:radial-gradient(circle,rgba(255,255,255,.28) 0 1.6px,transparent 2.2px) 0 0/28px 28px,linear-gradient(160deg,#2E1416,#2A1A10)}
+.price s{color:#8F847A}
+.stepper{background:#2A1D14}.stepper button{background:var(--card);color:var(--o-text)}.stepper button:hover{background:var(--orange-btn);color:#fff}
+.sold-tag{background:#241C16;color:#B9ADA2}
+.no-results{border-color:#2E251E}.no-results b{color:#fff}
+.again{background:var(--card2);border-color:rgba(233,185,73,.35)}.again-thumbs span{background:#2A1D14;border-color:var(--card2)}.again-x:hover{background:#2A1D14}
+.boxdeal{box-shadow:0 0 0 1px rgba(233,185,73,.45), 0 30px 60px rgba(0,0,0,.45)}
+.xmas .boxdeal::before{opacity:.9}
+.boxdeal-buy .save{background:var(--gold2);color:#0C0907}
+.planner{background:var(--card);border-color:#2A211A}
+.planner::before{background:rgba(233,185,73,.06)}
+.pl-btn{background:#2A1D14;color:var(--o-text)}.pl-btn:hover{background:var(--orange-btn);color:#fff}
+.pl-num output{color:var(--o-text)}
+.pl-quick button{background:var(--card2);border-color:#2E251E;color:#E9E1D9}
+.pl-quick button:hover,.pl-quick button[aria-pressed="true"]{border-color:var(--gold2);color:var(--gold2)}
+.pl-right{background:var(--card2)}.pl-list li{background:var(--card)}.pl-tot{border-top-color:#3A2E24}
+.pl-note a,.contact-list a,.faq details p a,.small-note a,.back-link,.pair .pp{color:var(--o-text)}
+.step::before{box-shadow:0 0 0 6px #2A1D14}
+.step:not(:last-child)::after{border-color:#5A3920}
+.steps-road{background:repeating-linear-gradient(90deg,rgba(233,185,73,.35) 0 22px,transparent 22px 38px)}
+.step h3{color:#fff}
+.visit{background:var(--bg1);border-color:#211A15}
+.visit-card{background:var(--card);border-color:#2A211A}
+.visit-card h3{color:#fff}
+.hours tr.today td{color:var(--o-text)}
+.open-badge{background:var(--card);border-color:#2E251E}
+.faq details{background:var(--card);border-color:#2A211A}
+.faq details[open]{background:var(--card2);border-color:rgba(233,185,73,.45)}
+.faq summary::after{background-color:#2A1D14;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E9B949' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E")}
+.site-footer{background:#070504;border-top:1px solid rgba(233,185,73,.25)}
+.site-footer .logo-text span{color:var(--gold2)}
+.foot-col a:hover,.foot-col button:hover{color:var(--gold2)}
+.btn-line{background:var(--card);border-color:#3A2E24;color:#fff}.btn-line:hover{border-color:var(--gold2)}
+.drawer{background:var(--bg1)}.drawer-foot{background:var(--bg1);border-top-color:#2A211A}
+.line-item{border-bottom-color:#2A211A}
+.field input,.field textarea{background:var(--card);border-color:#34291F;color:#fff}
+.field input::placeholder,.field textarea::placeholder{color:#7F746B}
+.field input:focus,.field textarea:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(233,185,73,.2)}
+.choice span{background:var(--card);border-color:#34291F}
+.choice input:checked + span{background:#2A1D14;border-color:var(--orange)}
+.receipt{background:var(--card);border-color:#3A2E24}
+.rewards-text{color:var(--gold2-hi)}
+.rbar .mark{background:var(--card);border-color:#3A2E24}
+.bump{background:var(--card2)}
+.pair{background:var(--card);border-color:#2E251E}.pair:hover{border-color:var(--gold2)}
+.upsell{background:rgba(0,0,0,.65)}.scrim{background:rgba(0,0,0,.6)}
+.upsell-card{background:var(--card);border:1px solid #2E251E}
+.welcome{background:var(--card);border-color:rgba(233,185,73,.5);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.welcome.is-xmas{border-color:#5A2326}
+.w-x{color:#B9ADA2}.w-x:hover{background:#2A1D14}
+.toast{background:var(--gold2);color:#0C0907}.toast i{background:#0C0907;color:var(--gold2)}
+.empty h3,.done h3,.upsell h3,.welcome h3,.pl-right h3{color:#fff}
+.road{background:linear-gradient(180deg,#17110D 0 76%,#2A1D14 76%)}
+.road::after{background:repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 26px,transparent 26px 46px)}
+.loader{background:radial-gradient(60% 60% at 50% 45%,#2A170C,#0C0907)}
+.loader-sub{color:var(--gold2)}
+.loader-bar i{background:repeating-linear-gradient(90deg,var(--orange) 0 20px,var(--gold2) 20px 32px,#fff 32px 40px)}
+.mobile-bar .btn{box-shadow:0 4px 0 #8F3306,0 14px 30px rgba(0,0,0,.5)}
+
+/* live-site parts the template doesn't have: tracking, sold out, track popup */
+.track{background:var(--card2);border-color:rgba(233,185,73,.35)}
+.track.cancelled{background:#2A1416;border-color:#5A2326}
+.track-steps li::before{background:#3A2E24}
+.track-steps li.past::before{background:var(--orange)}
+.track-steps .dot{background:var(--card);border-color:#3A2E24}
+.track-steps li.now .dot{background:var(--card);border-color:var(--gold2);box-shadow:0 0 0 5px rgba(233,185,73,.18)}
+.track-steps b{color:#fff}
+.track-card .ref{background:#2A1D14;color:var(--gold2-hi)}
+.track-pill{background:var(--card);color:#fff;border-color:rgba(233,185,73,.5);box-shadow:0 12px 30px rgba(0,0,0,.55)}
+.track-pill small{color:var(--gold2)}
+.done .ref{background:#2A1D14;color:var(--gold2-hi)}
+.placed-pay{background:#2A1D14;color:#FFD2B0}
+.totals .note,.hint{background:#2A1D14;color:#FFD2B0}
+.totals .note button{color:var(--gold2)}
+.promo-chip{background:#2A1416;border-color:#5A2326;color:#F4A3A6}
+.dish.sold-out .dish-art{filter:grayscale(1) brightness(.7)}
+.lunch-badge{background:var(--gold2);color:#0C0907}
+.dish-tag{box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.boxdeal .alt{color:#FFE3C7}
 </style>
 </head>
 <body>
 
-<div class="loader" id="loader" aria-hidden="true"><div class="loader-inner"><div class="loader-plate"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#fff"/><circle cx="24" cy="24" r="16" fill="#FFF3E8"/><path d="M13 26c0-6 5-10 11-10s11 4 11 10c0 4-5 7-11 7s-11-3-11-7z" fill="#E0662B"/><ellipse cx="29" cy="25" rx="5" ry="3.6" fill="#A0521D" transform="rotate(-25 29 25)"/><ellipse cx="18" cy="24" rx="2.4" ry="1.6" fill="#F5B72A"/></svg></div><div class="loader-word"><span style="--i:0">C</span><span style="--i:1">y</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">h</span><span style="--i:5">i</span><span style="--i:6">a</span></div><div class="loader-sub">Fast Foods</div><div class="loader-bar"><i></i></div></div></div>
+<div class="loader" id="loader" aria-hidden="true"><div class="loader-inner"><div class="loader-plate"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#fff"/><circle cx="24" cy="24" r="16" fill="#FFF3E8"/><path d="M13 26c0-6 5-10 11-10s11 4 11 10c0 4-5 7-11 7s-11-3-11-7z" fill="#E0662B"/><ellipse cx="29" cy="25" rx="5" ry="3.6" fill="#A0521D" transform="rotate(-25 29 25)"/><ellipse cx="18" cy="24" rx="2.4" ry="1.6" fill="#F5B72A"/></svg></div><div class="loader-word"><span style="--i:0">C</span><span style="--i:1">y</span><span style="--i:2">n</span><span style="--i:3" class="amp">&amp;</span><span style="--i:4">S</span><span style="--i:5">i</span><span style="--i:6">p</span></div><div class="loader-sub">Food &amp; Drinks</div><div class="loader-bar"><i></i></div></div></div>
 <script>try{var c=navigator.connection;if(sessionStorage.getItem("cff-seen")||(c&&c.saveData)){document.getElementById("loader").remove();document.documentElement.classList.add("fast")}sessionStorage.setItem("cff-seen","1")}catch(e){}</script>
 <div class="progress-bar" id="progressBar"></div>
 <a class="skip" href="#menu">Skip to menu</a>
 
 <header class="site-header" id="top">
   <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="Cynthia Fast Foods home">
+    <a class="logo" href="#top" aria-label="Cyn&amp;Sip home">
       <span class="logo-mark-wrap">
-        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#F26B1D"/><circle cx="24" cy="24" r="16" fill="#fff"/><path d="M13 26c0-6 5-10 11-10s11 4 11 10c0 4-5 7-11 7s-11-3-11-7z" fill="#E0662B"/><ellipse cx="29" cy="25" rx="5" ry="3.6" fill="#A0521D" transform="rotate(-25 29 25)"/><ellipse cx="18" cy="24" rx="2.4" ry="1.6" fill="#F5B72A"/></svg>
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#F26B1D"/><path d="M15.5 18h17l-2.1 18.6a3 3 0 0 1-3 2.6h-6.8a3 3 0 0 1-3-2.6z" fill="#fff"/><path d="M16.6 25.5h14.8l-.9 7.5H17.5z" fill="#E9B949"/><rect x="13.5" y="14" width="21" height="5" rx="2.5" fill="#E9B949"/><path d="M26.5 14l3.4-7.6h3.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
         <svg class="santa-hat" viewBox="0 0 64 50" aria-hidden="true"><use href="#santaHat"/></svg>
       </span>
-      <span class="logo-text"><b>Cynthia</b><span>Fast Foods</span></span>
+      <span class="logo-text"><b>Cyn<i>&amp;</i>Sip</b><span>Food &amp; Drinks</span></span>
     </a>
     <ul class="nav-links">
       <li><a href="#menu">Menu</a></li>
@@ -824,8 +957,8 @@ section[id]{scroll-margin-top:80px}
     <div class="wrap hero-grid">
       <div>
         <a class="xmas-pill" href="#menu" data-xmas-go><b>NEW</b><span>Christmas menu is here · <span id="pillCode">15% off with XMAS15</span></span></a>
-        <h1 id="heroTitle"><span class="line">Hot jollof.</span><span class="line">Crispy chicken.</span><span class="line">At your door.</span></h1>
-        <p class="hero-lede" id="heroLede">Freshly cooked rice dishes, local favourites, burgers and shawarma from Cynthia's kitchen. Order in a minute, eat in about thirty.</p>
+        <h1 id="heroTitle"><span class="line">Hot food.</span><span class="line">Cold sips.</span><span class="line">At your door.</span></h1>
+        <p class="hero-lede" id="heroLede">Freshly cooked jollof, local favourites, burgers, shawarma and chilled drinks from the Cyn&amp;Sip kitchen. Order in a minute, eat in about thirty.</p>
         <div class="hero-ctas">
           <button class="btn btn-white" data-scroll="#menu">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
@@ -845,6 +978,7 @@ section[id]{scroll-margin-top:80px}
         <div class="steam"><span></span><span></span><span></span></div>
         <div class="floaters" id="floaters"><div class="floater" data-depth="0.9" style="top:4%;left:0%;--w:72px"><svg viewBox="0 0 60 60"><path d="M8 46c12 5 32-3 40-24 2-6 0-10-4-10-4 14-16 25-32 27-5 1-7 5-4 7z" fill="#D7261E"/><path d="M16 42c9-1 19-7 25-17" stroke="#F06A5A" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M44 13c0-5 2-9 7-9" stroke="#2E8B3A" stroke-width="4.5" stroke-linecap="round" fill="none"/></svg></div><div class="floater" data-depth="0.5" style="top:0%;left:58%;--w:46px"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#D7261E"/><circle cx="30" cy="30" r="20" fill="#F0584A"/><path d="M30 12v36M12 30h36" stroke="#D7261E" stroke-width="3"/><g fill="#FFE3A0"><ellipse cx="22" cy="22" rx="2.5" ry="4"/><ellipse cx="38" cy="22" rx="2.5" ry="4"/><ellipse cx="22" cy="38" rx="2.5" ry="4"/><ellipse cx="38" cy="38" rx="2.5" ry="4"/></g></svg></div><div class="floater" data-depth="0.7" style="top:42%;left:-7%;--w:50px"><svg viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="24" ry="20" fill="none" stroke="#B5487A" stroke-width="6"/><ellipse cx="30" cy="30" rx="15" ry="12" fill="none" stroke="#E6A3C3" stroke-width="4"/></svg></div><div class="floater" data-depth="1.2" style="top:52%;left:95%;--w:42px"><svg viewBox="0 0 60 60"><g fill="#fff" stroke="#EADFC8" stroke-width="1"><ellipse cx="18" cy="22" rx="8" ry="3.5" transform="rotate(-30 18 22)"/><ellipse cx="38" cy="16" rx="8" ry="3.5" transform="rotate(20 38 16)"/><ellipse cx="30" cy="36" rx="8" ry="3.5" transform="rotate(-60 30 36)"/><ellipse cx="46" cy="40" rx="8" ry="3.5" transform="rotate(10 46 40)"/><ellipse cx="14" cy="44" rx="8" ry="3.5" transform="rotate(40 14 44)"/></g></svg></div><div class="floater" data-depth="0.6" style="top:34%;left:93%;--w:46px"><svg viewBox="0 0 60 60"><path d="M8 52C6 26 24 8 54 6c0 30-18 48-46 46z" fill="#3E9B4F"/><path d="M10 50C22 36 34 24 50 10" stroke="#2C7A3B" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="floater" data-depth="1" style="top:72%;left:88%;--w:50px"><svg viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="26" ry="20" fill="#C9661B"/><ellipse cx="30" cy="29" rx="20" ry="14" fill="#F5B72A"/><ellipse cx="25" cy="25" rx="7" ry="4" fill="#FFD966"/></svg></div><div class="floater" data-depth="0.8" style="top:84%;left:26%;--w:48px"><svg viewBox="0 0 60 60"><path d="M8 52C6 26 24 8 54 6c0 30-18 48-46 46z" fill="#3E9B4F"/><path d="M10 50C22 36 34 24 50 10" stroke="#2C7A3B" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="floater" data-depth="1.3" style="top:90%;left:64%;--w:36px"><svg viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="26" ry="20" fill="#C9661B"/><ellipse cx="30" cy="29" rx="20" ry="14" fill="#F5B72A"/><ellipse cx="25" cy="25" rx="7" ry="4" fill="#FFD966"/></svg></div><div class="floater xmas-only" data-depth="1.1" style="top:3%;left:30%;--w:40px"><svg viewBox="0 0 60 60"><path d="M30 4l7.6 15.4 17 2.5-12.3 12 2.9 16.9L30 42.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z" fill="#F5B72A"/><path d="M30 12l4.6 9.4 10.4 1.5" stroke="#FFE08A" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="floater xmas-only" data-depth="0.75" style="top:64%;left:-3%;--w:58px"><svg viewBox="0 0 60 40"><use href="#holly"/></svg></div><div class="floater xmas-only" data-depth="1.25" style="top:94%;left:44%;--w:30px"><svg viewBox="0 0 60 60"><path d="M30 4l7.6 15.4 17 2.5-12.3 12 2.9 16.9L30 42.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z" fill="#fff"/></svg></div></div>
         <div class="price-sticker" id="priceSticker"><svg class="sticker-hat" viewBox="0 0 64 50" aria-hidden="true"><use href="#santaHat"/></svg><small id="stickerLabel">Jollof &amp;<br>chicken</small><b id="stickerPrice">GH₵75</b></div>
+        <div class="hero-cup" id="heroCup" aria-hidden="true"></div>
         <div class="hero-note" id="heroNote"><i></i><span>Kitchen is cooking now</span></div>
       </div>
     </div>
@@ -973,10 +1107,10 @@ section[id]{scroll-margin-top:80px}
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="logo" href="#top" aria-label="Back to top">
-          <span class="logo-mark-wrap"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#F26B1D"/><circle cx="24" cy="24" r="16" fill="#fff"/><path d="M13 26c0-6 5-10 11-10s11 4 11 10c0 4-5 7-11 7s-11-3-11-7z" fill="#E0662B"/><ellipse cx="29" cy="25" rx="5" ry="3.6" fill="#A0521D" transform="rotate(-25 29 25)"/><ellipse cx="18" cy="24" rx="2.4" ry="1.6" fill="#F5B72A"/></svg><svg class="santa-hat" viewBox="0 0 64 50" aria-hidden="true"><use href="#santaHat"/></svg></span>
-          <span class="logo-text"><b>Cynthia</b><span>Fast Foods</span></span>
+          <span class="logo-mark-wrap"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#F26B1D"/><path d="M15.5 18h17l-2.1 18.6a3 3 0 0 1-3 2.6h-6.8a3 3 0 0 1-3-2.6z" fill="#fff"/><path d="M16.6 25.5h14.8l-.9 7.5H17.5z" fill="#E9B949"/><rect x="13.5" y="14" width="21" height="5" rx="2.5" fill="#E9B949"/><path d="M26.5 14l3.4-7.6h3.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><svg class="santa-hat" viewBox="0 0 64 50" aria-hidden="true"><use href="#santaHat"/></svg></span>
+          <span class="logo-text"><b>Cyn<i>&amp;</i>Sip</b><span>Food &amp; Drinks</span></span>
         </a>
-        <p class="foot-blurb">Freshly cooked Ghanaian favourites and fast food, delivered hot or ready for pickup.</p>
+        <p class="foot-blurb">Freshly cooked Ghanaian favourites, fast food and cold drinks, delivered hot or ready for pickup.</p>
         <button class="btn btn-orange" data-open-cart>Order food</button>
       </div>
       <div class="foot-col"><h3>Opening hours</h3><ul id="footHours"></ul></div>
@@ -994,7 +1128,7 @@ section[id]{scroll-margin-top:80px}
       </ul></div>
     </div>
     <div class="foot-bottom">
-      <span>© <span id="year"></span> Cynthia Fast Foods. Cooked with love.</span>
+      <span>© <span id="year"></span> Cyn&amp;Sip. Cooked with love.</span>
       <span id="footGreeting">Delivery and pickup, every day.</span>
     </div>
   </div>
@@ -1055,7 +1189,7 @@ section[id]{scroll-margin-top:80px}
    EDIT YOUR BUSINESS DETAILS HERE
    ============================================================ */
 const BUSINESS = {
-  name: "Cynthia Fast Foods",
+  name: "Cyn&Sip",
   phoneDisplay: "050 873 9020",
   whatsapp: "233240104225",          // country code + number, no + or spaces
   address: "",                         // add your street/area here, e.g. "Osu, Oxford Street, Accra"
@@ -1141,7 +1275,7 @@ const MENU = [
   {id:"waakye",   cat:"local", name:"Waakye special", desc:"Rice and beans with boiled egg, fried fish, gari, spaghetti and our house shito.", price:60, art:"waakye", tag:"Local pick"},
   {id:"banku",    cat:"local", name:"Banku & grilled tilapia", desc:"Two balls of soft banku with a whole grilled tilapia and hot green pepper.", price:120, art:"banku"},
   {id:"redred",   cat:"local", name:"Red red & plantain", desc:"Black-eyed bean stew cooked in palm oil, with sweet fried plantain and gari.", price:45, art:"redred"},
-  {id:"burger",   cat:"grill", name:"Cynthia's beef burger", desc:"Flame-grilled beef patty, cheese, lettuce, tomato and our special sauce. Served with fries.", price:65, art:"burger"},
+  {id:"burger",   cat:"grill", name:"Signature beef burger", desc:"Flame-grilled beef patty, cheese, lettuce, tomato and our special sauce. Served with fries.", price:65, art:"burger"},
   {id:"chicken-burger", cat:"grill", name:"Crispy chicken burger", desc:"Crunchy fried chicken fillet, creamy slaw and pickles in a soft toasted bun.", price:60, art:"chickenburger"},
   {id:"shawarma", cat:"grill", name:"Chicken shawarma", desc:"Spiced chicken, cabbage, carrot, mayo and pepper sauce wrapped in warm pita.", price:55, art:"shawarma"},
   {id:"kelewele", cat:"sides", name:"Kelewele", desc:"Ripe plantain cubes spiced with ginger and pepper, fried golden. Comes with groundnuts.", price:25, art:"kelewele"},
@@ -1154,7 +1288,7 @@ const MENU = [
 ];
 const DEALS = [
   {id:"deal-jollof",   cat:"deals", name:"Jollof meal deal", desc:"Jollof & grilled chicken with kelewele and a chilled sobolo.", price:100, was:115, art:"jollof", tag:"Save GH₵15"},
-  {id:"deal-burger",   cat:"deals", name:"Burger meal deal", desc:"Cynthia's beef burger with fries and a chilled soda.", price:90, was:102, art:"burger", tag:"Save GH₵12"},
+  {id:"deal-burger",   cat:"deals", name:"Burger meal deal", desc:"Our signature beef burger with fries and a chilled soda.", price:90, was:102, art:"burger", tag:"Save GH₵12"},
   {id:"deal-shawarma", cat:"deals", name:"Shawarma for two", desc:"Two chicken shawarmas and two chilled sodas to share.", price:115, was:134, art:"shawarma", tag:"Save GH₵19"}
 ];
 if (BOOSTERS.mealDeals) MENU.unshift(...DEALS);
@@ -1420,7 +1554,7 @@ function renderDrawer(){
         <p class="placed-pay">Pay ${o.pay === "Cash" ? "in cash" : "with Mobile Money"} ${o.mode === "pickup" ? "when you pick up your food" : "when your food arrives"}.</p>
         ${receipt}
         <a class="btn btn-block" style="border:2px solid var(--line)" href="tel:${BUSINESS.phoneDisplay.replace(/\s/g, "")}">Call us: ${BUSINESS.phoneDisplay}</a>
-        <p class="small-note">Questions about your order? <a href="https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent("Hi Cynthia Fast Foods, about my order " + o.ref)}" target="_blank" rel="noopener">Chat with us on WhatsApp</a>.</p>
+        <p class="small-note">Questions about your order? <a href="https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent("Hi " + BUSINESS.name + ", about my order " + o.ref)}" target="_blank" rel="noopener">Chat with us on WhatsApp</a>.</p>
       </div>`;
     } else {
       body.innerHTML = `
@@ -1712,7 +1846,7 @@ function paintTrack(){
     $("#tpSub").textContent = t.status === "cancelled" ? "Cancelled" : st ? st[1] : "Order received";
     pill.classList.toggle("final", trackFinal(t));
   }
-  if (!$("#trackPop").hidden){ $("#trackRef").textContent = `Order ${t ? t.ref : ""}`; $("#trackBody").innerHTML = trackHTML(t) + `<div class="act-row"><a class="btn btn-line btn-sm" href="tel:${BUSINESS.phoneDisplay.replace(/\s/g, "")}">Call us</a><a class="btn wa btn-sm" href="https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent("Hi Cynthia Fast Foods, about my order " + (t ? t.ref : ""))}" target="_blank" rel="noopener">WhatsApp</a></div>`; }
+  if (!$("#trackPop").hidden){ $("#trackRef").textContent = `Order ${t ? t.ref : ""}`; $("#trackBody").innerHTML = trackHTML(t) + `<div class="act-row"><a class="btn btn-line btn-sm" href="tel:${BUSINESS.phoneDisplay.replace(/\s/g, "")}">Call us</a><a class="btn wa btn-sm" href="https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent("Hi " + BUSINESS.name + ", about my order " + (t ? t.ref : ""))}" target="_blank" rel="noopener">WhatsApp</a></div>`; }
 }
 async function pollTrack(){
   clearTimeout(trackTimer);
@@ -2072,8 +2206,8 @@ function buildOrnaments(){
   $("#ornaments").innerHTML = spots.map(o => `<div class="orn${o.sm ? " hide-sm" : ""}" style="left:${o.l};--len:${o.len}px;--s:${o.s}px;--d:${o.d}s;margin-left:-${o.s / 2}px">${ORNAMENT(o.c[0], o.c[1])}</div>`).join("");
 }
 function buildMarquee(){
-  const words = XMAS ? ["Christmas feasts", "Smoky jollof", "Party packs", "Kelewele", "Crispy chicken", "Shawarma", "Fresh sobolo", "Merry Christmas"]
-                     : ["Smoky jollof", "Waakye", "Kelewele", "Crispy chicken", "Shawarma", "Banku & tilapia", "Fresh sobolo", "Beef burgers"];
+  const words = XMAS ? ["Christmas feasts", "Cold sips", "Smoky jollof", "Party packs", "Crispy chicken", "Fresh sobolo", "Shawarma", "Merry Christmas"]
+                     : ["Hot food", "Cold sips", "Smoky jollof", "Fresh sobolo", "Crispy chicken", "Pineapple ginger", "Shawarma", "Kelewele"];
   const plate = `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#fff"/><path d="M11 26c0-7 6-12 13-12s13 5 13 12c0 5-6 8-13 8s-13-3-13-8z" fill="#E0662B"/><ellipse cx="30" cy="25" rx="6" ry="4.2" fill="#A0521D" transform="rotate(-25 30 25)"/></svg>`;
   const chilli = `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 46c12 5 32-3 40-24 2-6 0-10-4-10-4 14-16 25-32 27-5 1-7 5-4 7z" fill="#fff"/><path d="M44 13c0-5 2-9 7-9" stroke="#FFE3A6" stroke-width="4.5" stroke-linecap="round" fill="none"/></svg>`;
   const star = `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4l7.6 15.4 17 2.5-12.3 12 2.9 16.9L30 42.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z" fill="#FFE3A6"/></svg>`;
@@ -2113,7 +2247,7 @@ function setupXmas(){
   if (!XMAS) return;
   const X = CHRISTMAS.promo, plate = byId("xmas-plate");
   document.querySelectorAll(".xmas-only-li").forEach(li => li.hidden = false);
-  $("#heroLede").textContent = "Feast boxes, party packs and festive plates from Cynthia's kitchen. Order in a minute, eat in about thirty.";
+  $("#heroLede").textContent = "Feast boxes, party packs and festive plates from the Cyn&Sip kitchen. Order in a minute, eat in about thirty.";
   $("#heroBoxLink").textContent = "See the feast box";
   $("#pillCode").textContent = xmasPromoLive() ? `${X.percent}% off with ${X.code}` : "Feast boxes & party packs";
   if (plate){ $("#stickerLabel").innerHTML = "Christmas<br>plate"; $("#stickerPrice").textContent = `${BUSINESS.currency}${plate.price}`; }
@@ -2324,7 +2458,7 @@ function initMotion(){
   window.addEventListener("load", () => ScrollTrigger.refresh());
 }
 
-$("#heroArt").innerHTML = ART.jollof();
+$("#heroArt").innerHTML = ART.jollof(); $("#heroCup").innerHTML = ART.pineapple();
 renderBanner(); buildMarquee(); setupXmas(); renderFaq(); renderFooter(); initPlanner(); initAgain();
 if (BUSINESS.address){ $("#addrText").textContent = BUSINESS.address; $("#addrSub").textContent = "Look for the orange and white sign"; }
 $("#waText").textContent = BUSINESS.whatsapp.replace(/^233/, "0").replace(/^(\d{3})(\d{3})(\d+)$/, "$1 $2 $3");

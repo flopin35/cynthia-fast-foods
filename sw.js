@@ -1,6 +1,6 @@
 /* Cynthia Fast Foods: makes the website load fast on repeat visits and open without internet.
    Only the customer site is handled here. /admin, /app, /api and /download are left alone. */
-const V = "cff-site-v1";
+const V = "cff-site-v2";
 const CORE = ["/", "/favicon.svg", "/apple-touch-icon.png", "/site.webmanifest", "/icons/icon-192.png"];
 const CDN = /^https:\/\/(cdnjs\.cloudflare\.com|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 const SKIP = /^\/(admin|app|api|download)(\/|$)/;

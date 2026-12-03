@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cynthia Orders</title>
+<title>Cyn&amp;Sip Orders</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#CC4A0A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Cynthia Orders">
+<meta name="apple-mobile-web-app-title" content="Cyn&amp;Sip Orders">
 <link rel="manifest" href="/app/manifest.webmanifest">
 <link rel="icon" href="/app/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/app/icons/apple-touch-icon.png">
@@ -171,7 +171,7 @@ main{padding:1rem 1rem calc(5.5rem + var(--bot))}
 <section class="login" id="loginView" hidden>
   <form id="loginForm">
     <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#F26B1D"/><circle cx="24" cy="24" r="16" fill="#fff"/><path d="M13 26c0-6 5-10 11-10s11 4 11 10c0 4-5 7-11 7s-11-3-11-7z" fill="#E0662B"/><ellipse cx="29" cy="25" rx="5" ry="3.6" fill="#A0521D" transform="rotate(-25 29 25)"/></svg>
-    <h1>Cynthia Orders</h1>
+    <h1>Cyn&amp;Sip Orders</h1>
     <p>Log in to see your orders</p>
     <input type="email" id="email" placeholder="Email" autocomplete="username" required aria-label="Email">
     <input type="password" id="pass" placeholder="Password" autocomplete="current-password" required aria-label="Password">
@@ -186,7 +186,7 @@ main{padding:1rem 1rem calc(5.5rem + var(--bot))}
     <div class="top-in">
       <div class="top-row">
         <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#F26B1D"/><circle cx="24" cy="24" r="16" fill="#fff"/><path d="M13 26c0-6 5-10 11-10s11 4 11 10c0 4-5 7-11 7s-11-3-11-7z" fill="#E0662B"/><ellipse cx="29" cy="25" rx="5" ry="3.6" fill="#A0521D" transform="rotate(-25 29 25)"/></svg>
-        <h1>Cynthia<small id="viewName">Orders</small></h1>
+        <h1>Cyn&amp;Sip<small id="viewName">Orders</small></h1>
         <span class="net" id="net"><i></i><span>Live</span></span>
         <button class="icon-btn" id="menuBtn" aria-label="Menu" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
       </div>
@@ -320,7 +320,7 @@ function render(){
   $("#todayCount").textContent = today.length ? `${today.length} order${today.length === 1 ? "" : "s"}` : "";
   $("#newList").innerHTML = fresh.length ? fresh.map(card).join("") : emptyBox("No new orders", "New website orders appear here the moment they come in.");
   $("#todayList").innerHTML = today.length ? today.map(card).join("") : emptyBox("Nothing else today yet", "Confirmed and walk-in orders from today show here.");
-  document.title = (fresh.length ? `(${fresh.length}) ` : "") + "Cynthia Orders";
+  document.title = (fresh.length ? `(${fresh.length}) ` : "") + "Cyn&Sip Orders";
   try { fresh.length ? navigator.setAppBadge && navigator.setAppBadge(fresh.length) : navigator.clearAppBadge && navigator.clearAppBadge(); } catch(e){}
   renderHistory();
 }

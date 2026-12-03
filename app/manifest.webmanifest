@@ -1,7 +1,7 @@
 {
-  "name": "Cynthia Orders",
+  "name": "Cyn&Sip Orders",
   "short_name": "Orders",
-  "description": "See Cynthia Fast Foods orders as they come in, plus your full order history.",
+  "description": "See Cyn&Sip orders as they come in, plus your full order history.",
   "id": "/app/",
   "start_url": "/app/",
   "scope": "/app/",
