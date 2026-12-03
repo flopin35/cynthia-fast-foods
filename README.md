@@ -83,3 +83,15 @@ Until these rules are published, the website still takes orders normally: the tr
 - `/sw.js` saves the website on the customer's phone, so repeat visits open instantly and the menu still opens without internet. It never touches `/admin`, `/app`, `/api` or `/download`.
 - The intro loading screen only shows on the first visit of a session, and is skipped when the phone has Data Saver on.
 - `site.webmanifest` lets customers add the website to their home screen.
+
+## Prices and VAT
+
+Menu prices on the site are before tax. The cart adds a "VAT & levies (20%)" line
+(15% VAT + 2.5% NHIL + 2.5% GETFund). To change or turn it off, edit `BUSINESS.tax`
+near the top of the script in `index.html` (`on`, `rate`, `label`) and the matching
+`TAX` line in `admin/index.html`. Walk-in sales in the admin have a tick box to add it.
+
+Dishes with choices (yam fried/boiled, Coke or Sprite) and extras (egg, sausage,
+chicken, fish…) open a picker. Cart items are stored as `dish~choice+extra+extra`.
+To mark a choice or extra sold out in the Orders app, use its id from `menu.json`
+(for example `yam~fried`, `egg`, `coke-can~sprite`).

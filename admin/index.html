@@ -171,6 +171,7 @@ textarea.paste:focus,.fld input:focus,.fld select:focus{outline:none;border-colo
 .step{display:inline-flex;align-items:center;gap:.2rem;background:var(--green-mist);border-radius:999px;padding:3px}
 .step button{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--green);font-weight:800}
 .step output{min-width:26px;text-align:center;font-weight:700}
+.walk-tax{display:flex;gap:.5rem;align-items:center;font-size:.9rem;margin:1rem 0 .3rem;cursor:pointer}.walk-tax input{width:18px;height:18px;accent-color:var(--hibiscus,#E8552B)}
 .walk-cat{font-size:.82rem;font-weight:700;color:var(--ink-soft);margin:.8rem 0 .2rem}
 .toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,160%);background:var(--ink);color:#fff;padding:.75rem 1.2rem;border-radius:999px;font-weight:600;z-index:70;transition:transform .25s;visibility:hidden}
 .toast.show{transform:translate(-50%,0);visibility:visible}
@@ -417,25 +418,29 @@ tr.is-new td{background:#FFFBEA}
    MENU (keep in step with the website)
    ============================================================ */
 const CUR = "GH₵";
-const CATS = {rice:"Rice dishes", local:"Local favourites", grill:"Burgers & wraps", sides:"Sides", drinks:"Drinks", deals:"Deals", xmas:"Christmas", other:"Other"};
-const CAT_COLORS = {rice:"#CC4A0A", local:"#F5B72A", grill:"#E8552B", sides:"#C8205E", drinks:"#5B8DEF", deals:"#7A4A2A", xmas:"#C0262D", other:"#B9B2A8"};
+const CATS = {rice:"Rice", local:"Local dishes", noodles:"Noodles & pasta", extras:"Extras", drinks:"Drinks", deals:"Combos", xmas:"Christmas", grill:"Burgers & wraps (old menu)", sides:"Sides (old menu)", other:"Other"};
+const CAT_COLORS = {rice:"#CC4A0A", local:"#F5B72A", noodles:"#E8552B", extras:"#8E5536", drinks:"#5B8DEF", deals:"#7A4A2A", xmas:"#C0262D", grill:"#D9822B", sides:"#C8205E", other:"#B9B2A8"};
+const TAX = {rate:0.20, label:"VAT & levies (20%)"}; // keep in step with the website
 const MENU = [
-  ["jollof","rice","Jollof & grilled chicken",75],["fried-rice","rice","Fried rice & chicken",70],["assorted","rice","Assorted jollof",95],
-  ["waakye","local","Waakye special",60],["banku","local","Banku & grilled tilapia",120],["redred","local","Red red & plantain",45],
-  ["burger","grill","Signature beef burger",65],["chicken-burger","grill","Crispy chicken burger",60],["shawarma","grill","Chicken shawarma",55],
-  ["kelewele","sides","Kelewele",25],["fries","sides","Fries",25],["yam","sides","Fried yam & pepper",30],
-  ["sobolo","drinks","Sobolo",15],["pineginger","drinks","Pineapple ginger",15],["soda","drinks","Chilled soda",12],["water","drinks","Bottled water",5],
-  ["family-box","deals","Family box (feeds 4)",340],
-  ["xmas-feast","xmas","Christmas feast box (feeds 6)",499],["xmas-plate","xmas","Christmas plate",115],["xmas-two","xmas","Christmas date for two",210],["xmas-office","xmas","Office party pack (10 shawarmas)",560],
-  ["deal-jollof","deals","Jollof meal deal",100],["deal-burger","deals","Burger meal deal",90],["deal-shawarma","deals","Shawarma for two",115],
-  ["meal-addon","sides","Meal add-on: kelewele + sobolo",35,1],["bump","drinks","Sobolo (checkout deal)",10,1],["gift","sides","Kelewele (free reward)",0,1]
+  ["jollof","rice","Jollof rice",50],["plain-rice","rice","Plain rice & stew",20],
+  ["fufu","local","Fufu",70],["banku-okro","local","Banku & okro",40],["yam~fried","local","Yam (fried)",70],["yam~cooked","local","Yam (boiled)",60],
+  ["indomie","noodles","Indomie",40],["spaghetti","noodles","Spaghetti",35],
+  ["x-egg","extras","Extra egg",5],["x-sausage","extras","Extra sausage",5],["x-chicken","extras","Extra chicken (rice)",15],["x-chicken-b","extras","Extra chicken (banku)",20],["x-big-chicken","extras","Extra big chicken",20],
+  ["x-fish","extras","Extra fish",20],["x-koobi","extras","Extra fish (koobi)",20],["x-meat","extras","Extra meat",20],["x-salad","extras","Extra salad",20],["x-crab","extras","Extra crab",10],["x-tilapia","extras","Tilapia",50],
+  ["coke-can~coke","drinks","Coke (can)",10],["coke-can~sprite","drinks","Sprite (can)",10],["coke-bottle~coke","drinks","Coke (bottle)",6],["coke-bottle~sprite","drinks","Sprite (bottle)",6],
+  ["coke-big~coke","drinks","Coke (big)",30],["coke-big~sprite","drinks","Sprite (big)",30],["malt-can","drinks","Malt (can)",12],["malt-big","drinks","Malt (big)",15],
+  ["bb-cocktail","drinks","BB cocktail (can)",15],["don-simon","drinks","Don Simon",40],["ceres","drinks","Ceres",40],["kalyppo","drinks","Kalyppo",10],["water","drinks","Water",2.5],
+  ["deal-jollof","deals","Jollof combo",65],["deal-fufu","deals","Fufu & tilapia combo",120],["deal-banku","deals","Banku & okro feast",82],["family-box","deals","Family box (feeds 4)",249],
+  ["xmas-feast","xmas","Christmas feast box (feeds 6)",379],["xmas-plate","xmas","Christmas plate",69],["xmas-two","xmas","Christmas date for two",129],["xmas-office","xmas","Office party pack (10 jollof)",549],
+  ["meal-addon","drinks","Meal add-on: egg + Coke or Sprite (can)",12,1],["bump","drinks","Malt (can) (checkout deal)",10,1],["gift","drinks","Kalyppo (free reward)",0,1]
 ].map(([id,cat,name,price,hidden]) => ({id,cat,name,price,hidden:!!hidden}));
-const isDeal = n => /meal deal|for two|family box/i.test(n);
+const isDeal = n => /combo|feast|family box/i.test(n);
 const isAddon = n => /^meal add-on/i.test(n);
 const isBump = n => /\(checkout deal\)/i.test(n);
 const isGift = n => /\(free reward\)/i.test(n);
-const byName = n => { const k = n.trim().toLowerCase(); return MENU.find(m => m.name.toLowerCase() === k) || (/\((checkout deal|free reward)\)$/.test(k) ? MENU.find(m => m.name.toLowerCase() === k.replace(/\s*\((checkout deal|free reward)\)$/, "")) : null); };
-const money = n => `${CUR} ${Math.round(n).toLocaleString("en-GH")}`;
+const byName = n => { const k = n.trim().toLowerCase(), b = k.split(" + ")[0]; return MENU.find(m => m.name.toLowerCase() === k) || (b !== k ? MENU.find(m => m.name.toLowerCase() === b) : null) || (/\((checkout deal|free reward)\)$/.test(k) ? MENU.find(m => m.name.toLowerCase() === k.replace(/\s*\((checkout deal|free reward)\)$/, "")) : null); };
+const money = n => { const v = Math.round((+n || 0) * 100) / 100; return `${CUR} ${v.toLocaleString("en-GH", Number.isInteger(v) ? {} : {minimumFractionDigits:2, maximumFractionDigits:2})}`; };
+const r2 = n => Math.round(n * 100) / 100;
 const DAY = 86400000;
 const WD = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const WDS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -469,7 +474,7 @@ const orders = () => demo ? demoOrders : realOrders.filter(o => o.status !== "ca
 function makeDemo(){
   let seed = 20261101; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const pick = arr => { const t = arr.reduce((a,[,w]) => a+w, 0); let x = r()*t; for (const [v,w] of arr){ if ((x -= w) <= 0) return v; } return arr[0][0]; };
-  const mains = [["jollof",30],["fried-rice",16],["waakye",14],["assorted",8],["banku",6],["redred",6],["burger",9],["chicken-burger",6],["shawarma",11]];
+  const mains = [["jollof",30],["plain-rice",16],["fufu",12],["banku-okro",12],["yam~fried",7],["yam~cooked",5],["indomie",10],["spaghetti",7]];
   const names = ["Ama","Kofi","Akosua","Kwame","Efua","Yaw","Abena","Kojo","Adwoa","Kwesi","Esi","Nana","Afia","Kwabena","Selorm","Dede","Naa","Elikem"];
   const phones = Array.from({length:220}, () => "024" + String(Math.floor(r()*9e6+1e6)));
   const out = []; const now = Date.now(); const today = new Date(); today.setHours(0,0,0,0);
@@ -485,15 +490,15 @@ function makeDemo(){
       const add = (id,q=1) => items[id] = (items[id]||0) + q;
       const online = r() >= 0.3;
       if (r() < 0.04) add("family-box");
-      else if (r() < 0.14) add(pick([["deal-jollof",5],["deal-burger",3],["deal-shawarma",2]]));
+      else if (r() < 0.14) add(pick([["deal-jollof",5],["deal-fufu",3],["deal-banku",2]]));
       else {
         const m = pick(mains); add(m, r() < 0.3 ? 2 : 1);
         if (r() < 0.25) add(pick(mains));
-        if (["burger","chicken-burger"].includes(m) && r() < 0.6) add("fries");
-        if (["jollof","redred","assorted"].includes(m) && r() < 0.45) add("kelewele");
-        if (r() < 0.12) add("yam");
+        if (["jollof","yam~fried","yam~cooked","indomie"].includes(m) && r() < 0.45) add("x-egg");
+        if (m === "plain-rice" && r() < 0.7) add(pick([["x-chicken",5],["x-fish",2],["x-meat",2],["x-big-chicken",1]]));
+        if (m === "fufu" && r() < 0.5) add("x-tilapia");
         if (online && r() < 0.22) add("meal-addon");
-        if (r() < 0.65) add(m === "jollof" || m === "waakye" ? pick([["sobolo",5],["soda",3],["water",1],["pineginger",2]]) : pick([["soda",4],["sobolo",3],["pineginger",2],["water",1]]), r()<0.3?2:1);
+        if (r() < 0.65) add(pick([["coke-can~coke",5],["coke-can~sprite",3],["malt-can",4],["kalyppo",2],["water",2],["bb-cocktail",1],["coke-bottle~coke",2]]), r()<0.3?2:1);
       }
       if (online && r() < 0.26) add("bump");
       const its = Object.entries(items).map(([id,q]) => { const m = MENU.find(x => x.id === id); return {id, name:m.name, cat:m.cat, price:m.price, q}; });
@@ -507,7 +512,7 @@ function makeDemo(){
       const fee = mode === "delivery" && subtotal - discount < 200 ? 15 : 0;
       const ph = phones[Math.floor(Math.pow(r(),2.2)*phones.length)];
       out.push({id:"demo"+out.length, ref: walk ? "Walk-in" : "CFF-" + Math.floor(r()*1679616).toString(36).toUpperCase().padStart(4,"0"),
-        ts, items:its, subtotal, fee, discount, promo, total:subtotal-discount+fee, mode, pay: r() < 0.62 ? "Mobile Money" : "Cash", source: walk ? "walk-in" : "whatsapp",
+        ts, items:its, subtotal, fee, discount, promo, total: walk ? r2(subtotal - discount) : r2((subtotal - discount + fee) * (1 + TAX.rate)), mode, pay: r() < 0.62 ? "Mobile Money" : "Cash", source: walk ? "walk-in" : "whatsapp",
         customer: walk ? "" : names[Math.floor(r()*names.length)], phone: walk ? "" : ph});
     }
   }
@@ -732,10 +737,10 @@ function insights(all, cur, prev, w){
     out.push({tone:"idea", ic:"🤝", t:`${a} + ${b} sell together`, p:`Bought together in ${bp[1]} orders.${pa && pb ? ` Try a combo at ${money(Math.round((pa+pb)*0.9/5)*5)} (normally ${money(pa+pb)}).` : " Try offering them as a combo."}`}); }
   // 5. free delivery threshold
   const del = cur.filter(o => o.mode === "delivery"); const near = del.filter(o => o.subtotal >= 150 && o.subtotal < 200);
-  if (del.length >= 5 && near.length / del.length >= 0.15) out.push({tone:"idea", ic:"🛵", t:`${Math.round(near.length/del.length*100)}% of deliveries were just under free delivery`, p:`They spent GH₵150–199. Suggest a kelewele or drink at checkout to tip them over GH₵200.`});
+  if (del.length >= 5 && near.length / del.length >= 0.15) out.push({tone:"idea", ic:"🛵", t:`${Math.round(near.length/del.length*100)}% of deliveries were just under free delivery`, p:`They spent GH₵150–199. Suggest an extra egg or a drink at checkout to tip them over GH₵200.`});
   // 6. average order idea
   const drinkRate = cur.filter(o => o.items.some(i => (i.cat || (byName(i.name)||{}).cat) === "drinks")).length / cur.length;
-  if (drinkRate < 0.5) out.push({tone:"idea", ic:"🥤", t:`Only ${Math.round(drinkRate*100)}% of orders include a drink`, p:`Offering sobolo with every meal could add about ${money(cur.length*(0.6-drinkRate)*15)} in this period.`});
+  if (drinkRate < 0.5) out.push({tone:"idea", ic:"🥤", t:`Only ${Math.round(drinkRate*100)}% of orders include a drink`, p:`Offering a canned Coke, Sprite or malt with every meal could add about ${money(cur.length*(0.6-drinkRate)*15)} in this period.`});
   // 6b. boosters
   const bs = boosterStats(cur);
   if (bs.online >= 10 && bs.bumpRate > 0) out.push({tone:"good", ic:"🚀", t:`${Math.round(bs.bumpRate*100)}% of online orders took the checkout offer`, p:`Add-ons brought in ${money(bs.extra)} extra this period. Try a different drink in the offer to compare.`});
@@ -833,7 +838,7 @@ function parseOrder(text){
   while ((m = re.exec(t))){
     const q = +m[1], name = m[2].replace(/^[•*\-\s]+/,"").trim(), lineTotal = +m[3].replace(/,/g,"");
     const menu = byName(name);
-    items.push({id: menu ? menu.id : name.toLowerCase().replace(/[^a-z0-9]+/g,"-"), name: menu ? menu.name : name, cat: menu ? menu.cat : "other", price: Math.round(lineTotal / q * 100) / 100, q});
+    items.push({id: menu ? menu.id : name.toLowerCase().replace(/[^a-z0-9]+/g,"-"), name: menu && !/ \+ /.test(name) ? menu.name : name, cat: menu ? menu.cat : "other", price: Math.round(lineTotal / q * 100) / 100, q});
   }
   const ref = (t.match(/\b(CFF-[A-Z0-9]{3,8})\b/i) || [])[1];
   const totM = t.match(/Total:\s*(?:GH[₵¢C]|GHS)?\s*([\d,]+(?:\.\d+)?)\s*(?:\(([^)]+)\))?/i);
@@ -847,9 +852,10 @@ function parseOrder(text){
   const discount = discounts.reduce((s,d) => s + d.amount, 0);
   const promoCode = ((discounts.find(d => /^code\s+/i.test(d.label)) || {}).label || "").replace(/^code\s+(\S+).*/i, "$1").toUpperCase();
   const fee = feeM && !/free/i.test(feeM[2]) ? +feeM[2].replace(/[^\d.]/g,"") : 0;
-  const total = totM ? +totM[1].replace(/,/g,"") : subtotal - discount + fee;
+  const taxM = t.match(/^VAT[^:\n]*:\s*(?:GH[₵¢C]|GHS)?\s*([\d,]+(?:\.\d+)?)/im), tax = taxM ? +taxM[1].replace(/,/g,"") : 0;
+  const total = totM ? +totM[1].replace(/,/g,"") : subtotal - discount + fee + tax;
   const payRaw = totM && totM[2] ? totM[2] : (/cash/i.test(t) ? "Cash" : "Mobile Money");
-  return {ref: ref ? ref.toUpperCase() : null, items, subtotal, fee, total, discount, discounts, promo: promoCode,
+  return {ref: ref ? ref.toUpperCase() : null, items, subtotal, fee, tax, total, discount, discounts, promo: promoCode,
     mode: feeM ? feeM[1].toLowerCase() : (/pick it up/i.test(t) ? "pickup" : "delivery"),
     pay: /cash/i.test(payRaw) ? "Cash" : "Mobile Money", customer: (name||"").trim().slice(0,60), phone: (phone||"").trim().slice(0,30), address:(addr||"").trim().slice(0,120)};
 }
@@ -860,7 +866,7 @@ function renderDrawer(){
   const body = $("#dBody"), foot = $("#dFoot");
   if (tab === "paste"){
     body.innerHTML = `<p class="help">Open the order in WhatsApp, press and hold the message, choose <b>Copy</b>, then paste it below. The dashboard reads the items, total and customer details for you.</p>
-      <textarea class="paste" id="pasteBox" placeholder="Hello Cyn&amp;Sip! New order CFF-AB12&#10;&#10;• 2 x Jollof & grilled chicken — GH₵ 150&#10;...">${esc(parsed ? parsed._text : "")}</textarea>
+      <textarea class="paste" id="pasteBox" placeholder="Hello Cyn &amp; Sip! New order CFF-AB12&#10;&#10;• 2 x Jollof rice + egg — GH₵ 110&#10;...">${esc(parsed ? parsed._text : "")}</textarea>
       <div id="pv"></div>`;
     const box = $("#pasteBox");
     const update = () => { const txt = box.value; parsed = txt.trim() ? {...parseOrder(txt), _text: txt, ts: parsed && parsed.ts || Date.now()} : null; renderPreview(); };
@@ -870,9 +876,10 @@ function renderDrawer(){
     renderPreview();
     setTimeout(() => box.focus(), 50);
   } else {
-    const groups = [...([11, 0].includes(new Date().getMonth()) ? ["xmas"] : []), "rice","local","grill","sides","drinks","deals"];
+    const groups = [...([11, 0].includes(new Date().getMonth()) ? ["xmas"] : []), "rice","local","noodles","extras","drinks","deals"];
     body.innerHTML = `<p class="help">Tap + for each item the customer bought.</p>` + groups.map(g => `<div class="walk-cat">${CATS[g]}</div><div class="walk-list">${MENU.filter(m => m.cat === g && !m.hidden).map(m => `<div class="walk-item"><div><div class="n">${esc(m.name)}</div><div class="p">${money(m.price)}</div></div><div class="step"><button data-wdec="${m.id}" aria-label="Remove one ${esc(m.name)}">−</button><output>${walk[m.id]||0}</output><button data-winc="${m.id}" aria-label="Add one ${esc(m.name)}">+</button></div></div>`).join("")}</div>`).join("") +
-      `<div class="two"><div class="fld"><label for="wPay">Payment</label><select id="wPay"><option>Cash</option><option>Mobile Money</option></select></div><div class="fld"><label for="wTime">Time of sale</label><input id="wTime" type="datetime-local" value="${localDT(Date.now())}"></div></div>`;
+      `<label class="walk-tax"><input type="checkbox" id="wTax" ${walkTax() ? "checked" : ""}> Add ${esc(TAX.label)} to this sale</label><div class="two"><div class="fld"><label for="wPay">Payment</label><select id="wPay"><option>Cash</option><option>Mobile Money</option></select></div><div class="fld"><label for="wTime">Time of sale</label><input id="wTime" type="datetime-local" value="${localDT(Date.now())}"></div></div>`;
+    $("#wTax").addEventListener("change", e => { ls.set("cff-walk-tax", e.target.checked); renderWalkFoot(); });
     renderWalkFoot();
   }
 }
@@ -882,12 +889,13 @@ function renderPreview(){
   if (!parsed){ pv.innerHTML = ""; if (btn) btn.disabled = true; return; }
   const dup = parsed.ref && realOrders.some(o => o.ref === parsed.ref);
   if (!parsed.items.length){ pv.innerHTML = `<p class="warnmsg">No items found. Make sure you pasted the whole order message, including the lines that start with a number and "x".</p>`; if (btn) btn.disabled = true; return; }
-  const calc = parsed.subtotal - (parsed.discount || 0) + parsed.fee;
+  const calc = parsed.subtotal - (parsed.discount || 0) + parsed.fee + (parsed.tax || 0);
   pv.innerHTML = `<div class="preview">
     <div class="row"><b>${esc(parsed.ref || "Order without number")}</b><span>${esc(parsed.customer || "")}</span></div>
     ${parsed.items.map(i => `<div class="row"><span>${i.q} × ${esc(i.name)}${i.cat === "other" ? ' <span class="pill">not on menu</span>' : ""}</span><span>${money(i.q*i.price)}</span></div>`).join("")}
     ${(parsed.discounts || []).map(d => `<div class="row" style="color:var(--hibiscus)"><span>${esc(d.label)}</span><span>−${money(d.amount)}</span></div>`).join("")}
     <div class="row"><span>${parsed.mode === "pickup" ? "Pickup" : "Delivery"}</span><span>${parsed.fee ? money(parsed.fee) : "Free"}</span></div>
+    ${parsed.tax ? `<div class="row"><span>${esc(TAX.label)}</span><span>${money(parsed.tax)}</span></div>` : ""}
     <div class="row tot"><span>Total (${esc(parsed.pay)})</span><span>${money(parsed.total)}</span></div>
   </div>
   <div class="fld"><label for="pTime">Time of order</label><input id="pTime" type="datetime-local" value="${localDT(parsed.ts)}"></div>
@@ -896,9 +904,11 @@ function renderPreview(){
   $("#pTime").addEventListener("change", e => { parsed.ts = new Date(e.target.value).getTime() || Date.now(); });
   if (btn) btn.disabled = false;
 }
+const walkTax = () => !!ls.get("cff-walk-tax", true);
 function renderWalkFoot(){
   const its = Object.entries(walk).filter(([,q]) => q > 0);
-  const total = its.reduce((s,[id,q]) => s + MENU.find(m => m.id === id).price*q, 0);
+  const sub = its.reduce((s,[id,q]) => s + MENU.find(m => m.id === id).price*q, 0);
+  const total = walkTax() ? r2(sub * (1 + TAX.rate)) : sub;
   $("#dFoot").innerHTML = `<button class="btn btn-green" style="width:100%;justify-content:center" id="saveWalk" ${its.length ? "" : "disabled"}>${its.length ? `Save sale, ${money(total)}` : "Add items to save"}</button>`;
 }
 
@@ -1308,7 +1318,7 @@ document.addEventListener("click", async e => {
   else if (t.dataset.wdec){ walk[t.dataset.wdec] = Math.max(0,(walk[t.dataset.wdec]||0) - 1); t.parentElement.querySelector("output").textContent = walk[t.dataset.wdec]; renderWalkFoot(); }
   else if (t.id === "savePaste" && parsed && parsed.items.length){
     t.disabled = true; t.textContent = "Saving…";
-    const {_text, ...o} = parsed;
+    const {_text, tax: _tax, ...o} = parsed;
     const id = o.ref || ("WA-" + Date.now().toString(36).toUpperCase());
     const ok = await saveOrder({...o, ref: o.ref || "WhatsApp", source:"whatsapp", status:"confirmed", ts: o.ts || Date.now(), savedAt: Date.now()}, id);
     if (ok){ toast(`Order ${o.ref || ""} saved`); parsed = null; renderDrawer(); }
@@ -1318,10 +1328,10 @@ document.addEventListener("click", async e => {
     const its = Object.entries(walk).filter(([,q]) => q > 0).map(([id,q]) => { const m = MENU.find(x => x.id === id); return {id, name:m.name, cat:m.cat, price:m.price, q}; });
     if (!its.length) return;
     t.disabled = true; t.textContent = "Saving…";
-    const subtotal = its.reduce((s,i) => s + i.price*i.q, 0);
+    const subtotal = its.reduce((s,i) => s + i.price*i.q, 0), total = walkTax() ? r2(subtotal * (1 + TAX.rate)) : subtotal;
     const ts = new Date($("#wTime").value).getTime() || Date.now();
-    const ok = await saveOrder({ref:"Walk-in", items:its, subtotal, fee:0, total:subtotal, mode:"walk-in", pay:$("#wPay").value, source:"walk-in", customer:"", phone:"", ts, savedAt:Date.now()}, "W-" + Date.now().toString(36).toUpperCase());
-    if (ok){ toast(`Walk-in sale saved, ${money(subtotal)}`); walk = {}; renderDrawer(); }
+    const ok = await saveOrder({ref:"Walk-in", items:its, subtotal, fee:0, total, mode:"walk-in", pay:$("#wPay").value, source:"walk-in", customer:"", phone:"", ts, savedAt:Date.now()}, "W-" + Date.now().toString(36).toUpperCase());
+    if (ok){ toast(`Walk-in sale saved, ${money(total)}`); walk = {}; renderDrawer(); }
     else renderWalkFoot();
   }
   else if (t.dataset.del){

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cyn&amp;Sip | Jollof, burgers, shawarma &amp; cold drinks delivered</title>
-<meta name="description" content="Order jollof, fried rice, waakye, banku &amp; tilapia, burgers, shawarma, kelewele and cold drinks from Cyn&amp;Sip. Freshly cooked, delivered hot or ready for pickup. Pay with Mobile Money or cash.">
+<title>Cyn&amp;Sip | Jollof, fufu, banku &amp; cold drinks delivered</title>
+<meta name="description" content="Order jollof, fufu &amp; tilapia, banku &amp; okro, yam, Indomie, spaghetti and cold drinks from Cyn&amp;Sip. Freshly cooked, delivered hot or ready for pickup. Pay with Mobile Money or cash.">
 <meta name="theme-color" content="#0C0907">
 <link rel="canonical" href="https://cynthia-fast-foods.vercel.app/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2223%22 fill=%22%23F26B1D%22/%3E%3Cpath d=%22M15.5 18h17l-2.1 18.6a3 3 0 0 1-3 2.6h-6.8a3 3 0 0 1-3-2.6z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M16.6 25.5h14.8l-.9 7.5H17.5z%22 fill=%22%23E9B949%22/%3E%3Crect x=%2213.5%22 y=%2214%22 width=%2221%22 height=%225%22 rx=%222.5%22 fill=%22%23E9B949%22/%3E%3Cpath d=%22M26.5 14l3.4-7.6h3.6%22 stroke=%22%23fff%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 fill=%22none%22/%3E%3C/svg%3E">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cyn&amp;Sip">
 <meta property="og:title" content="Cyn&amp;Sip: hot food, cold sips, at your door">
-<meta property="og:description" content="Freshly cooked rice dishes, local favourites, burgers and shawarma. Order online for delivery or pickup.">
+<meta property="og:description" content="Jollof, fufu, banku &amp; okro, yam, Indomie and ice-cold drinks. Order online for delivery or pickup.">
 <meta property="og:url" content="https://cynthia-fast-foods.vercel.app/">
 <meta property="og:image" content="https://cynthia-fast-foods.vercel.app/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -28,7 +28,7 @@
   "image": "https://cynthia-fast-foods.vercel.app/og-image.jpg",
   "telephone": "+233508739020",
   "servesCuisine": ["Ghanaian", "Fast food"],
-  "priceRange": "GH₵5 – GH₵560",
+  "priceRange": "GH₵2.50 – GH₵549",
   "currenciesAccepted": "GHS",
   "paymentAccepted": "Cash, Mobile Money",
   "address": {"@type": "PostalAddress", "addressCountry": "GH"},
@@ -613,6 +613,28 @@ fieldset.field{border:0}
 .dish.sold-out h3,.dish.sold-out .price{opacity:.6}
 .sold-tag{display:inline-flex;align-items:center;font-weight:700;font-size:.88rem;color:var(--ink-soft);background:#F4EFEA;border-radius:var(--r-pill);padding:.55rem 1rem;white-space:nowrap}
 
+/* Choose options sheet */
+.cu-card{text-align:left;max-width:460px;position:relative;padding:1.4rem 1.4rem 1.2rem;max-height:calc(100vh - 2rem);overflow:auto}
+.cu-head{display:flex;gap:1rem;align-items:center;margin-bottom:.6rem;padding-right:2rem}
+.cu-art{width:92px;height:92px;flex:none;border-radius:20px;display:grid;place-items:center;background:var(--orange-100)}
+.cu-art svg{width:84%}
+.cu-card h3{font-size:1.6rem}
+.cu-card p{margin:.2rem 0 0;font-size:.92rem}
+.cu-sec{margin-top:1rem}
+.cu-sec h4{font-size:.95rem;margin-bottom:.5rem;display:flex;justify-content:space-between;gap:1rem}
+.cu-sec h4 small{font-weight:600;color:var(--ink-soft);font-size:.8rem}
+.cu-opt{display:flex;align-items:center;gap:.75rem;width:100%;border:1.5px solid var(--line);background:var(--surface,#fff);border-radius:14px;padding:.7rem .85rem;margin-bottom:.45rem;cursor:pointer;font-weight:600}
+.cu-opt input{width:20px;height:20px;accent-color:var(--orange-btn);flex:none}
+.cu-opt span{flex:1}
+.cu-opt b{font-weight:700;white-space:nowrap}
+.cu-opt:has(input:checked){border-color:var(--orange);background:var(--orange-50)}
+.cu-opt.off{opacity:.5;cursor:not-allowed}
+.cu-foot{display:flex;gap:.8rem;align-items:center;margin-top:1.1rem;position:sticky;bottom:-1.2rem;background:inherit;padding:.6rem 0 0}
+.cu-foot .btn{flex:1}
+.add-btn .in-cart{background:#fff;color:var(--orange-btn);border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:.78rem;margin-left:.15rem}
+.totals .tax{color:var(--ink-soft)}
+.tax-note{font-size:.8rem;color:var(--ink-soft);margin-top:.3rem}
+
 /* Responsive */
 @media (max-width:960px){
   .hero-grid{grid-template-columns:1fr;padding:3rem 0 4rem;gap:2rem}
@@ -877,6 +899,10 @@ body{background:var(--bg0);color:var(--ink)}
 .pair{background:var(--card);border-color:#2E251E}.pair:hover{border-color:var(--gold2)}
 .upsell{background:rgba(0,0,0,.65)}.scrim{background:rgba(0,0,0,.6)}
 .upsell-card{background:var(--card);border:1px solid #2E251E}
+.cu-opt{background:var(--card2);border-color:#34291F}
+.cu-opt:has(input:checked){background:#2A1D14;border-color:var(--orange)}
+.cu-art{background:#2A1D14}
+.add-btn .in-cart{background:#0C0907;color:var(--gold2)}
 .welcome{background:var(--card);border-color:rgba(233,185,73,.5);box-shadow:0 20px 50px rgba(0,0,0,.6)}
 .welcome.is-xmas{border-color:#5A2326}
 .w-x{color:#B9ADA2}.w-x:hover{background:#2A1D14}
@@ -958,7 +984,7 @@ body{background:var(--bg0);color:var(--ink)}
       <div>
         <a class="xmas-pill" href="#menu" data-xmas-go><b>NEW</b><span>Christmas menu is here · <span id="pillCode">15% off with XMAS15</span></span></a>
         <h1 id="heroTitle"><span class="line">Hot food.</span><span class="line">Cold sips.</span><span class="line">At your door.</span></h1>
-        <p class="hero-lede" id="heroLede">Freshly cooked jollof, local favourites, burgers, shawarma and chilled drinks from the Cyn&amp;Sip kitchen. Order in a minute, eat in about thirty.</p>
+        <p class="hero-lede" id="heroLede">Jollof, fufu, banku &amp; okro, yam, Indomie and ice-cold drinks from the Cyn &amp; Sip kitchen. Order in a minute, eat in about thirty.</p>
         <div class="hero-ctas">
           <button class="btn btn-white" data-scroll="#menu">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
@@ -977,7 +1003,7 @@ body{background:var(--bg0);color:var(--ink)}
         <div class="plate-art" id="heroArt"></div>
         <div class="steam"><span></span><span></span><span></span></div>
         <div class="floaters" id="floaters"><div class="floater" data-depth="0.9" style="top:4%;left:0%;--w:72px"><svg viewBox="0 0 60 60"><path d="M8 46c12 5 32-3 40-24 2-6 0-10-4-10-4 14-16 25-32 27-5 1-7 5-4 7z" fill="#D7261E"/><path d="M16 42c9-1 19-7 25-17" stroke="#F06A5A" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M44 13c0-5 2-9 7-9" stroke="#2E8B3A" stroke-width="4.5" stroke-linecap="round" fill="none"/></svg></div><div class="floater" data-depth="0.5" style="top:0%;left:58%;--w:46px"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#D7261E"/><circle cx="30" cy="30" r="20" fill="#F0584A"/><path d="M30 12v36M12 30h36" stroke="#D7261E" stroke-width="3"/><g fill="#FFE3A0"><ellipse cx="22" cy="22" rx="2.5" ry="4"/><ellipse cx="38" cy="22" rx="2.5" ry="4"/><ellipse cx="22" cy="38" rx="2.5" ry="4"/><ellipse cx="38" cy="38" rx="2.5" ry="4"/></g></svg></div><div class="floater" data-depth="0.7" style="top:42%;left:-7%;--w:50px"><svg viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="24" ry="20" fill="none" stroke="#B5487A" stroke-width="6"/><ellipse cx="30" cy="30" rx="15" ry="12" fill="none" stroke="#E6A3C3" stroke-width="4"/></svg></div><div class="floater" data-depth="1.2" style="top:52%;left:95%;--w:42px"><svg viewBox="0 0 60 60"><g fill="#fff" stroke="#EADFC8" stroke-width="1"><ellipse cx="18" cy="22" rx="8" ry="3.5" transform="rotate(-30 18 22)"/><ellipse cx="38" cy="16" rx="8" ry="3.5" transform="rotate(20 38 16)"/><ellipse cx="30" cy="36" rx="8" ry="3.5" transform="rotate(-60 30 36)"/><ellipse cx="46" cy="40" rx="8" ry="3.5" transform="rotate(10 46 40)"/><ellipse cx="14" cy="44" rx="8" ry="3.5" transform="rotate(40 14 44)"/></g></svg></div><div class="floater" data-depth="0.6" style="top:34%;left:93%;--w:46px"><svg viewBox="0 0 60 60"><path d="M8 52C6 26 24 8 54 6c0 30-18 48-46 46z" fill="#3E9B4F"/><path d="M10 50C22 36 34 24 50 10" stroke="#2C7A3B" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="floater" data-depth="1" style="top:72%;left:88%;--w:50px"><svg viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="26" ry="20" fill="#C9661B"/><ellipse cx="30" cy="29" rx="20" ry="14" fill="#F5B72A"/><ellipse cx="25" cy="25" rx="7" ry="4" fill="#FFD966"/></svg></div><div class="floater" data-depth="0.8" style="top:84%;left:26%;--w:48px"><svg viewBox="0 0 60 60"><path d="M8 52C6 26 24 8 54 6c0 30-18 48-46 46z" fill="#3E9B4F"/><path d="M10 50C22 36 34 24 50 10" stroke="#2C7A3B" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="floater" data-depth="1.3" style="top:90%;left:64%;--w:36px"><svg viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="26" ry="20" fill="#C9661B"/><ellipse cx="30" cy="29" rx="20" ry="14" fill="#F5B72A"/><ellipse cx="25" cy="25" rx="7" ry="4" fill="#FFD966"/></svg></div><div class="floater xmas-only" data-depth="1.1" style="top:3%;left:30%;--w:40px"><svg viewBox="0 0 60 60"><path d="M30 4l7.6 15.4 17 2.5-12.3 12 2.9 16.9L30 42.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z" fill="#F5B72A"/><path d="M30 12l4.6 9.4 10.4 1.5" stroke="#FFE08A" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="floater xmas-only" data-depth="0.75" style="top:64%;left:-3%;--w:58px"><svg viewBox="0 0 60 40"><use href="#holly"/></svg></div><div class="floater xmas-only" data-depth="1.25" style="top:94%;left:44%;--w:30px"><svg viewBox="0 0 60 60"><path d="M30 4l7.6 15.4 17 2.5-12.3 12 2.9 16.9L30 42.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z" fill="#fff"/></svg></div></div>
-        <div class="price-sticker" id="priceSticker"><svg class="sticker-hat" viewBox="0 0 64 50" aria-hidden="true"><use href="#santaHat"/></svg><small id="stickerLabel">Jollof &amp;<br>chicken</small><b id="stickerPrice">GH₵75</b></div>
+        <div class="price-sticker" id="priceSticker"><svg class="sticker-hat" viewBox="0 0 64 50" aria-hidden="true"><use href="#santaHat"/></svg><small id="stickerLabel">Jollof<br>from</small><b id="stickerPrice">GH₵50</b></div>
         <div class="hero-cup" id="heroCup" aria-hidden="true"></div>
         <div class="hero-note" id="heroNote"><i></i><span>Kitchen is cooking now</span></div>
       </div>
@@ -992,7 +1018,7 @@ body{background:var(--bg0);color:var(--ink)}
         <div>
           <span class="eyebrow">Our menu</span>
           <h2 class="section-title" id="menuTitle">Today's menu</h2>
-          <p class="section-sub">Everything is cooked fresh to order. Tap add, choose how many, then press Order food when you're ready.</p>
+          <p class="section-sub">Everything is cooked fresh to order. Tap Add to pick your extras. Prices are before VAT &amp; levies, which are added at checkout.</p>
         </div>
       </div>
       <div class="again" id="again" hidden>
@@ -1003,7 +1029,7 @@ body{background:var(--bg0);color:var(--ink)}
       </div>
       <div class="menu-bar" id="menuBar">
         <div class="tabs" role="group" aria-label="Filter menu" id="tabs"></div>
-        <label class="search"><span class="sr-only">Search the menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="menuSearch" placeholder="Search jollof, shawarma…" autocomplete="off" enterkeyhint="search"></label>
+        <label class="search"><span class="sr-only">Search the menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="menuSearch" placeholder="Search jollof, fufu, malt…" autocomplete="off" enterkeyhint="search"></label>
       </div>
       <p class="search-note" id="searchNote" aria-live="polite" hidden></p>
       <div class="menu-grid" id="menuGrid"></div>
@@ -1017,13 +1043,13 @@ body{background:var(--bg0);color:var(--ink)}
         <div>
           <span class="eyebrow" id="boxEyebrow">Feeds four</span>
           <h2 id="boxTitle">The family box feeds four</h2>
-          <p id="boxText">Four plates of jollof and grilled chicken, two portions of kelewele and four chilled drinks of your choice. Ideal for Sunday lunch, office treats and birthdays.</p>
+          <p id="boxText">Four jollof with egg and sausage, plus four canned Coke or Sprite. Ideal for Sunday lunch, office treats and birthdays.</p>
           <p class="alt" id="boxAlt" hidden></p>
         </div>
         <div class="boxdeal-buy">
-          <div class="save" id="boxSave">Save GH₵ 70</div>
-          <div class="was" id="boxWas">GH₵ 410 separately</div>
-          <div class="now" id="boxNow">GH₵ 340</div>
+          <div class="save" id="boxSave">Save GH₵ 31</div>
+          <div class="was" id="boxWas">GH₵ 280 separately</div>
+          <div class="now" id="boxNow">GH₵ 249</div>
           <button class="btn btn-white" id="boxAdd" data-add="family-box">Add family box</button>
         </div>
       </div>
@@ -1110,7 +1136,7 @@ body{background:var(--bg0);color:var(--ink)}
           <span class="logo-mark-wrap"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#F26B1D"/><path d="M15.5 18h17l-2.1 18.6a3 3 0 0 1-3 2.6h-6.8a3 3 0 0 1-3-2.6z" fill="#fff"/><path d="M16.6 25.5h14.8l-.9 7.5H17.5z" fill="#E9B949"/><rect x="13.5" y="14" width="21" height="5" rx="2.5" fill="#E9B949"/><path d="M26.5 14l3.4-7.6h3.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><svg class="santa-hat" viewBox="0 0 64 50" aria-hidden="true"><use href="#santaHat"/></svg></span>
           <span class="logo-text"><b>Cyn<i>&amp;</i>Sip</b><span>Food &amp; Drinks</span></span>
         </a>
-        <p class="foot-blurb">Freshly cooked Ghanaian favourites, fast food and cold drinks, delivered hot or ready for pickup.</p>
+        <p class="foot-blurb">Freshly cooked Ghanaian favourites and ice-cold drinks, delivered hot or ready for pickup.</p>
         <button class="btn btn-orange" data-open-cart>Order food</button>
       </div>
       <div class="foot-col"><h3>Opening hours</h3><ul id="footHours"></ul></div>
@@ -1155,6 +1181,17 @@ body{background:var(--bg0);color:var(--ink)}
     <div class="up-btns"><button class="btn btn-orange btn-block" id="upYes">Yes, make it a meal</button><button class="up-no" id="upNo">No thanks</button></div>
   </div>
 </div>
+<div class="upsell" id="custom" role="dialog" aria-modal="true" aria-labelledby="cuTitle" hidden>
+  <div class="upsell-card cu-card">
+    <button class="w-x" id="cuClose" type="button" aria-label="Close">×</button>
+    <div class="cu-head"><div class="cu-art" id="cuArt" aria-hidden="true"></div><div><h3 id="cuTitle"></h3><p id="cuDesc"></p></div></div>
+    <div id="cuBody"></div>
+    <div class="cu-foot">
+      <div class="stepper" role="group" aria-label="How many"><button type="button" data-cu-q="-1" aria-label="One less">−</button><output id="cuQ">1</output><button type="button" data-cu-q="1" aria-label="One more">+</button></div>
+      <button class="btn btn-orange" id="cuAdd" type="button">Add</button>
+    </div>
+  </div>
+</div>
 <div class="upsell" id="closedPop" role="dialog" aria-modal="true" aria-labelledby="closedTitle" hidden>
   <div class="upsell-card">
     <div class="closed-ic" aria-hidden="true">🕗</div>
@@ -1189,7 +1226,8 @@ body{background:var(--bg0);color:var(--ink)}
    EDIT YOUR BUSINESS DETAILS HERE
    ============================================================ */
 const BUSINESS = {
-  name: "Cyn&Sip",
+  name: "Cyn & Sip",
+  tax: {on:true, rate:0.20, label:"VAT & levies (20%)"},   // 15% VAT + 2.5% NHIL + 2.5% GETFund, added at checkout
   phoneDisplay: "050 873 9020",
   whatsapp: "233240104225",          // country code + number, no + or spaces
   address: "",                         // add your street/area here, e.g. "Osu, Oxford Street, Accra"
@@ -1213,9 +1251,9 @@ const BUSINESS = {
    ============================================================ */
 const BOOSTERS = {
   mealDeals:     true,                                   // bundle deals shown first on the menu
-  makeItAMeal:   {on:true, price:35},                    // offer kelewele + sobolo after a main dish (normally 40)
-  checkoutAddOn: {on:true, id:"sobolo", price:10},       // one-tick offer in the cart (normally 15)
-  rewards:       {on:true, giftAt:300, giftId:"kelewele"}, // free gift when the order reaches this amount
+  makeItAMeal:   {on:true, price:12},                    // offer a boiled egg + canned Coke/Sprite after a main dish (normally 15)
+  checkoutAddOn: {on:true, id:"malt-can", price:10},     // one-tick offer in the cart (normally 12)
+  rewards:       {on:true, giftAt:300, giftId:"kalyppo"},  // free gift when the order reaches this amount
   lunchDeal:     {on:true, start:12, end:14, percent:10, cats:["rice"]}, // daily happy hour (24h clock)
   welcome:       {on:true, code:"WELCOME10", percent:10, delaySec:15}    // first-order code popup
 };
@@ -1231,10 +1269,10 @@ const CHRISTMAS = {
   promo: {code:"XMAS15", percent:15, minSpend:150, until:"12-31"},  // last day the code works
   snow:  true,               // falling snow in the hero (visitors can turn it off)
   specials: [
-    {id:"xmas-feast",  name:"Christmas feast box (feeds 6)", desc:"Six jollof & grilled chicken, three kelewele and six chilled sobolo. Your whole Christmas lunch, sorted.", price:499, was:615, art:"xmasbox", tag:"Feeds 6"},
-    {id:"xmas-plate",  name:"Christmas plate", desc:"Assorted jollof loaded with chicken, beef, sausage and egg, plus kelewele and a chilled sobolo.", price:115, was:135, art:"assorted", tag:"Festive pick"},
-    {id:"xmas-two",    name:"Christmas date for two", desc:"Two assorted jollof, a big kelewele to share and two cold pineapple ginger drinks.", price:210, was:245, art:"pair", tag:"For two"},
-    {id:"xmas-office", name:"Office party pack (10 shawarmas)", desc:"Ten chicken shawarmas and ten chilled sodas for the end-of-year party. Order early.", price:560, was:670, art:"shawarma", tag:"Party pack"}
+    {id:"xmas-feast",  name:"Christmas feast box (feeds 6)", desc:"Six jollof with egg and sausage, plus six canned Coke or Sprite. Your whole Christmas lunch, sorted.", price:379, was:420, art:"xmasbox", tag:"Feeds 6"},
+    {id:"xmas-plate",  name:"Christmas plate", desc:"Plain rice and stew with big chicken, boiled egg and salad, plus a canned Coke or Sprite.", price:69, was:75, art:"riceplate", tag:"Festive pick"},
+    {id:"xmas-two",    name:"Christmas date for two", desc:"Two jollof with egg and sausage, plus two canned malts to share.", price:129, was:144, art:"pair", tag:"For two"},
+    {id:"xmas-office", name:"Office party pack (10 jollof)", desc:"Ten jollof with a boiled egg and ten bottled Coke or Sprite for the end-of-year party. Order early.", price:549, was:610, art:"jollofplain", tag:"Party pack"}
   ]
 };
 const _md = d => (d.getMonth() + 1) * 100 + d.getDate();
@@ -1258,50 +1296,78 @@ function xmasPromoLive(now = new Date()){
 const RIDER_SVG = `<svg class="rider-svg" viewBox="-34 0 166 96" xmlns="http://www.w3.org/2000/svg"><g class="speed" stroke="#F26B1D" stroke-width="4" stroke-linecap="round"><path d="M-6 44h-22"/><path d="M-2 56h-28"/><path d="M-8 68h-16"/></g><rect x="4" y="26" width="40" height="34" rx="6" fill="#F26B1D"/><rect x="4" y="26" width="40" height="9" rx="4.5" fill="#CC4A0A"/><circle cx="24" cy="47" r="8" fill="#fff"/><path d="M19 48c0-3 2.4-5 5-5s5 2 5 5c0 2-2.4 3-5 3s-5-1-5-3z" fill="#E0662B"/><path d="M18 62h52l14-24h11l-7 11 19 19c4 4 2 11-4 11H64c-4 0-7-2-9-6l-3-5H24c-4 0-6-2-6-6z" fill="#CC4A0A"/><path d="M84 38l9-15h9" stroke="#1F1410" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M52 62c-2-15 4-30 16-33l9 2c4 8 2 17-3 23l-7 8z" fill="#C0262D"/><path d="M70 37l21-1" stroke="#C0262D" stroke-width="7" stroke-linecap="round"/><path d="M58 62l18 1 7 11" stroke="#3B2A20" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="72" cy="18" r="10" fill="#7A4A2A"/><path d="M61 19a11 11 0 0 1 22 0z" fill="#fff"/><path d="M76 13h8v6h-8z" fill="#1F1410" opacity=".55"/>${XMAS ? `<g transform="translate(57 -9) scale(.46)"><use href="#santaHat"/></g>` : ""}<g class="wheel"><circle cx="30" cy="78" r="14" fill="#24170F"/><circle cx="30" cy="78" r="6" fill="#C9CCD3"/><path d="M30 66v24M18 78h24" stroke="#555" stroke-width="2"/></g><g class="wheel"><circle cx="104" cy="78" r="14" fill="#24170F"/><circle cx="104" cy="78" r="6" fill="#C9CCD3"/><path d="M104 66v24M92 78h24" stroke="#555" stroke-width="2"/></g></svg>`;
 
 const CATS = [
-  {id:"all",    label:"Everything"},
-  {id:"rice",   label:"Rice dishes",  bg:"bg-rice"},
-  {id:"local",  label:"Local favourites", bg:"bg-local"},
-  {id:"grill",  label:"Burgers & wraps", bg:"bg-grill"},
-  {id:"sides",  label:"Sides",  bg:"bg-sides"},
-  {id:"drinks", label:"Drinks", bg:"bg-drinks"}
+  {id:"all",     label:"Everything"},
+  {id:"rice",    label:"Rice",  bg:"bg-rice"},
+  {id:"local",   label:"Local dishes", bg:"bg-local"},
+  {id:"noodles", label:"Noodles & pasta", bg:"bg-grill"},
+  {id:"drinks",  label:"Drinks", bg:"bg-drinks"}
 ];
-if (BOOSTERS.mealDeals) CATS.splice(1, 0, {id:"deals", label:"Meal deals", bg:"bg-deals"});
+if (BOOSTERS.mealDeals) CATS.splice(1, 0, {id:"deals", label:"Combos", bg:"bg-deals"});
 if (XMAS) CATS.splice(1, 0, {id:"xmas", label:"🎄 Christmas", bg:"bg-xmas"});
 
+/* ============================================================
+   MENU: prices are before tax (VAT & levies are added at checkout)
+   variants = pick one, addons = optional extras with their own price
+   ============================================================ */
 const MENU = [
-  {id:"jollof",   cat:"rice",  name:"Jollof & grilled chicken", desc:"Smoky party jollof, a juicy grilled drumstick, fried plantain and fresh salad.", price:75, art:"jollof", tag:"Best seller"},
-  {id:"fried-rice", cat:"rice", name:"Fried rice & chicken", desc:"Vegetable fried rice with crispy fried chicken, coleslaw and a little shito on the side.", price:70, art:"friedrice"},
-  {id:"assorted", cat:"rice", name:"Assorted jollof", desc:"Jollof loaded with chicken, beef, sausage and a boiled egg. For the very hungry.", price:95, art:"assorted"},
-  {id:"waakye",   cat:"local", name:"Waakye special", desc:"Rice and beans with boiled egg, fried fish, gari, spaghetti and our house shito.", price:60, art:"waakye", tag:"Local pick"},
-  {id:"banku",    cat:"local", name:"Banku & grilled tilapia", desc:"Two balls of soft banku with a whole grilled tilapia and hot green pepper.", price:120, art:"banku"},
-  {id:"redred",   cat:"local", name:"Red red & plantain", desc:"Black-eyed bean stew cooked in palm oil, with sweet fried plantain and gari.", price:45, art:"redred"},
-  {id:"burger",   cat:"grill", name:"Signature beef burger", desc:"Flame-grilled beef patty, cheese, lettuce, tomato and our special sauce. Served with fries.", price:65, art:"burger"},
-  {id:"chicken-burger", cat:"grill", name:"Crispy chicken burger", desc:"Crunchy fried chicken fillet, creamy slaw and pickles in a soft toasted bun.", price:60, art:"chickenburger"},
-  {id:"shawarma", cat:"grill", name:"Chicken shawarma", desc:"Spiced chicken, cabbage, carrot, mayo and pepper sauce wrapped in warm pita.", price:55, art:"shawarma"},
-  {id:"kelewele", cat:"sides", name:"Kelewele", desc:"Ripe plantain cubes spiced with ginger and pepper, fried golden. Comes with groundnuts.", price:25, art:"kelewele"},
-  {id:"fries",    cat:"sides", name:"Fries", desc:"Crispy salted fries. Add ketchup or our pepper sauce for free.", price:25, art:"fries"},
-  {id:"yam",      cat:"sides", name:"Fried yam & pepper", desc:"Golden yam chips with a fiery ground pepper and onion dip.", price:30, art:"yam"},
-  {id:"sobolo",   cat:"drinks", name:"Sobolo", desc:"Chilled hibiscus drink with ginger, cloves and pineapple. Made every morning.", price:15, art:"sobolo"},
-  {id:"pineginger", cat:"drinks", name:"Pineapple ginger", desc:"Fresh pineapple juice with a gentle ginger kick, served cold.", price:15, art:"pineapple"},
-  {id:"soda",     cat:"drinks", name:"Chilled soda", desc:"Coke, Fanta or Sprite. Tell us which one in your order notes.", price:12, art:"soda"},
-  {id:"water",    cat:"drinks", name:"Bottled water", desc:"500ml chilled mineral water.", price:5, art:"water"}
+  {id:"jollof", cat:"rice", name:"Jollof rice", desc:"Smoky party jollof. Add a boiled egg or sausage.", price:50, art:"jollofplain", tag:"Best seller",
+    addons:[{id:"egg", name:"Egg", price:5}, {id:"sausage", name:"Sausage", price:5}]},
+  {id:"plain-rice", cat:"rice", name:"Plain rice & stew", desc:"White rice with stew. Build it up with chicken, fish, meat, egg or salad.", price:20, art:"riceplate",
+    addons:[{id:"egg", name:"Egg", price:5}, {id:"chicken", name:"Chicken", price:15}, {id:"big-chicken", name:"Big chicken", price:20}, {id:"fish", name:"Fish", price:20}, {id:"extra-meat", name:"Extra meat", price:20}, {id:"salad", name:"Salad", price:20}]},
+  {id:"fufu", cat:"local", name:"Fufu", desc:"Soft fufu served in soup. Add a whole tilapia.", price:70, art:"fufu", tag:"Local pick",
+    addons:[{id:"tilapia", name:"Tilapia", price:50}]},
+  {id:"banku-okro", cat:"local", name:"Banku & okro", desc:"Banku with okro stew. Add crab, fish or chicken.", price:40, art:"bankuokro",
+    addons:[{id:"crab", name:"Crab", price:10}, {id:"fish", name:"Fish", price:20}, {id:"chicken", name:"Chicken", price:20}]},
+  {id:"yam", cat:"local", name:"Yam", desc:"Fried or boiled yam. Add a boiled egg or fish (koobi).", price:60, art:"yam", from:true,
+    variants:[{id:"fried", name:"Fried", price:70}, {id:"cooked", name:"Boiled", price:60}],
+    addons:[{id:"egg", name:"Egg", price:5}, {id:"koobi", name:"Fish (koobi)", price:20}]},
+  {id:"indomie", cat:"noodles", name:"Indomie", desc:"A hot plate of Indomie noodles, cooked to order.", price:40, art:"indomie"},
+  {id:"spaghetti", cat:"noodles", name:"Spaghetti", desc:"Spaghetti cooked to order.", price:35, art:"spaghetti"},
+  {id:"coke-can", cat:"drinks", name:"Coke or Sprite (can)", desc:"Ice-cold canned Coke or Sprite.", price:10, art:"cans",
+    variants:[{id:"coke", name:"Coke", price:10}, {id:"sprite", name:"Sprite", price:10}]},
+  {id:"coke-bottle", cat:"drinks", name:"Coke or Sprite (bottle)", desc:"Chilled glass bottle of Coke or Sprite.", price:6, art:"bottles",
+    variants:[{id:"coke", name:"Coke", price:6}, {id:"sprite", name:"Sprite", price:6}]},
+  {id:"coke-big", cat:"drinks", name:"Coke or Sprite (big)", desc:"Big bottle to share.", price:30, art:"bigbottle",
+    variants:[{id:"coke", name:"Coke", price:30}, {id:"sprite", name:"Sprite", price:30}]},
+  {id:"malt-can", cat:"drinks", name:"Malt (can)", desc:"Chilled canned malt.", price:12, art:"maltcan"},
+  {id:"malt-big", cat:"drinks", name:"Malt (big)", desc:"Big bottle of chilled malt.", price:15, art:"maltbottle"},
+  {id:"bb-cocktail", cat:"drinks", name:"BB cocktail (can)", desc:"Fruity canned cocktail drink, served cold.", price:15, art:"bbcan"},
+  {id:"don-simon", cat:"drinks", name:"Don Simon", desc:"Carton of Don Simon fruit juice.", price:40, art:"carton"},
+  {id:"ceres", cat:"drinks", name:"Ceres", desc:"Carton of Ceres fruit juice.", price:40, art:"carton2"},
+  {id:"kalyppo", cat:"drinks", name:"Kalyppo", desc:"Kalyppo fruit drink with a straw.", price:10, art:"kalyppo"},
+  {id:"water", cat:"drinks", name:"Water", desc:"Chilled bottled water.", price:2.5, art:"water"}
 ];
 const DEALS = [
-  {id:"deal-jollof",   cat:"deals", name:"Jollof meal deal", desc:"Jollof & grilled chicken with kelewele and a chilled sobolo.", price:100, was:115, art:"jollof", tag:"Save GH₵15"},
-  {id:"deal-burger",   cat:"deals", name:"Burger meal deal", desc:"Our signature beef burger with fries and a chilled soda.", price:90, was:102, art:"burger", tag:"Save GH₵12"},
-  {id:"deal-shawarma", cat:"deals", name:"Shawarma for two", desc:"Two chicken shawarmas and two chilled sodas to share.", price:115, was:134, art:"shawarma", tag:"Save GH₵19"}
-];
+  {id:"deal-jollof", cat:"deals", name:"Jollof combo", desc:"Jollof with egg and sausage, plus a canned Coke or Sprite. Tell us which drink in your order notes.", price:65, was:70, art:"jollofplain"},
+  {id:"deal-fufu",   cat:"deals", name:"Fufu & tilapia combo", desc:"Fufu with a whole tilapia, plus a canned malt.", price:120, was:132, art:"fufu"},
+  {id:"deal-banku",  cat:"deals", name:"Banku & okro feast", desc:"Banku and okro with fish and chicken, plus a Kalyppo.", price:82, was:90, art:"bankuokro"}
+].map(d => ({...d, tag:`Save ${BUSINESS.currency}${d.was - d.price}`}));
 if (BOOSTERS.mealDeals) MENU.unshift(...DEALS);
 if (XMAS) MENU.unshift(...CHRISTMAS.specials.map(x => ({...x, cat:"xmas", xmas:true})));
 const _base = id => MENU.find(m => m.id === id) || {};
 const EXTRAS = [
-  {id:"family-box", cat:"rice", name:"Family box (feeds 4)", desc:"4 jollof & chicken, 2 kelewele, 4 drinks", price:340, was:410, art:"box"},
-  {id:"meal-addon", cat:"sides", name:"Meal add-on: kelewele + sobolo", price:BOOSTERS.makeItAMeal.price, art:"kelewele", extra:true},
-  {id:"bump", cat:_base(BOOSTERS.checkoutAddOn.id).cat || "drinks", name:`${_base(BOOSTERS.checkoutAddOn.id).name} (checkout deal)`, price:BOOSTERS.checkoutAddOn.price, art:_base(BOOSTERS.checkoutAddOn.id).art || "sobolo", extra:true}
+  {id:"family-box", cat:"rice", name:"Family box (feeds 4)", desc:"Four jollof with egg and sausage, plus four canned Coke or Sprite.", price:249, was:280, art:"box"},
+  {id:"meal-addon", cat:"drinks", name:"Meal add-on: egg + Coke or Sprite (can)", price:BOOSTERS.makeItAMeal.price, art:"cans", extra:true},
+  {id:"bump", cat:_base(BOOSTERS.checkoutAddOn.id).cat || "drinks", name:`${_base(BOOSTERS.checkoutAddOn.id).name} (checkout deal)`, price:BOOSTERS.checkoutAddOn.price, art:_base(BOOSTERS.checkoutAddOn.id).art || "maltcan", extra:true}
 ];
 const ALL = [...MENU, ...EXTRAS];
-const byId = id => ALL.find(d => d.id === id);
-const money = n => `${BUSINESS.currency} ${n.toLocaleString("en-GH")}`;
+const _built = new Map();
+const keyFor = (id, v, adds) => { const a = [...(adds || [])].sort(); return id + (v ? "~" + v : "") + (a.length ? "+" + a.join("+") : ""); };
+const byId = id => {
+  const hit = ALL.find(d => d.id === id); if (hit) return hit;
+  if (_built.has(id)) return _built.get(id);
+  const m = /^([a-z0-9-]+)(?:~([a-z0-9-]+))?((?:\+[a-z0-9-]+)*)$/.exec(String(id || "")); if (!m) return undefined;
+  const b = MENU.find(d => d.id === m[1]); if (!b) return undefined;
+  const v = m[2] ? (b.variants || []).find(x => x.id === m[2]) : null; if (m[2] && !v) return undefined;
+  const adds = m[3] ? m[3].slice(1).split("+").map(a => (b.addons || []).find(x => x.id === a)) : [];
+  if (adds.some(a => !a)) return undefined;
+  const item = {...b, id, base:b.id, variant:v, adds, price:(v ? v.price : b.price) + adds.reduce((t, a) => t + a.price, 0),
+    name: b.name.replace(/^Coke or Sprite/, v ? v.name : "Coke or Sprite") + (v && !/^Coke or Sprite/.test(b.name) ? ` (${v.name.toLowerCase()})` : "") + (adds.length ? " + " + adds.map(a => a.name.toLowerCase()).join(" + ") : "")};
+  _built.set(id, item); return item;
+};
+const r2 = n => Math.round(n * 100) / 100;
+const money = n => `${BUSINESS.currency} ${(+n).toLocaleString("en-GH", Number.isInteger(+n) ? {} : {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+const needsChoice = d => !!(d && !d.base && ((d.variants && d.variants.length) || (d.addons && d.addons.length)));
 
 /* ============================================================
    FOOD ILLUSTRATIONS (pure SVG, no images needed)
@@ -1327,7 +1393,26 @@ const P = {
   shito: (x,y) => `<path d="M${x-12} ${y}c0-8 8-12 14-10s10 8 8 14-12 8-17 4-5-4-5-8z" fill="#3A1A10"/><circle cx="${x-2}" cy="${y-3}" r="2" fill="#6B2E1A"/>`,
   gari: (x,y,seed) => `<ellipse cx="${x}" cy="${y}" rx="17" ry="12" fill="#F2E3BC"/>${grains("#E2CC94", 14, x, y, 14, 9, seed)}`
 };
+const CAN = (x, body, label) => `<rect x="${x}" y="44" width="68" height="138" rx="14" fill="${body}"/><rect x="${x}" y="44" width="68" height="16" rx="8" fill="#C9CCD3"/><rect x="${x}" y="166" width="68" height="16" rx="8" fill="#B8BBC2"/>${label}<rect x="${x + 10}" y="66" width="8" height="90" rx="4" fill="#fff" opacity=".25"/>`;
+const GLASS = (cx, glass, cap) => `<rect x="${cx - 8}" y="18" width="16" height="10" rx="2" fill="${cap}"/><path d="M${cx - 8} 28h16v26c0 8 12 14 12 30v12c0 10-6 12-6 22s6 14 6 24v28c0 6-4 10-10 10h-20c-6 0-10-4-10-10v-28c0-10 6-14 6-24s-6-12-6-22V84c0-16 12-22 12-30z" fill="${glass}" opacity=".92"/><rect x="${cx - 18}" y="124" width="36" height="24" rx="3" fill="${cap}"/><rect x="${cx - 12}" y="60" width="5" height="100" rx="2.5" fill="#fff" opacity=".3"/>`;
+const CARTON = (main, fruit, leaf) => `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="184" rx="44" ry="7" fill="rgba(36,23,15,.15)"/><path d="M62 52l38-22 38 22v128H62z" fill="${main}"/><path d="M62 52l38-22 38 22-38 10z" fill="#fff" opacity=".35"/><rect x="88" y="22" width="18" height="12" rx="3" fill="#fff"/><path d="M62 70h76v66H62z" fill="#fff" opacity=".9"/><circle cx="92" cy="104" r="17" fill="${fruit}"/><circle cx="114" cy="110" r="13" fill="${main}"/><path d="M92 87c4-8 12-10 18-8-4 7-12 10-18 8z" fill="${leaf}"/><rect x="70" y="146" width="6" height="28" rx="3" fill="#fff" opacity=".3"/></svg>`;
 const ART = {
+  jollofplain: () => P.plate(P.rice("#DD5F25","#F08A4B",7,"M38 104c-4-30 22-54 52-54s50 18 48 46-26 50-56 48-40-14-44-40z") + P.salad(132,70) + P.egg(132,128,-15)),
+  riceplate: () => P.plate(`<path d="M40 104c-4-28 20-50 48-50s46 16 44 42-24 46-52 44-36-12-40-36z" fill="#E9E0CC" transform="translate(2 5)"/>` + P.rice("#FFFFFF","#E6DDCA",9) + `<path d="M108 112c10-18 36-20 46-4s-2 36-22 38-30-16-24-34z" fill="#B8321E"/><path d="M116 116c8-10 24-10 28 0" stroke="#E0553A" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="124" cy="128" r="3" fill="#7A140C"/><circle cx="138" cy="122" r="2.5" fill="#7A140C"/>` + P.drumstick(80,140,-150,.75)),
+  fufu: () => `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="178" rx="74" ry="10" fill="rgba(36,23,15,.16)"/><path d="M26 92h148c0 46-34 80-74 80S26 138 26 92z" fill="#6B3A22"/><path d="M26 92h148c-1 7-3 11-5 14H31c-2-3-4-7-5-14z" fill="#4E2816"/><ellipse cx="100" cy="92" rx="74" ry="20" fill="#C8461C"/><ellipse cx="100" cy="90" rx="66" ry="15" fill="#DE5B24"/><ellipse cx="96" cy="84" rx="34" ry="26" fill="#F4EDDC"/><ellipse cx="88" cy="76" rx="14" ry="9" fill="#FFFBF2"/><path d="M128 96c6-6 20-6 24 2-6 6-18 6-24-2z" fill="#8A6A3E"/><circle cx="52" cy="94" r="5" fill="#2E8B3A"/><circle cx="148" cy="86" r="4" fill="#F5B72A"/><path d="M60 134c12 14 34 22 58 18" stroke="#8E5536" stroke-width="4" stroke-linecap="round" fill="none" opacity=".6"/></svg>`,
+  bankuokro: () => P.plate(`<circle cx="74" cy="92" r="28" fill="#EFE7D2"/><circle cx="66" cy="84" r="10" fill="#FFFBF0"/><path d="M98 110c6-26 40-34 56-14s4 46-22 48-38-12-34-34z" fill="#5E8C2E"/><path d="M104 112c10-14 30-18 40-6" stroke="#7FB045" stroke-width="5" fill="none" stroke-linecap="round"/>` + [[114,118],[132,108],[128,130],[146,124],[112,136]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="5.5" fill="#A6CF63"/><circle cx="${x}" cy="${y}" r="2" fill="#E8F2C9"/>`).join("") + `<path d="M120 100c4-4 10-4 12 0" stroke="#D9531E" stroke-width="3" fill="none"/><circle cx="62" cy="138" r="8" fill="#C0262D"/><path d="M62 130l3-6" stroke="#2E8B3A" stroke-width="3" stroke-linecap="round"/>`),
+  indomie: () => P.plate([...Array(9)].map((_, i) => `<path d="M${46 + i * 4} ${70 + i * 8}c10-10 22 10 32 0s22 10 32 0 22 10 32 0" stroke="${i % 2 ? "#E9B44C" : "#F2C668"}" stroke-width="6" fill="none" stroke-linecap="round"/>`).join("") + `<rect x="70" y="92" width="12" height="7" rx="2" fill="#E0553A" transform="rotate(20 76 95)"/><rect x="118" y="118" width="12" height="7" rx="2" fill="#4E9A3F" transform="rotate(-25 124 121)"/><rect x="96" y="134" width="10" height="6" rx="2" fill="#F58A1F"/><circle cx="128" cy="84" r="4" fill="#4E9A3F"/>` + P.egg(78,132,10)),
+  spaghetti: () => P.plate([...Array(8)].map((_, i) => `<path d="M${50 + i * 3} ${76 + i * 8}c12-12 24 12 36 0s24 12 36 0 18 8 26 0" stroke="${i % 2 ? "#F1CF7A" : "#F6DC95"}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join("") + `<path d="M74 92c8-20 46-22 56-2s-10 30-30 30-30-12-26-28z" fill="#C9361F"/><path d="M84 96c8-8 24-10 32-2" stroke="#E25A3E" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="92" cy="104" r="5" fill="#8E2414"/><circle cx="112" cy="100" r="4" fill="#8E2414"/><path d="M118 82c4-6 12-6 14 0-4 4-10 4-14 0z" fill="#4E9A3F"/>`),
+  eggs: () => P.plate(`<g transform="translate(100 100) scale(2.3) translate(-100 -100)">${P.egg(92,98,-14)}${P.egg(110,104,12)}</g>`),
+  cans: () => `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="186" rx="62" ry="7" fill="rgba(36,23,15,.15)"/>${CAN(38,"#E23A2E",`<path d="M42 112c16-10 32 10 48 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`)}${CAN(104,"#1E9E57",`<path d="M108 104l12 14 14-16 12 14" stroke="#F5D23A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)}</svg>`,
+  bottles: () => `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="188" rx="58" ry="6" fill="rgba(36,23,15,.15)"/>${GLASS(62,"#4A1D12","#E23A2E")}${GLASS(126,"#CFEFD9","#1E9E57")}</svg>`,
+  bigbottle: () => `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="190" rx="40" ry="6" fill="rgba(36,23,15,.15)"/><rect x="88" y="12" width="24" height="14" rx="3" fill="#E23A2E"/><path d="M86 26h28c0 14 22 22 22 44v104c0 8-6 14-14 14H78c-8 0-14-6-14-14V70c0-22 22-30 22-44z" fill="#4A1D12"/><path d="M64 96h72v44H64z" fill="#E23A2E"/><path d="M70 120c18-12 42 10 60 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="74" y="64" width="7" height="110" rx="3.5" fill="#fff" opacity=".22"/></svg>`,
+  maltcan: () => `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="184" rx="40" ry="7" fill="rgba(36,23,15,.15)"/>${CAN(66,"#3A1F12",`<rect x="66" y="90" width="68" height="40" fill="#D9A93A"/><path d="M100 96v28M100 104l-7-5M100 110l-7-5M100 116l-7-5M100 104l7-5M100 110l7-5M100 116l7-5" stroke="#3A1F12" stroke-width="2.6" stroke-linecap="round"/>`)}</svg>`,
+  maltbottle: () => `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="190" rx="36" ry="6" fill="rgba(36,23,15,.15)"/><rect x="90" y="14" width="20" height="12" rx="3" fill="#D9A93A"/><path d="M90 26h20v34c0 10 18 16 18 34v86c0 6-5 10-10 10H82c-5 0-10-4-10-10V94c0-18 18-24 18-34z" fill="#2B160C"/><path d="M72 108h56v48H72z" fill="#D9A93A"/><path d="M100 114v34M100 124l-8-6M100 132l-8-6M100 140l-8-6M100 124l8-6M100 132l8-6M100 140l8-6" stroke="#2B160C" stroke-width="2.6" stroke-linecap="round"/><rect x="80" y="64" width="6" height="110" rx="3" fill="#fff" opacity=".18"/></svg>`,
+  bbcan: () => `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="184" rx="40" ry="7" fill="rgba(36,23,15,.15)"/>${CAN(66,"#F2884B",`<rect x="66" y="84" width="68" height="18" fill="#9B1B4E"/><circle cx="90" cy="128" r="11" fill="#F5D23A"/><circle cx="112" cy="134" r="9" fill="#C0262D"/><path d="M112 125c2-5 6-7 10-6" stroke="#2E8B3A" stroke-width="3" fill="none" stroke-linecap="round"/>`)}</svg>`,
+  carton: () => CARTON("#F58A1F", "#FFC15A", "#2E8B3A"),
+  carton2: () => CARTON("#2C7A3E", "#F5B72A", "#C0262D"),
+  kalyppo: () => `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="182" rx="38" ry="7" fill="rgba(36,23,15,.15)"/><path d="M116 52l14-34" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M116 52l14-34" stroke="#C0262D" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/><rect x="66" y="50" width="68" height="128" rx="8" fill="#7A2E9B"/><rect x="66" y="50" width="68" height="20" rx="6" fill="#9B4FBF"/><circle cx="100" cy="116" r="24" fill="#F58A1F"/><circle cx="100" cy="116" r="16" fill="#FFC15A"/><path d="M100 100v32M84 116h32" stroke="#F58A1F" stroke-width="3"/><rect x="72" y="80" width="6" height="88" rx="3" fill="#fff" opacity=".2"/></svg>`,
   jollof: () => P.plate(P.rice("#DD5F25","#F08A4B",7) + P.drumstick(122,118,-28) + P.plantain([[60,142,20],[78,150,-10],[96,154,15]]) + P.salad(126,66)),
   friedrice: () => P.plate(P.rice("#E9C16A","#F6DC9C",11) + grains("#4FA048",14,86,100,30,28,3) + grains("#E5762E",10,86,100,30,28,5) + P.drumstick(124,116,-35) + `<ellipse cx="130" cy="70" rx="17" ry="12" fill="#F5EFE0"/>${grains("#9CC67A",8,130,70,12,8,9)}${grains("#F0A55A",6,130,70,12,8,13)}`),
   assorted: () => P.plate(P.rice("#D9561F","#EF8546",19) + P.drumstick(128,122,-18,.85) + P.egg(70,140,-10) + `<rect x="112" y="62" width="34" height="16" rx="8" fill="#B4442A" transform="rotate(25 129 70)"/><rect x="58" y="62" width="26" height="20" rx="5" fill="#7A3B22" transform="rotate(-12 71 72)"/><path d="M62 70h18M64 76h14" stroke="#5A2716" stroke-width="2"/>`),
@@ -1361,6 +1446,7 @@ const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const HAS_GSAP = !REDUCED && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
 let lenis = null;
 let cart = {};
+Object.keys(cart).forEach(k => { if (!byId(k)) delete cart[k]; });
 let filter = "all";
 let query = "";
 let step = "cart"; // cart | details | done
@@ -1368,6 +1454,7 @@ let lastOrder = null;
 try { cart = JSON.parse(localStorage.getItem("cff-cart") || "{}"); } catch(e) { cart = {}; }
 Object.keys(cart).forEach(k => { if (!byId(k) || cart[k] < 1) delete cart[k]; });
 const save = () => { try { localStorage.setItem("cff-cart", JSON.stringify(cart)); } catch(e){} };
+save();
 const count = () => Object.values(cart).reduce((a,b)=>a+b,0);
 const subtotal = () => Object.entries(cart).reduce((s,[id,q]) => s + byId(id).price*q, 0);
 const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } };
@@ -1407,7 +1494,8 @@ function pricing(mode = "delivery"){
   const R = BOOSTERS.rewards, gifts = [];
   if (R.on && net >= R.giftAt && byId(R.giftId)) gifts.push({...byId(R.giftId), name:`${byId(R.giftId).name} (free reward)`, price:0, q:1, gift:true});
   const fee = mode === "pickup" || !lines.length || net >= BUSINESS.freeDeliveryOver ? 0 : BUSINESS.deliveryFee;
-  return {lines, itemsTotal, discounts, net, gifts, fee, total: net + fee, promoNote};
+  const tax = BUSINESS.tax && BUSINESS.tax.on ? r2((net + fee) * BUSINESS.tax.rate) : 0;
+  return {lines, itemsTotal: r2(itemsTotal), discounts, net: r2(net), gifts, fee, tax, total: r2(net + fee + tax), promoNote};
 }
 
 const $ = s => document.querySelector(s);
@@ -1421,6 +1509,12 @@ function renderTabs(){
   $("#tabs").innerHTML = CATS.map(c => `<button class="tab${c.id === "xmas" ? " tab-xmas" : ""}" aria-pressed="${c.id===filter && !query}" data-filter="${c.id}">${c.label}</button>`).join("");
 }
 function controlFor(id){
+  const d0 = byId(id);
+  if (needsChoice(d0)){
+    const n = Object.entries(cart).filter(([k]) => k === id || k.startsWith(id + "~") || k.startsWith(id + "+")).reduce((t, [, q]) => t + q, 0);
+    if (isSold(id)) return `<span class="sold-tag">Sold out today</span>`;
+    return `<button class="add-btn" data-custom="${id}" aria-label="Add ${d0.name}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add${n ? ` <b class="in-cart">${n}</b>` : ""}</button>`;
+  }
   const q = cart[id] || 0;
   if (isSold(id) && !q) return `<span class="sold-tag">Sold out today</span>`;
   if (!q) return `<button class="add-btn" data-add="${id}" aria-label="Add ${byId(id).name}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button>`;
@@ -1434,7 +1528,7 @@ function renderMenu(){
   note.hidden = !q;
   if (q) note.textContent = items.length ? `${items.length} dish${items.length === 1 ? "" : "es"} match “${query.trim()}”` : "";
   if (!items.length){
-    $("#menuGrid").innerHTML = `<div class="no-results"><b>Nothing matches “${escapeHtml(query.trim())}”</b>Try jollof, chicken, rice or drinks.<br><button class="btn btn-line btn-sm" data-clear-search>Clear search</button></div>`;
+    $("#menuGrid").innerHTML = `<div class="no-results"><b>Nothing matches “${escapeHtml(query.trim())}”</b>Try jollof, fufu, yam or malt.<br><button class="btn btn-line btn-sm" data-clear-search>Clear search</button></div>`;
     return;
   }
   $("#menuGrid").innerHTML = items.map(d => `
@@ -1444,7 +1538,7 @@ function renderMenu(){
       <h3>${d.name}</h3>
       <p>${d.desc}</p>
       <div class="dish-foot">
-        <span class="price"><small>${BUSINESS.currency}</small>${d.price}${d.was ? `<s>${money(d.was)}</s>` : ""}${lunchActive() && BOOSTERS.lunchDeal.cats.includes(d.cat) ? `<span class="lunch-badge">−${BOOSTERS.lunchDeal.percent}% now</span>` : ""}</span>
+        <span class="price">${d.from ? `<small>from</small> ` : ""}<small>${BUSINESS.currency}</small>${money(d.price).replace(BUSINESS.currency + " ", "")}${d.was ? `<s>${money(d.was)}</s>` : ""}${lunchActive() && BOOSTERS.lunchDeal.cats.includes(d.cat) ? `<span class="lunch-badge">−${BOOSTERS.lunchDeal.percent}% now</span>` : ""}</span>
         <span class="ctl">${controlFor(d.id)}</span>
       </div>
     </article>`).join("");
@@ -1538,6 +1632,7 @@ function renderDrawer(){
           ${o.items.map(i => `<div><span>${i.q} × ${i.name}</span><span>${i.gift ? "Free" : money(i.q*i.price)}</span></div>`).join("")}
           ${o.discounts.map(d => `<div class="disc"><span>${d.label}</span><span>−${money(d.amount)}</span></div>`).join("")}
           <div><span>${o.mode==="pickup"?"Pickup":"Delivery"}</span><span>${o.fee?money(o.fee):"Free"}</span></div>
+          ${o.tax ? `<div><span>${BUSINESS.tax.label}</span><span>${money(o.tax)}</span></div>` : ""}
           <div class="tot"><span>Total (${o.pay})</span><span>${money(o.total)}</span></div>
         </div>`;
     const road = `<div class="road" aria-hidden="true"><span class="sun"></span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="drive">${RIDER_SVG}</div></div>`;
@@ -1602,6 +1697,7 @@ function totalsHTML(pr, mode){
     ${pr.discounts.map(d => `<div class="disc"><span>${d.label}${d.promo ? ` <button type="button" data-unpromo>Remove</button>` : ""}</span><span>−${money(d.amount)}</span></div>`).join("")}
     ${pr.promoNote ? `<div class="note"><span>${pr.promoNote} <button type="button" data-unpromo>Remove code</button></span></div>` : ""}
     <div><span>${mode === "pickup" ? "Pickup" : "Delivery"}</span><span>${pr.fee ? money(pr.fee) : "Free"}</span></div>
+    ${pr.tax ? `<div class="tax"><span>${BUSINESS.tax.label}</span><span>${money(pr.tax)}</span></div>` : ""}
     <div class="grand"><span>Total</span><span>${money(pr.total)}</span></div></div>`;
 }
 function escapeHtml(s){ return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
@@ -1626,6 +1722,7 @@ async function submitOrder(e){
     ...items.map(i => `• ${i.q} x ${i.name} — ${money(i.q*i.price)}`), "",
     ...pr.discounts.map(d => `${d.label}: -${money(d.amount)}`),
     `${data.mode === "pickup" ? "Pickup" : "Delivery"}: ${fee ? money(fee) : "Free"}`,
+    pr.tax ? `${BUSINESS.tax.label}: ${money(pr.tax)}` : "",
     `Total: ${money(total)} (${data.pay})`, "",
     `Name: ${data.name}`, `Phone: ${data.phone}`,
     data.mode === "delivery" ? `Address: ${data.address}` : "I will pick it up.",
@@ -1637,13 +1734,13 @@ async function submitOrder(e){
   if (placeBtn){ placeBtn.disabled = true; placeBtn.textContent = "Placing your order…"; }
   const placed = await saveOrderOnline({ref, items: items.map(i => ({id:String(i.id||""), name:String(i.name), cat:String(i.cat||""), price:Number(i.price)||0, q:Number(i.q)||1})),
     discounts: pr.discounts.map(d => ({label:String(d.label), amount:Number(d.amount)||0})), subtotal: pr.itemsTotal,
-    discount: pr.discounts.reduce((s2,d) => s2 + d.amount, 0), promo: promo && pr.discounts.some(d => d.promo) ? promo.code : "", fee, total, mode:data.mode, pay:data.pay,
+    discount: r2(pr.discounts.reduce((s2,d) => s2 + d.amount, 0)), promo: promo && pr.discounts.some(d => d.promo) ? promo.code : "", fee, total, mode:data.mode, pay:data.pay,
     customer:String(data.name||"").slice(0,60), phone:String(data.phone||"").slice(0,30), address: data.mode === "delivery" ? String(data.address||"").slice(0,160) : "",
     notes:String(data.notes||"").slice(0,300), source:"website", status:"new", ts: Date.now(), savedAt: Date.now()});
   submitOrder.busy = false;
   if (placeBtn){ placeBtn.disabled = false; placeBtn.textContent = "Place order"; }
   if (promo){ if (promo.once && pr.discounts.some(d => d.promo)) lsSet("cff-welcome-used", true); promo = null; lsSet("cff-promo", null); }
-  lastOrder = {ref, placed: placed === true, offline: placed === null, phone:data.phone, name:data.name, items, discounts:pr.discounts, fee, total, mode:data.mode, pay:data.pay, text:lines,
+  lastOrder = {ref, placed: placed === true, offline: placed === null, phone:data.phone, name:data.name, items, discounts:pr.discounts, fee, tax:pr.tax, total, mode:data.mode, pay:data.pay, text:lines,
     waLink:`https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(lines)}`};
   if (placed === true){
     createTrack(ref, data.mode); startTrack(ref, data.mode);
@@ -1674,7 +1771,7 @@ function changeQty(id, delta){
   save(); renderBadge(); refreshControls();
   if (delta > 0){
     const b = $("#cartCount"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
-    if (before === 0) toast(`Added ${byId(id).name}`);
+    if (before === 0 || delta > 1) toast(`Added ${delta > 1 ? delta + " × " : ""}${byId(id).name}`);
     if (before === 0) maybeUpsell(id);
   }
   if ($("#drawer").classList.contains("open") && step === "cart") renderDrawer();
@@ -1701,6 +1798,7 @@ function closeDrawer(){
 document.addEventListener("click", e => {
   const t = e.target.closest("button, a"); if (!t) return;
   if ((t.dataset.add || t.dataset.inc || "next" in t.dataset) && !isOpenNow()) { showClosed(); return; }
+  if (t.dataset.custom) { if (!isOpenNow()) { showClosed(); return; } openCustom(t.dataset.custom); return; }
   if (t.dataset.add) { flyToCart(t); burst(t, t.dataset.add); changeQty(t.dataset.add, 1); }
   else if (t.dataset.inc) { flyToCart(t); burst(t, t.dataset.inc); changeQty(t.dataset.inc, 1); }
   else if (t.id === "closedOk") { $("#closedPop").hidden = true; }
@@ -1882,7 +1980,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && tr
 
 /* Sold out today: set from the orders app */
 let SOLD = new Set(lsGet("cff-sold", []));
-const isSold = id => SOLD.has(id);
+const isSold = id => { if (SOLD.has(id)) return true; const d = byId(id); return !!(d && d.base && (SOLD.has(d.base) || (d.variant && SOLD.has(d.base + "~" + d.variant.id)) || (d.adds || []).some(a => SOLD.has(a.id)))); };
 async function loadSoldOut(){
   if (!ONLINE) return;
   try {
@@ -1892,7 +1990,7 @@ async function loadSoldOut(){
     const fresh = new Set(Array.isArray(d.soldOut) && d.day === new Date().toISOString().slice(0, 10) ? d.soldOut.map(String) : []);
     const changed = [...fresh].join() !== [...SOLD].join();
     SOLD = fresh; lsSet("cff-sold", [...SOLD]);
-    const gone = Object.keys(cart).filter(id => SOLD.has(id) && cart[id] > 0);
+    const gone = Object.keys(cart).filter(id => isSold(id) && cart[id] > 0);
     if (gone.length){ gone.forEach(id => delete cart[id]); save(); renderBadge(); if ($("#drawer").classList.contains("open")) renderDrawer(); toast(`${gone.map(id => byId(id).name).join(", ")} just sold out and was removed from your order`); }
     if (changed){ renderMenu(); renderPlanner(); }
   } catch(e){}
@@ -1913,14 +2011,14 @@ function showClosed(){
 let upsellNo = 0, upsellTimer;
 function maybeUpsell(id){
   const d = byId(id);
-  if (!BOOSTERS.makeItAMeal.on || !["rice","local","grill"].includes(d.cat) || upsellNo >= 2) return;
-  const mains = Object.entries(cart).filter(([k]) => ["rice","local","grill"].includes(byId(k).cat) && k !== "family-box").reduce((s,[,q]) => s + q, 0);
+  if (!BOOSTERS.makeItAMeal.on || !["rice","local","noodles"].includes(d.cat) || upsellNo >= 2) return;
+  const mains = Object.entries(cart).filter(([k]) => ["rice","local","noodles"].includes(byId(k).cat) && k !== "family-box").reduce((s,[,q]) => s + q, 0);
   if ((cart["meal-addon"] || 0) >= mains) return;
   clearTimeout(upsellTimer);
   upsellTimer = setTimeout(() => {
-    const normal = (byId("kelewele").price || 25) + (byId("sobolo").price || 15);
-    $("#upArt").innerHTML = ART.kelewele() + ART.sobolo();
-    $("#upText").innerHTML = `Add kelewele and a chilled sobolo to your ${escapeHtml(d.name.toLowerCase())} for <b>${money(BOOSTERS.makeItAMeal.price)}</b> <s>${money(normal)}</s>.`;
+    const normal = 5 + (byId("coke-can").price || 10);
+    $("#upArt").innerHTML = ART.eggs() + ART.cans();
+    $("#upText").innerHTML = `Add a boiled egg and a canned Coke or Sprite to your ${escapeHtml(d.name.toLowerCase())} for <b>${money(BOOSTERS.makeItAMeal.price)}</b> <s>${money(normal)}</s>. Tell us Coke or Sprite in your notes.`;
     $("#upsell").hidden = false; setTimeout(() => $("#upYes").focus(), 50);
   }, REDUCED ? 0 : 750);
 }
@@ -2005,6 +2103,45 @@ document.addEventListener("change", e => {
   if (e.target.id === "bumpBox"){ if (e.target.checked){ cart.bump = 1; toast("Added at the checkout price"); } else delete cart.bump; save(); renderBadge(); renderDrawer(); }
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#upsell").hidden){ closeUpsell(); } if (e.key === "Escape" && !$("#closedPop").hidden){ $("#closedPop").hidden = true; } });
+
+
+/* ============================================================
+   CHOOSE OPTIONS + ADD-ONS (yam fried/boiled, Coke/Sprite, extras)
+   ============================================================ */
+let cu = null;
+function openCustom(id){
+  const d = byId(id); if (!d) return;
+  cu = {id, v: d.variants ? (d.variants.find(x => !isSold(keyFor(id, x.id))) || d.variants[0]).id : "", a: new Set(), q: 1, from: document.activeElement};
+  $("#cuArt").className = "cu-art " + bgFor(d.cat); $("#cuArt").innerHTML = ART[d.art]();
+  $("#cuTitle").textContent = d.name; $("#cuDesc").textContent = d.desc;
+  paintCustom();
+  $("#custom").hidden = false; setTimeout(() => $("#cuAdd").focus(), 50);
+}
+function paintCustom(){
+  const d = byId(cu.id), key = keyFor(cu.id, cu.v, cu.a), item = byId(key);
+  let html = "";
+  if (d.variants) html += `<div class="cu-sec"><h4>Choose one <small>Required</small></h4>${d.variants.map(v => { const off = SOLD.has(cu.id) || SOLD.has(keyFor(cu.id, v.id)); return `<label class="cu-opt${off ? " off" : ""}"><input type="radio" name="cuv" value="${v.id}" ${cu.v === v.id ? "checked" : ""} ${off ? "disabled" : ""}><span>${escapeHtml(v.name)}</span><b>${off ? "Sold out" : money(v.price)}</b></label>`; }).join("")}</div>`;
+  if (d.addons) html += `<div class="cu-sec"><h4>Add extras <small>Optional</small></h4>${d.addons.map(a => { const off = SOLD.has(a.id); return `<label class="cu-opt${off ? " off" : ""}"><input type="checkbox" value="${a.id}" ${cu.a.has(a.id) ? "checked" : ""} ${off ? "disabled" : ""}><span>${escapeHtml(a.name)}</span><b>${off ? "Sold out" : "+ " + money(a.price)}</b></label>`; }).join("")}</div>`;
+  $("#cuBody").innerHTML = html;
+  $("#cuQ").textContent = cu.q;
+  $("#cuAdd").textContent = `Add ${cu.q} · ${money(r2(item.price * cu.q))}`;
+}
+function closeCustom(){ $("#custom").hidden = true; if (cu && cu.from && cu.from.focus) cu.from.focus(); cu = null; }
+$("#cuBody").addEventListener("change", e => {
+  const t = e.target; if (!cu) return;
+  if (t.name === "cuv") cu.v = t.value; else t.checked ? cu.a.add(t.value) : cu.a.delete(t.value);
+  const y = $("#cuBody").parentElement.scrollTop; paintCustom(); $("#cuBody").parentElement.scrollTop = y;
+});
+$("#custom").addEventListener("click", e => {
+  if (e.target.id === "custom" || e.target.closest("#cuClose")) return closeCustom();
+  const qb = e.target.closest("[data-cu-q]"); if (qb){ cu.q = Math.min(30, Math.max(1, cu.q + +qb.dataset.cuQ)); paintCustom(); return; }
+  if (e.target.closest("#cuAdd")){
+    if (!isOpenNow()){ closeCustom(); showClosed(); return; }
+    const key = keyFor(cu.id, cu.v, cu.a), q = cu.q;
+    closeCustom(); changeQty(key, q);
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && cu) closeCustom(); });
 
 /* Gold and red sparkles when a Christmas item is added */
 function burst(el, id){
@@ -2094,7 +2231,7 @@ function initAgain(){
    ============================================================ */
 function pairsHTML(){
   const inCart = id => cart[id] > 0, cats = new Set(Object.keys(cart).map(id => byId(id).cat));
-  const pool = ["sobolo", "kelewele", "pineginger", "fries", "soda", "yam", "water"].filter(id => byId(id) && !inCart(id) && !isSold(id));
+  const pool = ["coke-can", "malt-can", "kalyppo", "bb-cocktail", "water", "coke-bottle"].filter(id => byId(id) && !inCart(id) && !isSold(id));
   pool.sort((a, b) => (cats.has(byId(a).cat) ? 1 : 0) - (cats.has(byId(b).cat) ? 1 : 0));
   const pick = pool.slice(0, 3); if (pick.length < 2) return "";
   return `<div class="pairs"><h4>Goes well with your order</h4><div class="pair-row">${pick.map(id => { const d = byId(id); return `<button class="pair" type="button" data-add="${id}" aria-label="Add ${escapeHtml(d.name)}, ${money(d.price)}"><span class="thumb ${bgFor(d.cat)}" aria-hidden="true">${ART[d.art]()}</span><span class="pn">${escapeHtml(d.name)}</span><span class="pp">+ ${money(d.price)}</span></button>`; }).join("")}</div></div>`;
@@ -2206,8 +2343,8 @@ function buildOrnaments(){
   $("#ornaments").innerHTML = spots.map(o => `<div class="orn${o.sm ? " hide-sm" : ""}" style="left:${o.l};--len:${o.len}px;--s:${o.s}px;--d:${o.d}s;margin-left:-${o.s / 2}px">${ORNAMENT(o.c[0], o.c[1])}</div>`).join("");
 }
 function buildMarquee(){
-  const words = XMAS ? ["Christmas feasts", "Cold sips", "Smoky jollof", "Party packs", "Crispy chicken", "Fresh sobolo", "Shawarma", "Merry Christmas"]
-                     : ["Hot food", "Cold sips", "Smoky jollof", "Fresh sobolo", "Crispy chicken", "Pineapple ginger", "Shawarma", "Kelewele"];
+  const words = XMAS ? ["Christmas feasts", "Cold sips", "Smoky jollof", "Party packs", "Fufu & tilapia", "Ice-cold malt", "Banku & okro", "Merry Christmas"]
+                     : ["Hot food", "Cold sips", "Smoky jollof", "Fufu & tilapia", "Banku & okro", "Fried yam", "Indomie", "Ice-cold malt"];
   const plate = `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#fff"/><path d="M11 26c0-7 6-12 13-12s13 5 13 12c0 5-6 8-13 8s-13-3-13-8z" fill="#E0662B"/><ellipse cx="30" cy="25" rx="6" ry="4.2" fill="#A0521D" transform="rotate(-25 30 25)"/></svg>`;
   const chilli = `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 46c12 5 32-3 40-24 2-6 0-10-4-10-4 14-16 25-32 27-5 1-7 5-4 7z" fill="#fff"/><path d="M44 13c0-5 2-9 7-9" stroke="#FFE3A6" stroke-width="4.5" stroke-linecap="round" fill="none"/></svg>`;
   const star = `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4l7.6 15.4 17 2.5-12.3 12 2.9 16.9L30 42.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z" fill="#FFE3A6"/></svg>`;
@@ -2237,6 +2374,7 @@ function renderBanner(){
   } else {
     BOX = {id:fam.id, price:fam.price, was:fam.was};
     $("#boxArt").innerHTML = ART.box();
+    $("#boxText").textContent = fam.desc + " Ideal for Sunday lunch, office treats and birthdays.";
   }
   $("#boxAdd").dataset.add = BOX.id;
   $("#boxWas").textContent = `${money(BOX.was)} separately`;
@@ -2247,7 +2385,7 @@ function setupXmas(){
   if (!XMAS) return;
   const X = CHRISTMAS.promo, plate = byId("xmas-plate");
   document.querySelectorAll(".xmas-only-li").forEach(li => li.hidden = false);
-  $("#heroLede").textContent = "Feast boxes, party packs and festive plates from the Cyn&Sip kitchen. Order in a minute, eat in about thirty.";
+  $("#heroLede").textContent = "Feast boxes, party packs and festive plates from the Cyn & Sip kitchen. Order in a minute, eat in about thirty.";
   $("#heroBoxLink").textContent = "See the feast box";
   $("#pillCode").textContent = xmasPromoLive() ? `${X.percent}% off with ${X.code}` : "Feast boxes & party packs";
   if (plate){ $("#stickerLabel").innerHTML = "Christmas<br>plate"; $("#stickerPrice").textContent = `${BUSINESS.currency}${plate.price}`; }
@@ -2272,6 +2410,7 @@ function renderFaq(){
     ["How long does delivery take?", "Most deliveries arrive in 30 to 45 minutes. Pickup orders are usually ready in about 20 minutes."],
     ["How much is delivery?", `Delivery is ${money(BUSINESS.deliveryFee)}. It's free when your order comes to ${money(BUSINESS.freeDeliveryOver)} or more.`],
     ["How do I pay?", "Pay with Mobile Money or cash when your food arrives, or when you pick it up. There's nothing to pay online."],
+    ["Do your prices include VAT?", `No. Menu prices are before tax. ${BUSINESS.tax.label.replace(/ \(.*\)/, "")} of ${Math.round(BUSINESS.tax.rate * 100)}% (15% VAT, 2.5% NHIL and 2.5% GETFund) is added at checkout, so you see the full total before you order.`],
     ["Can I track my order?", "Yes. After you order, you can follow it live: received, cooking, on the way and delivered. Tap the order button at the bottom of the screen any time, or open the tracking link on another phone."],
     xmasPromoLive() ? ["How do I use the Christmas discount?", `Enter <b>${X.code}</b> at checkout for ${X.percent}% off orders over ${money(X.minSpend)}. It works until ${fmtMD(X.until)}.`] : null,
     [XMAS ? "Can I order for a Christmas party or office event?" : "Can I order for a party or office event?", `Yes. Add a ${XMAS ? "party pack or feast box" : "family box or meal deals"} to your order, or call ${call} or ${wa} us early for big orders so we can plan your food.`],
@@ -2458,7 +2597,7 @@ function initMotion(){
   window.addEventListener("load", () => ScrollTrigger.refresh());
 }
 
-$("#heroArt").innerHTML = ART.jollof(); $("#heroCup").innerHTML = ART.pineapple();
+$("#heroArt").innerHTML = ART.jollof(); $("#heroCup").innerHTML = ART.maltcan();
 renderBanner(); buildMarquee(); setupXmas(); renderFaq(); renderFooter(); initPlanner(); initAgain();
 if (BUSINESS.address){ $("#addrText").textContent = BUSINESS.address; $("#addrSub").textContent = "Look for the orange and white sign"; }
 $("#waText").textContent = BUSINESS.whatsapp.replace(/^233/, "0").replace(/^(\d{3})(\d{3})(\d+)$/, "$1 $2 $3");

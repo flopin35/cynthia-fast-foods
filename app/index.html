@@ -264,7 +264,7 @@ const FIREBASE = {
 const FBV = "12.0.0", CUR = "GH₵", DAY = 864e5;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money = n => `${CUR}${Math.round(n || 0).toLocaleString("en-GH")}`;
+const money = n => { const v = Math.round((+n || 0) * 100) / 100; return `${CUR}${v.toLocaleString("en-GH", Number.isInteger(v) ? {} : {minimumFractionDigits:2, maximumFractionDigits:2})}`; };
 const ls = { get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
 
 let fb = null, orders = [], known = null, unsub = null, tab = "orders", range = "7", status = "all", shown = 60, soundOn = ls.get("cff-app-sound", true);
@@ -367,6 +367,7 @@ function openOrder(id, keep){
       ${o.items.map(i => `<div class="row"><span>${i.q} × ${esc(i.name)}</span><span>${i.price ? money(i.q*i.price) : "Free"}</span></div>`).join("")}
       ${o.discounts.map(x => `<div class="row"><span class="disc">${esc(x.label)}</span><span class="disc">−${money(x.amount)}</span></div>`).join("")}
       ${o.mode !== "walk-in" ? `<div class="row"><span>${modeLabel(o.mode)}</span><span>${o.fee ? money(o.fee) : "Free"}</span></div>` : ""}
+      ${(() => { const tax = Math.round((o.total - (o.subtotal - o.discounts.reduce((s, x) => s + x.amount, 0) + o.fee)) * 100) / 100; return tax >= 0.5 ? `<div class="row"><span>VAT &amp; levies</span><span>${money(tax)}</span></div>` : ""; })()}
       <div class="row tot"><span>Total (${esc(o.pay === "Bolt" ? "paid on Bolt" : o.pay)})</span><span>${money(o.total)}</span></div>
     </div>
     <button class="btn" id="closeSheet" style="margin-top:.4rem">Close</button>`;
@@ -397,7 +398,7 @@ async function setStage(id, val){
 let MENU = [], soldDoc = {soldOut:[], day:""}, menuErr = "";
 const today = () => new Date().toISOString().slice(0, 10);
 const soldNow = () => soldDoc.day === today() ? soldDoc.soldOut : [];
-const XMAS_ITEMS = [["xmas-feast","Christmas","Christmas feast box (feeds 6)"],["xmas-plate","Christmas","Christmas plate"],["xmas-two","Christmas","Christmas date for two"],["xmas-office","Christmas","Office party pack (10 shawarmas)"]];
+const XMAS_ITEMS = [["xmas-feast","Christmas","Christmas feast box (feeds 6)"],["xmas-plate","Christmas","Christmas plate"],["xmas-two","Christmas","Christmas date for two"],["xmas-office","Christmas","Office party pack (10 jollof)"]];
 async function loadMenu(){
   try {
     const m = await fetch("/menu.json", {cache:"no-store"}).then(r => r.json());
