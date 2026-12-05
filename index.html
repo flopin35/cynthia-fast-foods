@@ -976,6 +976,7 @@ body{background:var(--bg0);color:var(--ink)}
 .share-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.7rem}
 .share-row .btn{border:2px solid var(--line)}
 </style>
+<script defer src="/monitor.js"></script>
 </head>
 <body>
 
@@ -2062,6 +2063,8 @@ function logSaveFail(ref, stage, e){
     const body = JSON.stringify({ref, stage, status: String((e && e.status) || ""), error: String((e && e.message) || e).slice(0, 200), online: navigator.onLine});
     if (!(navigator.sendBeacon && navigator.sendBeacon("/api/order?log=1", new Blob([body], {type:"application/json"}))))
       fetch("/api/order?log=1", {method:"POST", headers:{"Content-Type":"application/json"}, body, keepalive:true}).catch(() => {});
+    window.CynMonitor && window.CynMonitor.capture(stage === "relay" ? "Order could not be saved (direct and backup both failed)" : "Order direct save failed, trying backup route",
+      {level: stage === "relay" ? "error" : "warning", tags:{order_ref: ref, save_stage: stage, http_status: String((e && e.status) || "none"), online: String(navigator.onLine)}, extra:{error: String((e && e.message) || e).slice(0, 200)}});
   } catch(e){}
 }
 async function sendOrder(order){
