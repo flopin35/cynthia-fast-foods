@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /app
+Disallow: /api/
+Disallow: /download
+
+Sitemap: https://cynthia-fast-foods.vercel.app/sitemap.xml

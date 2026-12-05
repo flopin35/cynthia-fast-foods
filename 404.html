@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Cyn&amp;Sip Accra</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C0907">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/gluten-700-800.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:"Gluten";src:url(/fonts/gluten-700-800.woff) format("woff");font-weight:700 800;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(/fonts/instrument-sans.woff) format("woff");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:"Instrument Sans",system-ui,sans-serif;background:radial-gradient(1200px 600px at 70% 20%,rgba(242,107,29,.18),transparent 60%),#0C0907;color:#F7F1EA;display:grid;place-items:center;padding:2rem;text-align:center;-webkit-font-smoothing:antialiased}
+main{max-width:30rem}
+.plate{width:132px;height:132px;margin:0 auto 1.6rem;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.plate{animation:none}}
+h1{font-family:"Gluten",sans-serif;font-weight:800;font-size:clamp(2.2rem,8vw,3.4rem);line-height:1.05;letter-spacing:-.01em}
+h1 b{color:#FF8A3D}
+p{color:#B9ADA2;margin:1rem auto 2rem;font-size:1.08rem;line-height:1.6}
+.row{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.6rem;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s ease}
+a.btn:hover{transform:translateY(-2px)}
+a.btn:focus-visible{outline:3px solid #E9B949;outline-offset:3px}
+.gold{background:#E9B949;color:#0C0907;box-shadow:0 6px 0 #9C7418}
+.line{border:2px solid rgba(247,241,234,.35);color:#F7F1EA}
+small{display:block;margin-top:2.2rem;color:#8C8075}
+</style>
+</head>
+<body>
+<main>
+  <svg class="plate" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#18120F"/><circle cx="100" cy="100" r="78" fill="#F7F1EA"/><circle cx="100" cy="100" r="62" fill="#FFF3E8"/><path d="M58 104c0-24 19-40 42-40s42 16 42 40c0 16-19 28-42 28s-42-12-42-28z" fill="#DD5F25"/><g fill="#F08A4B"><circle cx="78" cy="96" r="3"/><circle cx="96" cy="88" r="3"/><circle cx="114" cy="98" r="3"/><circle cx="88" cy="110" r="3"/><circle cx="122" cy="112" r="3"/></g><ellipse cx="128" cy="78" rx="12" ry="9" fill="#fff"/><circle cx="128" cy="78" r="5" fill="#F5B72A"/></svg>
+  <h1>This plate is <b>empty</b></h1>
+  <p>We couldn't find that page. The kitchen is still open though: jollof, fufu, banku &amp; okro and ice-cold drinks from our kitchen in Accra.</p>
+  <div class="row">
+    <a class="btn gold" href="/#menu">See today's menu</a>
+    <a class="btn line" href="https://wa.me/233240104225">Order on WhatsApp</a>
+  </div>
+  <small>Cyn &amp; Sip · Food &amp; drinks · Accra</small>
+</main>
+</body>
+</html>
