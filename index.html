@@ -41,13 +41,17 @@
 }
 </script>
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preload" href="/fonts/gluten-700-800.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans.woff" as="font" type="font/woff" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com">
 <link rel="preconnect" href="https://firestore.googleapis.com">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Gluten:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Gluten:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Gluten:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" href="/vendor/gsap-3.12.5.min.js" as="script">
+<style>
+@font-face{font-family:"Gluten";src:url(/fonts/gluten-700-800.woff) format("woff");font-weight:700 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(/fonts/instrument-sans.woff) format("woff");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Gluten fallback";src:local("Arial Black"),local("Arial Bold"),local("Roboto Bold"),local("Arial");font-weight:700 800;size-adjust:96%;ascent-override:95%;descent-override:30%}
+@font-face{font-family:"Instrument fallback";src:local("Arial"),local("Roboto"),local("Helvetica");size-adjust:97%;ascent-override:96%;descent-override:25%}
+</style>
 <style>
 :root{
   --orange:#F26B1D;
@@ -69,8 +73,8 @@
   /* legacy names, mapped to the new palette */
   --green:var(--orange-btn); --green-deep:var(--orange-deep); --green-mist:var(--orange-50);
   --hibiscus:var(--red); --hibiscus-soft:var(--red-soft); --pepper:var(--orange); --rice:#fff; --gold-soft:var(--orange-100);
-  --display:"Gluten", "Trebuchet MS", sans-serif;
-  --body:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display:"Gluten", "Gluten fallback", "Trebuchet MS", sans-serif;
+  --body:"Instrument Sans", "Instrument fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   --r-sm:10px; --r-md:18px; --r-lg:28px; --r-pill:999px;
   --hdr:76px;
   --shadow-sm:0 1px 2px rgba(31,20,16,.05), 0 4px 14px rgba(31,20,16,.05);
@@ -147,6 +151,7 @@ a{color:inherit}
 /* Promo strip */
 .promo-strip{background:var(--red);color:#fff;font-weight:600;font-size:.95rem;position:relative;overflow:hidden}
 .promo-strip::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.22) 0 1.5px,transparent 2px) 0 0/26px 26px,radial-gradient(circle,rgba(255,255,255,.14) 0 1px,transparent 1.5px) 13px 13px/26px 26px;pointer-events:none}
+#promoInner:empty{min-height:56px}
 .promo-strip .wrap{display:flex;align-items:center;justify-content:center;gap:.6rem 1rem;min-height:48px;padding:.5rem 0;flex-wrap:wrap;text-align:center;position:relative}
 .xmas .promo-strip .wrap{padding-top:1.35rem;padding-bottom:.65rem}
 .promo-strip .clock{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.18);padding:.15rem .65rem;border-radius:999px;white-space:nowrap}
@@ -975,7 +980,7 @@ body{background:var(--bg0);color:var(--ink)}
 <body>
 
 <div class="loader" id="loader" aria-hidden="true"><div class="loader-inner"><div class="loader-plate"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#fff"/><circle cx="24" cy="24" r="16" fill="#FFF3E8"/><path d="M13 26c0-6 5-10 11-10s11 4 11 10c0 4-5 7-11 7s-11-3-11-7z" fill="#E0662B"/><ellipse cx="29" cy="25" rx="5" ry="3.6" fill="#A0521D" transform="rotate(-25 29 25)"/><ellipse cx="18" cy="24" rx="2.4" ry="1.6" fill="#F5B72A"/></svg></div><div class="loader-word"><span style="--i:0">C</span><span style="--i:1">y</span><span style="--i:2">n</span><span style="--i:3" class="amp">&amp;</span><span style="--i:4">S</span><span style="--i:5">i</span><span style="--i:6">p</span></div><div class="loader-sub">Food &amp; Drinks</div><div class="loader-bar"><i></i></div></div></div>
-<script>try{var c=navigator.connection;if(sessionStorage.getItem("cff-seen")||(c&&c.saveData)){document.getElementById("loader").remove();document.documentElement.classList.add("fast")}sessionStorage.setItem("cff-seen","1")}catch(e){}</script>
+<script>try{var c=navigator.connection;if(sessionStorage.getItem("cff-seen")||(c&&(c.saveData||/(^|-)2g|3g/.test(c.effectiveType||"")))){document.getElementById("loader").remove();document.documentElement.classList.add("fast")}sessionStorage.setItem("cff-seen","1");setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.add("gone");setTimeout(function(){l.remove()},900)}},3000)}catch(e){}</script>
 <div class="progress-bar" id="progressBar"></div>
 <a class="skip" href="#menu">Skip to menu</a>
 
@@ -1011,7 +1016,7 @@ body{background:var(--bg0);color:var(--ink)}
   </defs>
 </svg>
 
-<div class="promo-strip" id="promoStrip" hidden><div class="wrap" id="promoInner"></div></div>
+<div class="promo-strip xmas" id="promoStrip"><div class="wrap" id="promoInner"></div></div>
 <main>
   <section class="hero" aria-labelledby="heroTitle">
     <div class="ornaments" id="ornaments" aria-hidden="true"></div>
@@ -1261,9 +1266,8 @@ body{background:var(--bg0);color:var(--ink)}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"><i>✓</i><span id="toastText"></span></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="/vendor/gsap-3.12.5.min.js"></script>
+<script defer src="/vendor/ScrollTrigger-3.12.5.min.js"></script>
 <script>
 /* ============================================================
    EDIT YOUR BUSINESS DETAILS HERE
@@ -1487,7 +1491,7 @@ const ART = {
    STATE
    ============================================================ */
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const HAS_GSAP = !REDUCED && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
+let HAS_GSAP = false;   // set in initMotion(), which runs after the deferred animation scripts
 let lenis = null;
 let cart = {};
 Object.keys(cart).forEach(k => { if (!byId(k)) delete cart[k]; });
@@ -1547,19 +1551,20 @@ function pricing(mode = "delivery"){
 
 /* Food photos: free-licence photos from Wikimedia Commons (credited in the footer).
    They show typical Ghanaian plates; swap in Cynthia's own photos any time by changing src. */
-const WM = (h, f, big) => big ? {src:`https://upload.wikimedia.org/wikipedia/commons/thumb/${h}/${f}/500px-${f}`, src2:`https://upload.wikimedia.org/wikipedia/commons/thumb/${h}/${f}/330px-${f}`} : {src:`https://upload.wikimedia.org/wikipedia/commons/${h}/${f}`};
+const CLD = id => `https://res.cloudinary.com/acbip8je/image/upload/c_fill,g_auto,h_{h},w_{w}/f_auto/q_auto/cynsip/${id}`;
+const WM = (h, f, big, id) => ({cld: CLD(id), file: f});
 const PHOTOS = {
-  "jollof":      {...WM("e/ec","Jollof_rice_with_boiled_egg_and_fried_chicken.jpg",1), title:"Jollof rice with boiled egg and fried chicken", by:"daSupremo", lic:"CC BY-SA 4.0"},
-  "deal-jollof": {...WM("1/1a","Jollof_rice_with_chicken_and_boiled_eggs.jpg",1), title:"Jollof rice with chicken and boiled eggs", by:"daSupremo", lic:"CC BY-SA 4.0"},
-  "fufu":        {...WM("c/cd","Fufu_with_light_soup_and_chicken_in_a_ceramic_bowl.jpg",1), title:"Fufu with light soup and chicken in a ceramic bowl", by:"daSupremo", lic:"CC BY-SA 4.0"},
-  "deal-fufu":   {...WM("2/26","Fufu_with_tilapia%2C_meat_and_light_soup.jpg",1), title:"Fufu with tilapia, meat and light soup", by:"daSupremo", lic:"CC BY-SA 4.0"},
-  "banku-okro":  {...WM("1/1e","Banku_and_Okro_stew.jpg",1), title:"Banku and Okro stew", by:"Afimaame", lic:"CC BY-SA 4.0"},
-  "deal-banku":  {...WM("d/d3","Banku_and_okra_stew_with_crab.jpg",1), title:"Banku and okra stew with crab", by:"DaSupremo", lic:"CC BY-SA 4.0"},
-  "yam~fried":   {...WM("c/c4","Fried_yam_in_Ghana.jpg",1), title:"Fried yam in Ghana", by:"Edithobayaa1", lic:"CC BY-SA 4.0"},
-  "yam~cooked":  {...WM("5/5a","Boiled_yam_and_egg_with_stew.jpg",1), title:"Boiled yam and egg with stew", by:"Edithobayaa1", lic:"CC BY-SA 4.0"},
-  "indomie":     {...WM("c/c8","Indomie_with_vegetables.jpg"), title:"Indomie with vegetables", by:"Itsmrchacha", lic:"CC BY-SA 4.0"},
-  "spaghetti":   {...WM("0/04","A_plate_of_Spaghetti.jpg",1), title:"A plate of Spaghetti", by:"SAgbley", lic:"CC BY-SA 4.0"},
-  "plain-rice":  {...WM("e/e3","Rice_with_beans_stew_and_egg.jpg"), title:"Rice with beans stew and egg", by:"Uthman salma", lic:"CC BY-SA 4.0"}
+  "jollof":    {...WM("e/ec","Jollof_rice_with_boiled_egg_and_fried_chicken.jpg",1,"jollof"), title:"Jollof rice with boiled egg and fried chicken", by:"daSupremo", lic:"CC BY-SA 4.0"},
+  "deal-jollof": {...WM("1/1a","Jollof_rice_with_chicken_and_boiled_eggs.jpg",1,"deal-jollof"), title:"Jollof rice with chicken and boiled eggs", by:"daSupremo", lic:"CC BY-SA 4.0"},
+  "fufu":      {...WM("c/cd","Fufu_with_light_soup_and_chicken_in_a_ceramic_bowl.jpg",1,"fufu"), title:"Fufu with light soup and chicken in a ceramic bowl", by:"daSupremo", lic:"CC BY-SA 4.0"},
+  "deal-fufu": {...WM("2/26","Fufu_with_tilapia%2C_meat_and_light_soup.jpg",1,"deal-fufu"), title:"Fufu with tilapia, meat and light soup", by:"daSupremo", lic:"CC BY-SA 4.0"},
+  "banku-okro": {...WM("1/1e","Banku_and_Okro_stew.jpg",1,"banku-okro"), title:"Banku and Okro stew", by:"Afimaame", lic:"CC BY-SA 4.0"},
+  "deal-banku": {...WM("d/d3","Banku_and_okra_stew_with_crab.jpg",1,"deal-banku"), title:"Banku and okra stew with crab", by:"DaSupremo", lic:"CC BY-SA 4.0"},
+  "yam~fried": {...WM("c/c4","Fried_yam_in_Ghana.jpg",1,"yam-fried"), title:"Fried yam in Ghana", by:"Edithobayaa1", lic:"CC BY-SA 4.0"},
+  "yam~cooked": {...WM("5/5a","Boiled_yam_and_egg_with_stew.jpg",1,"yam-cooked"), title:"Boiled yam and egg with stew", by:"Edithobayaa1", lic:"CC BY-SA 4.0"},
+  "indomie":   {...WM("c/c8","Indomie_with_vegetables.jpg",1,"indomie"), title:"Indomie with vegetables", by:"Itsmrchacha", lic:"CC BY-SA 4.0"},
+  "spaghetti": {...WM("0/04","A_plate_of_Spaghetti.jpg",1,"spaghetti"), title:"A plate of Spaghetti", by:"SAgbley", lic:"CC BY-SA 4.0"},
+  "plain-rice": {...WM("e/e3","Rice_with_beans_stew_and_egg.jpg",1,"plain-rice"), title:"Rice with beans stew and egg", by:"Uthman salma", lic:"CC BY-SA 4.0"}
 };
 PHOTOS["yam"] = PHOTOS["yam~fried"];
 const LIC_URL = {"CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 2.0":"https://creativecommons.org/licenses/by-sa/2.0/"};
@@ -1571,7 +1576,8 @@ function photoFor(d){
 function artHTML(d, eager){
   const p = photoFor(d), svg = ART[d.art] ? ART[d.art]() : "";
   if (!p) return svg;
-  return `${svg}<img class="ph" src="${p.src2 || p.src}" ${p.src2 ? `srcset="${p.src2} 330w, ${p.src} 500w" sizes="(max-width:700px) 120px, 300px"` : ""} alt="" ${eager ? "" : `loading="lazy"`} decoding="async" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()">`;
+  const u = (w, h) => p.cld.replace("{w}", w).replace("{h}", h);
+  return `${svg}<img class="ph" src="${u(330, 248)}" srcset="${u(240, 180)} 240w, ${u(330, 248)} 330w, ${u(500, 375)} 500w" sizes="(max-width:700px) 112px, 300px" width="330" height="248" alt="" ${eager ? "" : `loading="lazy"`} decoding="async" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()">`;
 }
 
 const $ = s => document.querySelector(s);
@@ -1950,7 +1956,7 @@ document.addEventListener("click", e => {
     inp.addEventListener("blur", done, {once:true}); inp.addEventListener("keydown", ev => { if (ev.key === "Enter"){ ev.preventDefault(); inp.blur(); } });
     return;
   }
-  if (t.id === "creditsOpen"){ $("#crList").innerHTML = Object.entries(PHOTOS).filter(([k]) => k !== "yam").map(([k, p]) => `<li><b>${escapeHtml(p.title)}</b><br>by ${escapeHtml(p.by)} · <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.title.replace(/ /g, "_"))}.jpg" target="_blank" rel="noopener">source</a> · <a href="${LIC_URL[p.lic] || "#"}" target="_blank" rel="noopener">${p.lic}</a></li>`).join(""); $("#credits").hidden = false; setTimeout(() => $("#crClose").focus(), 50); return; }
+  if (t.id === "creditsOpen"){ $("#crList").innerHTML = Object.entries(PHOTOS).filter(([k]) => k !== "yam").map(([k, p]) => `<li><b>${escapeHtml(p.title)}</b><br>by ${escapeHtml(p.by)} · <a href="https://commons.wikimedia.org/wiki/File:${p.file}" target="_blank" rel="noopener">source</a> · <a href="${LIC_URL[p.lic] || "#"}" target="_blank" rel="noopener">${p.lic}</a></li>`).join(""); $("#credits").hidden = false; setTimeout(() => $("#crClose").focus(), 50); return; }
   if (t.id === "crClose"){ $("#credits").hidden = true; $("#creditsOpen").focus(); return; }
   if (t.dataset.add) { flyToCart(t); burst(t, t.dataset.add); changeQty(t.dataset.add, 1); }
   else if (t.dataset.inc) { flyToCart(t); burst(t, t.dataset.inc); changeQty(t.dataset.inc, 1); }
@@ -2328,7 +2334,7 @@ function paintCustom(){
   if (d.variants) html += `<div class="cu-sec"><h4>Choose one <small>Required</small></h4>${d.variants.map(v => { const off = SOLD.has(cu.id) || SOLD.has(keyFor(cu.id, v.id)); return `<label class="cu-opt${off ? " off" : ""}"><input type="radio" name="cuv" value="${v.id}" ${cu.v === v.id ? "checked" : ""} ${off ? "disabled" : ""}><span>${escapeHtml(v.name)}</span><b>${off ? "Sold out" : money(v.price)}</b></label>`; }).join("")}</div>`;
   if (d.addons) html += `<div class="cu-sec"><h4>Add extras <small>Optional</small></h4>${d.addons.map(a => { const off = SOLD.has(a.id); return `<label class="cu-opt${off ? " off" : ""}"><input type="checkbox" value="${a.id}" ${cu.a.has(a.id) ? "checked" : ""} ${off ? "disabled" : ""}><span>${escapeHtml(a.name)}</span><b>${off ? "Sold out" : "+ " + money(a.price)}</b></label>`; }).join("")}</div>`;
   $("#cuBody").innerHTML = html;
-  if (d.variants){ const v = byId(keyFor(cu.id, cu.v)); const p = photoFor(v), img = $("#cuArt img.ph"); if (p && img && !img.src.endsWith(p.src2 || p.src)){ img.removeAttribute("srcset"); img.src = p.src2 || p.src; } }
+  if (d.variants){ const v = byId(keyFor(cu.id, cu.v)); const p = photoFor(v), img = $("#cuArt img.ph"); if (p && img){ const src = p.cld.replace("{w}", 240).replace("{h}", 180); if (img.src !== src){ img.removeAttribute("srcset"); img.src = src; } } }
   $("#cuQ").textContent = cu.q;
   $("#cuAdd").textContent = `Add ${cu.q} · ${money(r2(item.price * cu.q))}`;
 }
@@ -2697,21 +2703,27 @@ function animateCards(){
 }
 
 function initMotion(){
+  HAS_GSAP = !REDUCED && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
   $("#rider").innerHTML = RIDER_SVG;
   if (!HAS_GSAP){ setTimeout(hideLoader, REDUCED || !$("#loader") ? 0 : 900); return; }
 
   gsap.registerPlugin(ScrollTrigger);
   document.documentElement.classList.add("anim");
 
-  if (typeof Lenis !== "undefined"){
-    lenis = new Lenis({lerp:.09, smoothWheel:true});
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
+  // Smooth wheel scrolling only for mouse/trackpad users, loaded after the page is ready (phones scroll natively)
+  if (matchMedia("(pointer:fine)").matches && !navigator.connection?.saveData){
+    const ls = document.createElement("script"); ls.src = "https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"; ls.async = true;
+    ls.onload = () => { try {
+      lenis = new Lenis({lerp:.09, smoothWheel:true});
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(t => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    } catch(e){} };
+    window.addEventListener("load", () => setTimeout(() => document.head.appendChild(ls), 600), {once:true});
   }
 
   /* ---- Intro ---- */
-  const FAST = document.documentElement.classList.contains("fast");
+  const FAST = document.documentElement.classList.contains("fast") || !$("#loader") || $("#loader").classList.contains("gone");
   const heroWords = splitWords($("#heroTitle"));
   if (!FAST) gsap.set(heroWords, {yPercent:115, rotate:8});
   const tl = gsap.timeline({delay: matchMedia("(max-width:760px)").matches ? .75 : 1});
@@ -2819,7 +2831,7 @@ $("#year").textContent = new Date().getFullYear();
 tickLunch(); setInterval(tickLunch, 1000);
 retryPendingOrders();
 renderTabs(); renderMenu(); renderBadge(); renderHours(); tabFade();
-initMotion();
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initMotion, {once:true}); else initMotion();
 initWelcome();
 paintTrack(); if (track && !trackFinal(track)) pollTrack();
 loadSoldOut(); setInterval(loadSoldOut, 180000);
