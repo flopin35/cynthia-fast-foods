@@ -1,5 +1,6 @@
-/* Cyn & Sip error monitoring (Sentry: errors, tracing, logs).
-   Loads after the page so it never slows ordering. Errors that happen before it loads are queued.
+/* Cyn & Sip error monitoring (Sentry: errors and logs).
+   The Sentry code is only downloaded when there is something to report (an error or a failed order save),
+   so normal visits on cheap phones pay nothing for it. Recent log lines are kept and sent with the report.
    Customer names, phone numbers, emails and addresses are stripped before anything is sent. */
 (function () {
   var DSN = "https://f782758ecc558f19a83483511603ef02@o4512345150455808.ingest.de.sentry.io/4512550978125904";
@@ -8,15 +9,19 @@
   var RELEASE = "cyn-and-sip@2026-12-05-quality-pass";
   if (!/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname)) return;
 
-  var queue = [];
-  function early(e) { queue.push(["ex", (e && (e.error || e.reason)) || e]); }
+  var queue = [], logs = [], state = 0; // 0 idle, 1 loading, 2 ready
+  function need() { if (state === 0) { state = 1; load(); } }
+  function early(e) { queue.push(["ex", (e && (e.error || e.reason)) || e]); need(); }
   addEventListener("error", early);
   addEventListener("unhandledrejection", early);
 
   // Public helper: CynMonitor.capture("Order save failed", {level:"error", tags:{...}, extra:{...}})
   window.CynMonitor = {
-    capture: function (msg, ctx) { window.Sentry && window.Sentry.captureMessage ? send(msg, ctx) : queue.push(["msg", msg, ctx]); },
-    log: function (level, msg, attrs) { window.Sentry && window.Sentry.logger ? window.Sentry.logger[level](msg, attrs || {}) : queue.push(["log", level, msg, attrs]); }
+    capture: function (msg, ctx) { if (state === 2) send(msg, ctx); else { queue.push(["msg", msg, ctx]); need(); } },
+    log: function (level, msg, attrs) {
+      if (state === 2 && window.Sentry.logger) window.Sentry.logger[level](msg, attrs || {});
+      else { logs.push([level, msg, attrs]); if (logs.length > 30) logs.shift(); }
+    }
   };
   function send(msg, ctx) {
     ctx = ctx || {};
@@ -54,9 +59,7 @@
       dsn: DSN,
       release: RELEASE,
       environment: host === "cynthia-fast-foods.vercel.app" ? "production" : "preview",
-      integrations: [S.browserTracingIntegration()],
-      tracesSampleRate: 0.2,
-      tracePropagationTargets: [/^\/api\//],       // never add trace headers to Firebase or other hosts
+      tracesSampleRate: 0,                         // no page-load tracing: keeps phones fast
       sendDefaultPii: false,
       ignoreErrors: ["ResizeObserver loop", "Non-Error promise rejection captured", "Load failed", "NetworkError when attempting to fetch resource"],
       denyUrls: [/extensions\//i, /^chrome:\/\//i, /^moz-extension:\/\//i, /^safari-extension:\/\//i],
@@ -82,10 +85,11 @@
     });
     S.setTag("page", location.pathname.split("/")[1] || "site");
     removeEventListener("error", early); removeEventListener("unhandledrejection", early);
+    state = 2;
+    if (S.logger) logs.splice(0).forEach(function (l) { S.logger[l[0]](l[1], l[2] || {}); });
     queue.splice(0).forEach(function (q) {
       if (q[0] === "ex") S.captureException(q[1]);
       else if (q[0] === "msg") send(q[1], q[2]);
-      else if (q[0] === "log" && S.logger) S.logger[q[1]](q[2], q[3] || {});
     });
   }
 
@@ -93,8 +97,7 @@
     var s = document.createElement("script");
     s.src = SDK; s.integrity = SRI; s.crossOrigin = "anonymous"; s.async = true;
     s.onload = init;
+    s.onerror = function () { state = 0; };          // offline: try again on the next error
     document.head.appendChild(s);
   }
-  function later() { (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(load, { timeout: 4000 }); }
-  if (document.readyState === "complete") later(); else addEventListener("load", later, { once: true });
 })();

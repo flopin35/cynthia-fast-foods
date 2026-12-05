@@ -1440,7 +1440,8 @@ const byId = id => {
   _built.set(id, item); return item;
 };
 const r2 = n => Math.round(n * 100) / 100;
-const money = n => `${BUSINESS.currency} ${(+n).toLocaleString("en-GH", Number.isInteger(+n) ? {} : {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+const NF0 = new Intl.NumberFormat("en-GH"), NF2 = new Intl.NumberFormat("en-GH", {minimumFractionDigits:2, maximumFractionDigits:2});
+const money = n => `${BUSINESS.currency} ${(Number.isInteger(+n) ? NF0 : NF2).format(+n)}`;
 const needsChoice = d => !!(d && !d.base && ((d.variants && d.variants.length) || (d.addons && d.addons.length)));
 
 /* ============================================================
@@ -2534,7 +2535,7 @@ function makeSnow(host){
   function size(){
     const dpr = Math.min(2, devicePixelRatio || 1); w = host.clientWidth; h = host.clientHeight;
     c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.min(130, Math.round(w * h / (w < 700 ? 7500 : 9000)));
+    const n = Math.round(Math.min(130, Math.round(w * h / (w < 700 ? 7500 : 9000))) * (navigator.hardwareConcurrency <= 4 && (navigator.deviceMemory || 4) <= 2 ? .5 : 1));
     while (flakes.length < n) flakes.push(make(true)); flakes.length = n;
   }
   function frame(){
@@ -2636,8 +2637,10 @@ function setupXmas(){
   $("#plEyebrow").textContent = "Christmas party planner";
   $("#plTitle").textContent = "Feeding a crowd this Christmas?";
   $("#snowToggle").textContent = snowOn() ? "Turn snow off" : "Turn snow on";
-  buildLights(); buildOrnaments();
-  makeSnow($(".hero")); makeSnow($("#boxdeal"));
+  // Decorations are built just after the first paint so the menu shows first.
+  const idle = f => (window.requestIdleCallback ? requestIdleCallback(f, {timeout:1200}) : setTimeout(f, 300));
+  idle(() => { buildLights(); buildOrnaments(); });
+  idle(() => { makeSnow($(".hero")); makeSnow($("#boxdeal")); });
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(buildLights, 200); });
 }
 function hoursSummary(){
