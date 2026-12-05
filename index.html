@@ -150,8 +150,8 @@ a{color:inherit}
 .lights svg{display:block;height:26px;max-width:none}
 .lights .wire{fill:none;stroke:#3B2A20;stroke-width:1.4;opacity:.55}
 .lights .cap{fill:#5B4A3E}
-.lights .bulb{animation:twinkle 2.6s ease-in-out infinite alternate}
-.lights .glow{opacity:.28;animation:glow 2.6s ease-in-out infinite alternate}
+.lights .bulb{animation:twinkle 2.6s steps(4) infinite alternate}
+.lights .glow{opacity:.28;animation:glow 2.6s steps(4) infinite alternate}
 @keyframes twinkle{0%,35%{opacity:1}100%{opacity:.45}}
 @keyframes glow{0%,35%{opacity:.35}100%{opacity:.05}}
 
@@ -2568,7 +2568,7 @@ function buildLights(){
     const x0 = i * tile;
     wire += `<path class="wire" d="M${x0} 2Q${x0 + tile / 2} 24 ${x0 + tile} 2"/>`;
     [.22, .5, .78].forEach(t => {
-      const x = x0 + tile * t, yy = y(t) * .92, col = cols[k % cols.length], d = ((k * 37) % 23) / 10;
+      const x = x0 + tile * t, yy = y(t) * .92, col = cols[k % cols.length], d = (k % 3) * .87; // three blink groups in step: far fewer repaints on phones
       bulbs += `<g style="animation-delay:-${d}s"><circle class="glow" cx="${x}" cy="${yy + 8}" r="8" fill="${col}" style="animation-delay:-${d}s"/><rect class="cap" x="${x - 2.2}" y="${yy}" width="4.4" height="3.6" rx="1"/><ellipse class="bulb" cx="${x}" cy="${yy + 8}" rx="3.4" ry="5" fill="${col}" style="animation-delay:-${d}s"/><ellipse cx="${x - 1}" cy="${yy + 6.4}" rx="1" ry="1.8" fill="#fff" opacity=".55"/></g>`;
       k++;
     });
@@ -2749,9 +2749,10 @@ function initMotion(){
   if (FAST) tl.progress(1);
 
   /* Floaters: bob forever + follow the mouse at different depths */
-  document.querySelectorAll(".floater svg").forEach(svg => {
-    gsap.to(svg, {y:gsap.utils.random(-18, 18), rotation:gsap.utils.random(-25, 25), duration:gsap.utils.random(2.2, 4), repeat:-1, yoyo:true, ease:"sine.inOut", delay:gsap.utils.random(0, 1.5)});
-  });
+  // Endless motion only runs while its section is on screen (saves battery and keeps scrolling smooth on cheap phones)
+  const bobs = (typeof LOWEND !== "undefined" && LOWEND) ? [] : [...document.querySelectorAll(".floater svg")].map(svg =>
+    gsap.to(svg, {y:gsap.utils.random(-18, 18), rotation:gsap.utils.random(-25, 25), duration:gsap.utils.random(2.2, 4), repeat:-1, yoyo:true, ease:"sine.inOut", delay:gsap.utils.random(0, 1.5)}));
+  ScrollTrigger.create({trigger:".hero", start:"top bottom", end:"bottom top", onToggle:self => bobs.forEach(t => self.isActive ? t.resume() : t.pause())});
   const movers = [...document.querySelectorAll(".floater")].map(el => ({d:+el.dataset.depth, x:gsap.quickTo(el, "x", {duration:.8, ease:"power3"}), y:gsap.quickTo(el, "y", {duration:.8, ease:"power3"})}));
   const plateX = gsap.quickTo(".hero-plate .plate-art", "x", {duration:1, ease:"power3"});
   const plateY = gsap.quickTo(".hero-plate .plate-art", "y", {duration:1, ease:"power3"});
@@ -2767,7 +2768,8 @@ function initMotion(){
   gsap.to("#progressBar", {scaleX:1, ease:"none", scrollTrigger:{start:0, end:"max", scrub:.3}});
 
   /* Marquee speeds up with scroll velocity */
-  const mq = gsap.to(".marquee-track", {xPercent:-50, repeat:-1, duration:32, ease:"none"});
+  const mq = gsap.to(".marquee-track", {xPercent:-50, repeat:-1, duration:32, ease:"none", paused:true});
+  ScrollTrigger.create({trigger:".marquee", start:"top bottom", end:"bottom top", onToggle:self => self.isActive ? mq.resume() : mq.pause()});
   ScrollTrigger.create({start:0, end:"max", onUpdate:self => {
     const boost = 1 + Math.min(5, Math.abs(self.getVelocity()) / 350);
     gsap.to(mq, {timeScale:boost, duration:.2, overwrite:true, onComplete:() => gsap.to(mq, {timeScale:1, duration:1.2})});
