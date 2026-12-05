@@ -320,11 +320,11 @@ body.tucked.xmas .menu-bar{padding-top:.9rem}
 .visit-card{background:#fff;border-radius:var(--r-lg);padding:2rem 2.2rem;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
 .visit-card h3{font-family:var(--display);font-size:1.6rem;color:var(--ink)}
 .hours{width:100%;border-collapse:collapse;margin-top:1rem}
-.hours td{padding:.7rem 0;border-bottom:1px solid var(--line)}
-.hours tr:last-child td{border-bottom:0}
+.hours td,.hours th{padding:.7rem 0;border-bottom:1px solid var(--line);text-align:left;font-weight:inherit}
+.hours tr:last-child td,.hours tr:last-child th{border-bottom:0}
 .hours td:last-child{text-align:right;font-weight:600}
-.hours tr.today td{color:var(--orange-btn);font-weight:700}
-.hours tr.today td:first-child::after{content:"Today";margin-left:.6rem;font-size:.75rem;background:var(--orange-btn);color:#fff;padding:.15rem .55rem;border-radius:var(--r-pill)}
+.hours tr.today td,.hours tr.today th{color:var(--orange-btn);font-weight:700}
+.hours tr.today th:first-child::after,.hours tr.today td:first-child::after{content:"Today";margin-left:.6rem;font-size:.75rem;background:var(--orange-btn);color:#fff;padding:.15rem .55rem;border-radius:var(--r-pill)}
 .contact-list{list-style:none;display:grid;gap:1.4rem;margin-top:1.6rem}
 .contact-list li{display:flex;gap:1rem;align-items:flex-start}
 .contact-list .ic{width:48px;height:48px;border-radius:14px;background:var(--orange-btn);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 14px rgba(204,74,10,.25)}
@@ -882,7 +882,7 @@ body{background:var(--bg0);color:var(--ink)}
 .visit{background:var(--bg1);border-color:#211A15}
 .visit-card{background:var(--card);border-color:#2A211A}
 .visit-card h3{color:#fff}
-.hours tr.today td{color:var(--o-text)}
+.hours tr.today td,.hours tr.today th{color:var(--o-text)}
 .open-badge{background:var(--card);border-color:#2E251E}
 .faq details{background:var(--card);border-color:#2A211A}
 .faq details[open]{background:var(--card2);border-color:rgba(233,185,73,.45)}
@@ -1017,7 +1017,7 @@ body{background:var(--bg0);color:var(--ink)}
   </defs>
 </svg>
 
-<div class="promo-strip xmas" id="promoStrip"><div class="wrap" id="promoInner"></div></div>
+<aside class="promo-strip xmas" id="promoStrip" aria-label="Offers"><div class="wrap" id="promoInner"></div></aside>
 <main>
   <section class="hero" aria-labelledby="heroTitle">
     <div class="ornaments" id="ornaments" aria-hidden="true"></div>
@@ -1109,7 +1109,7 @@ body{background:var(--bg0);color:var(--ink)}
             <div class="pl-num"><output id="plNum" aria-live="polite">10</output><span>people</span></div>
             <button class="pl-btn" type="button" data-pl="1" aria-label="More people">+</button>
           </div>
-          <input type="range" id="plRange" min="2" max="60" value="10" aria-label="Number of people">
+          <input type="range" autocomplete="off" id="plRange" min="2" max="60" value="10" aria-label="Number of people">
           <div class="pl-quick" id="plQuick"></div>
         </div>
         <div class="pl-right">
@@ -1153,7 +1153,7 @@ body{background:var(--bg0);color:var(--ink)}
       </div>
       <div class="visit-card">
         <h3>Opening hours</h3>
-        <table class="hours" id="hours"><tbody></tbody></table>
+        <table class="hours" id="hours"><caption class="sr-only">Opening hours</caption><thead class="sr-only"><tr><th scope="col">Day</th><th scope="col">Hours</th></tr></thead><tbody></tbody></table>
       </div>
     </div>
   </section>
@@ -1204,7 +1204,7 @@ body{background:var(--bg0);color:var(--ink)}
 <div class="mobile-bar"><button class="btn btn-orange" data-open-cart><span class="mb-l"><span id="barCount">View order</span><small id="barNote"></small></span><span id="barTotal">GH₵ 0</span></button></div>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" inert>
   <div class="drawer-head">
     <h2 id="drawerTitle">Your order</h2>
     <button class="icon-btn" id="closeCart" aria-label="Close order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -1212,7 +1212,7 @@ body{background:var(--bg0);color:var(--ink)}
   <div class="progress" aria-hidden="true"><span id="p1"></span><span id="p2"></span><span id="p3"></span></div>
   <div class="drawer-body" id="drawerBody" data-lenis-prevent></div>
   <div class="drawer-foot" id="drawerFoot"></div>
-</aside>
+</div>
 
 <div class="upsell" id="upsell" role="dialog" aria-modal="true" aria-labelledby="upTitle" hidden>
   <div class="upsell-card">
@@ -1934,13 +1934,13 @@ function openDrawer(){
   lastFocus = document.activeElement;
   renderDrawer();
   $("#drawer").classList.add("open"); $("#scrim").classList.add("open");
-  $("#drawer").setAttribute("aria-hidden","false"); $("#trackPill").hidden = true;
+  $("#drawer").inert = false; $("#drawer").setAttribute("aria-hidden","false"); $("#trackPill").hidden = true;
   document.body.style.overflow = "hidden"; lenis && lenis.stop(); $(".site-header").classList.remove("tuck");
   setTimeout(() => $("#closeCart").focus(), 60);
 }
 function closeDrawer(){
   $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open");
-  $("#drawer").setAttribute("aria-hidden","true");
+  $("#drawer").setAttribute("aria-hidden","true"); $("#drawer").inert = true;
   document.body.style.overflow = ""; lenis && lenis.start();
   lastFocus && lastFocus.focus && lastFocus.focus();
   paintTrack();
@@ -2650,7 +2650,7 @@ function fmtHour(h){ const ap = h >= 12 ? "pm" : "am"; const x = h % 12 || 12; r
 function renderHours(){
   const now = new Date(), d = now.getDay(), h = now.getHours() + now.getMinutes()/60;
   const order = [1,2,3,4,5,6,0];
-  $("#hours tbody").innerHTML = order.map(i => { const r = BUSINESS.hours[i]; return `<tr class="${i===d?"today":""}"><td>${r.day}</td><td>${fmtHour(r.open)} – ${fmtHour(r.close)}</td></tr>`; }).join("");
+  $("#hours tbody").innerHTML = order.map(i => { const r = BUSINESS.hours[i]; return `<tr class="${i===d?"today":""}"${i===d?' aria-current="date"':""}><th scope="row">${r.day}</th><td>${fmtHour(r.open)} – ${fmtHour(r.close)}</td></tr>`; }).join("");
   const today = BUSINESS.hours[d], open = h >= today.open && h < today.close;
   const badge = $("#openBadge");
   badge.classList.toggle("closed", !open);

@@ -30,9 +30,9 @@ button{cursor:pointer;border:0;background:none}
 .brand{display:flex;align-items:center;gap:.65rem;margin-right:auto}
 .brand svg{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 3px #fff}
 .brand b{font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1;display:block}
-.brand span{font-size:.82rem;color:#FFE3A6;font-weight:600}
+.brand span{font-size:.82rem;color:#FFFFFF;font-weight:600;opacity:1}
 .seg{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:4px}
-.seg button{padding:.5rem .95rem;border-radius:999px;font-weight:600;font-size:.9rem;color:rgba(255,255,255,.8)}
+.seg button{padding:.5rem .95rem;border-radius:999px;font-weight:600;font-size:.9rem;color:#fff}
 .seg button[aria-pressed="true"]{background:#fff;color:var(--green)}
 .btn{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;border-radius:999px;padding:.7rem 1.2rem;font-size:.95rem;white-space:nowrap}
 .btn-gold{background:var(--gold);color:var(--green-deep)}
@@ -66,7 +66,7 @@ main{padding:1.2rem 0 4rem}
 .delta.up{background:#E1F5EA;color:#167A45}.delta.down{background:#FDE7E3;color:#B5381A}.delta.flat{background:#F1EEE8;color:var(--ink-soft)}
 .kpi .spark{position:absolute;right:16px;top:18px;width:96px;height:36px;opacity:.9}
 .kpi.k1{background:var(--green);color:#fff;border-color:var(--green)}
-.kpi.k1 .label{color:rgba(255,255,255,.8)}.kpi.k1 .val{color:#fff}
+.kpi.k1 .label{color:#fff}.kpi.k1 .val{color:#fff}
 
 /* Charts */
 .chart{position:relative;margin-top:.9rem;width:100%}
@@ -211,7 +211,7 @@ details.prov[open] summary{border-bottom:1px solid var(--line)}
 .kstate.on{background:#E1F5EA;color:#167A45}
 .prov-body{padding:.6rem .85rem .9rem}
 .prov-body .help{margin:.1rem 0 .55rem}
-.ai-badge{font-size:.75rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;background:var(--green-mist);color:var(--green);white-space:nowrap}
+.ai-badge{font-size:.75rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;background:var(--green-mist);color:#9A3604;white-space:nowrap}
 .ai-badge.gpt{background:#E8EEFF;color:#2A4BB5}
 .boosters{display:grid;grid-template-columns:repeat(6,1fr);gap:.8rem;margin-top:1rem}
 .bt{background:#FAF9F6;border-radius:14px;padding:.9rem 1rem}
@@ -416,7 +416,7 @@ tr.is-new td{background:#FFFBEA}
 </main>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true" inert>
   <div class="dh"><h2 id="dTitle">Add an order</h2><button class="x" id="closeAdd" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" aria-selected="true" data-tab="paste">Paste WhatsApp order</button>
@@ -426,7 +426,7 @@ tr.is-new td{background:#FFFBEA}
   <div class="df" id="dFoot"></div>
 </aside>
 
-<aside class="drawer" id="settings" role="dialog" aria-modal="true" aria-labelledby="sTitle" aria-hidden="true">
+<aside class="drawer" id="settings" role="dialog" aria-modal="true" aria-labelledby="sTitle" aria-hidden="true" inert>
   <div class="dh"><h2 id="sTitle">Settings</h2><button class="x" id="closeSettings" aria-label="Close settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="db" id="sBody"></div>
 </aside>
@@ -1286,8 +1286,8 @@ function parseBackup(txt){
   if (!arr) return null;
   return arr.slice(0, 3000).map(o => normalise({id: String(o.id || ("IMP-" + Math.random().toString(36).slice(2,9))).replace(/[^A-Za-z0-9_\-.~:@+]/g, "-").slice(0, 60), data: () => o})).filter(o => o.ts > 0 && o.items.length);
 }
-function openSettings(){ renderSettings(); $("#settings").classList.add("open"); $("#scrim").classList.add("open"); $("#settings").setAttribute("aria-hidden","false"); setTimeout(() => $("#closeSettings").focus(), 50); }
-function closeSettings(){ $("#settings").classList.remove("open"); $("#settings").setAttribute("aria-hidden","true"); if (!$("#drawer").classList.contains("open")) $("#scrim").classList.remove("open"); }
+function openSettings(){ settingsOpener = document.activeElement; $("#settings").inert = false; renderSettings(); $("#settings").classList.add("open"); $("#scrim").classList.add("open"); $("#settings").setAttribute("aria-hidden","false"); setTimeout(() => $("#closeSettings").focus(), 50); }
+function closeSettings(){ $("#settings").classList.remove("open"); $("#settings").setAttribute("aria-hidden","true"); $("#settings").inert = true; if (settingsOpener && settingsOpener.focus) settingsOpener.focus(); settingsOpener = null; if (!$("#drawer").classList.contains("open")) $("#scrim").classList.remove("open"); }
 
 document.addEventListener("click", async e => {
   const t = e.target.closest("button"); if (!t) return;
@@ -1344,8 +1344,9 @@ document.addEventListener("click", async e => {
    EVENTS
    ============================================================ */
 function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2600); }
-function openDrawer(){ if (demo || !canWrite) return; parsed = null; walk = {}; renderDrawer(); $("#drawer").classList.add("open"); $("#scrim").classList.add("open"); $("#drawer").setAttribute("aria-hidden","false"); }
-function closeDrawer(){ $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open"); $("#drawer").setAttribute("aria-hidden","true"); }
+function openDrawer(){ if (demo || !canWrite) return; parsed = null; walk = {}; renderDrawer(); drawerOpener = document.activeElement; $("#drawer").inert = false; $("#drawer").classList.add("open"); $("#scrim").classList.add("open"); $("#drawer").setAttribute("aria-hidden","false"); }
+let drawerOpener = null, settingsOpener = null;
+function closeDrawer(){ $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open"); $("#drawer").setAttribute("aria-hidden","true"); $("#drawer").inert = true; if (drawerOpener && drawerOpener.focus) drawerOpener.focus(); drawerOpener = null; }
 function setPeriod(p){ period = p; showRows = 15; document.querySelectorAll("#periods button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === p)); render(); }
 
 document.addEventListener("click", async e => {
