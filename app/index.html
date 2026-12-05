@@ -176,7 +176,7 @@ main{padding:1rem 1rem calc(5.5rem + var(--bot))}
 <body>
 
 <div class="boot" id="boot" role="status" aria-live="polite"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#F26B1D"/><circle cx="24" cy="24" r="16" fill="#fff"/><circle cx="24" cy="24" r="6" fill="#F26B1D"/></svg><b>Cyn&amp;Sip Orders</b><span>Connecting to your orders…</span><i aria-hidden="true"></i></div>
-<script>(function(){var b=document.getElementById("boot");function done(){if(b&&b.parentNode){b.classList.add("gone");setTimeout(function(){b.remove()},350);b=null}}
+<script>(function(){var b=document.getElementById("boot");function done(){if(b&&b.parentNode){var el=b;b=null;el.classList.add("gone");setTimeout(function(){el.remove()},350)}}
 var mo=new MutationObserver(function(){var l=document.getElementById("loginView"),a=document.getElementById("appView");if((l&&!l.hidden)||(a&&!a.hidden)){done();mo.disconnect()}});
 document.addEventListener("DOMContentLoaded",function(){["loginView","appView"].forEach(function(id){var el=document.getElementById(id);if(el)mo.observe(el,{attributes:true,attributeFilter:["hidden"]})});setTimeout(done,12000)});})();</script>
 <!-- Login -->
