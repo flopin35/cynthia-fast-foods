@@ -1025,7 +1025,7 @@ body{background:var(--bg0);color:var(--ink)}
       <li><a href="#visit">Visit us</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <button class="btn btn-orange cart-btn" id="openCart" aria-haspopup="dialog" aria-controls="drawer">
+    <button class="btn btn-orange cart-btn" id="openCart" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
       <span>Order food</span><span class="label-long sr-only"> — view your order</span>
       <span class="cart-count" id="cartCount" aria-live="polite">0</span>
@@ -1960,13 +1960,13 @@ function openDrawer(){
   lastFocus = document.activeElement;
   renderDrawer(); staggerDrawer();
   $("#drawer").classList.add("open"); $("#scrim").classList.add("open");
-  $("#drawer").inert = false; $("#drawer").setAttribute("aria-hidden","false"); $("#trackPill").hidden = true;
+  $("#drawer").inert = false; $("#drawer").setAttribute("aria-hidden","false"); $("#openCart").setAttribute("aria-expanded","true"); $("#trackPill").hidden = true;
   document.body.style.overflow = "hidden"; lenis && lenis.stop(); $(".site-header").classList.remove("tuck");
   setTimeout(() => $("#closeCart").focus(), 60);
 }
 function closeDrawer(){
   $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open");
-  $("#drawer").setAttribute("aria-hidden","true"); $("#drawer").inert = true;
+  $("#drawer").setAttribute("aria-hidden","true"); $("#drawer").inert = true; $("#openCart").setAttribute("aria-expanded","false");
   document.body.style.overflow = ""; lenis && lenis.start();
   lastFocus && lastFocus.focus && lastFocus.focus();
   paintTrack();
