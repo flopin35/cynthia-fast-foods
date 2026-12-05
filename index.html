@@ -486,6 +486,7 @@ fieldset.field{border:0}
 @media (max-width:760px){ body.has-items .welcome{bottom:5.6rem} }
 
 .placed-pay{background:var(--orange-50);color:var(--orange-deep);font-weight:600;border-radius:12px;padding:.6rem .8rem;margin:.6rem 0 .2rem;font-size:.93rem}
+.btn-retry{border:2px solid var(--orange,#F26B1D);color:var(--orange,#F26B1D);margin:.2rem 0 .8rem}
 .save-state{font-weight:600;font-size:.92rem;margin:.2rem 0 .6rem}
 .save-state.wait{color:var(--ink-soft)}
 .save-state.ok{color:var(--pine)}
@@ -935,6 +936,40 @@ body{background:var(--bg0);color:var(--ink)}
 .lunch-badge{background:var(--gold2);color:#0C0907}
 .dish-tag{box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .boxdeal .alt{color:#FFE3C7}
+
+/* ---------- photos ---------- */
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease}
+.has-photo .ph{opacity:1}
+.has-photo > svg{opacity:0}
+.dish-art.has-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.28));pointer-events:none}
+.thumb, .cu-art{position:relative}
+.dish:hover .has-photo .ph{transform:scale(1.04)}
+.has-photo .ph{transition:opacity .4s ease, transform .6s cubic-bezier(.2,.7,.2,1)}
+.photo-credit{background:none;border:0;color:inherit;opacity:.75;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.credits-list{max-height:52vh;overflow:auto;margin:.6rem 0 0;padding:0;list-style:none;font-size:.85rem;line-height:1.45}
+.credits-list li{padding:.45rem 0;border-bottom:1px solid var(--line)}
+.credits-list a{color:var(--orange-btn)}
+/* ---------- checkout upgrades ---------- */
+.when-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.when-row select{width:100%}
+.slot-pick{margin-top:.6rem}
+.slot-pick select, .item-note input{width:100%;padding:.75rem .9rem;border-radius:12px;border:1.5px solid var(--line);background:var(--card,#fff);color:inherit;font:inherit}
+.loc-btn{display:inline-flex;align-items:center;gap:.4rem;margin-top:.5rem;background:none;border:1.5px dashed var(--line);border-radius:999px;padding:.45rem .9rem;font:inherit;font-size:.85rem;font-weight:600;color:inherit;cursor:pointer}
+.loc-btn.ok{border-style:solid;border-color:#22A06B;color:#22A06B}
+.note-link{background:none;border:0;padding:.2rem 0;margin-top:.1rem;font:inherit;font-size:.78rem;font-weight:600;color:var(--o-text,var(--orange-btn));cursor:pointer;opacity:.85;text-align:left}
+.item-note{margin-top:.35rem}
+.item-note input{padding:.45rem .6rem;font-size:.85rem}
+.note-chip{display:inline-block;margin-top:.25rem;font-size:.8rem;color:var(--ink-soft)}
+.when-chip{display:inline-flex;align-items:center;gap:.35rem;background:var(--orange-100,#FFF1E6);color:var(--orange-btn);border-radius:999px;padding:.3rem .75rem;font-size:.85rem;font-weight:700;margin:.2rem 0 .6rem}
+/* ---------- loyalty + share ---------- */
+.stamps{display:flex;align-items:center;gap:.7rem;padding:.75rem .9rem;border-radius:14px;border:1.5px solid var(--line);margin:.2rem 0 .8rem}
+.stamps .dots{display:flex;gap:4px;flex:none}
+.stamps .dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--gold2,#E9B949);display:block}
+.stamps .dots i.on{background:var(--gold2,#E9B949)}
+.stamps .dots i.gift{border-style:dashed}
+.stamps p{margin:0;font-size:.85rem;line-height:1.35}
+.share-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.7rem}
+.share-row .btn{border:2px solid var(--line)}
 </style>
 </head>
 <body>
@@ -1154,7 +1189,7 @@ body{background:var(--bg0);color:var(--ink)}
       </ul></div>
     </div>
     <div class="foot-bottom">
-      <span>© <span id="year"></span> Cyn&amp;Sip. Cooked with love.</span>
+      <span>© <span id="year"></span> Cyn&amp;Sip. Cooked with love. <button type="button" class="photo-credit" id="creditsOpen">Photo credits</button></span>
       <span id="footGreeting">Delivery and pickup, every day.</span>
     </div>
   </div>
@@ -1179,6 +1214,14 @@ body{background:var(--bg0);color:var(--ink)}
     <h3 id="upTitle">Make it a meal?</h3>
     <p id="upText"></p>
     <div class="up-btns"><button class="btn btn-orange btn-block" id="upYes">Yes, make it a meal</button><button class="up-no" id="upNo">No thanks</button></div>
+  </div>
+</div>
+<div class="upsell" id="credits" role="dialog" aria-modal="true" aria-labelledby="crTitle" hidden>
+  <div class="upsell-card">
+    <button class="w-x" id="crClose" type="button" aria-label="Close">×</button>
+    <h3 id="crTitle">Photo credits</h3>
+    <p style="font-size:.88rem;color:var(--ink-soft);margin:.3rem 0 0">Food photos show typical Ghanaian dishes and come from Wikimedia Commons under Creative Commons licences. They are cropped to fit. Your plate from our kitchen may look a little different.</p>
+    <ul class="credits-list" id="crList"></ul>
   </div>
 </div>
 <div class="upsell" id="custom" role="dialog" aria-modal="true" aria-labelledby="cuTitle" hidden>
@@ -1253,7 +1296,8 @@ const BOOSTERS = {
   mealDeals:     true,                                   // bundle deals shown first on the menu
   makeItAMeal:   {on:true, price:12},                    // offer a boiled egg + canned Coke/Sprite after a main dish (normally 15)
   checkoutAddOn: {on:true, id:"malt-can", price:10},     // one-tick offer in the cart (normally 12)
-  rewards:       {on:true, giftAt:300, giftId:"kalyppo"},  // free gift when the order reaches this amount
+  rewards:       {on:true, giftAt:300, giftId:"kalyppo"},
+  loyalty:       {on:true, every:6, giftId:"kalyppo", minOrder:40},   // stamp card: every 6th order of GH₵40+ gets a free drink  // free gift when the order reaches this amount
   lunchDeal:     {on:true, start:12, end:14, percent:10, cats:["rice"]}, // daily happy hour (24h clock)
   welcome:       {on:true, code:"WELCOME10", percent:10, delaySec:15}    // first-order code popup
 };
@@ -1493,9 +1537,41 @@ function pricing(mode = "delivery"){
   const net = Math.max(0, itemsTotal - discounts.reduce((s,d) => s + d.amount, 0));
   const R = BOOSTERS.rewards, gifts = [];
   if (R.on && net >= R.giftAt && byId(R.giftId)) gifts.push({...byId(R.giftId), name:`${byId(R.giftId).name} (free reward)`, price:0, q:1, gift:true});
+  const LY = BOOSTERS.loyalty;
+  if (LY && LY.on && lines.length && net >= LY.minOrder && stampCount() >= LY.every - 1 && byId(LY.giftId)) gifts.push({...byId(LY.giftId), id: LY.giftId, name:`${byId(LY.giftId).name} (stamp card reward)`, price:0, q:1, gift:true, loyalty:true});
   const fee = mode === "pickup" || !lines.length || net >= BUSINESS.freeDeliveryOver ? 0 : BUSINESS.deliveryFee;
   const tax = BUSINESS.tax && BUSINESS.tax.on ? r2((net + fee) * BUSINESS.tax.rate) : 0;
   return {lines, itemsTotal: r2(itemsTotal), discounts, net: r2(net), gifts, fee, tax, total: r2(net + fee + tax), promoNote};
+}
+
+
+/* Food photos: free-licence photos from Wikimedia Commons (credited in the footer).
+   They show typical Ghanaian plates; swap in Cynthia's own photos any time by changing src. */
+const WM = (h, f, big) => big ? {src:`https://upload.wikimedia.org/wikipedia/commons/thumb/${h}/${f}/500px-${f}`, src2:`https://upload.wikimedia.org/wikipedia/commons/thumb/${h}/${f}/330px-${f}`} : {src:`https://upload.wikimedia.org/wikipedia/commons/${h}/${f}`};
+const PHOTOS = {
+  "jollof":      {...WM("e/ec","Jollof_rice_with_boiled_egg_and_fried_chicken.jpg",1), title:"Jollof rice with boiled egg and fried chicken", by:"daSupremo", lic:"CC BY-SA 4.0"},
+  "deal-jollof": {...WM("1/1a","Jollof_rice_with_chicken_and_boiled_eggs.jpg",1), title:"Jollof rice with chicken and boiled eggs", by:"daSupremo", lic:"CC BY-SA 4.0"},
+  "fufu":        {...WM("c/cd","Fufu_with_light_soup_and_chicken_in_a_ceramic_bowl.jpg",1), title:"Fufu with light soup and chicken in a ceramic bowl", by:"daSupremo", lic:"CC BY-SA 4.0"},
+  "deal-fufu":   {...WM("2/26","Fufu_with_tilapia%2C_meat_and_light_soup.jpg",1), title:"Fufu with tilapia, meat and light soup", by:"daSupremo", lic:"CC BY-SA 4.0"},
+  "banku-okro":  {...WM("1/1e","Banku_and_Okro_stew.jpg",1), title:"Banku and Okro stew", by:"Afimaame", lic:"CC BY-SA 4.0"},
+  "deal-banku":  {...WM("d/d3","Banku_and_okra_stew_with_crab.jpg",1), title:"Banku and okra stew with crab", by:"DaSupremo", lic:"CC BY-SA 4.0"},
+  "yam~fried":   {...WM("c/c4","Fried_yam_in_Ghana.jpg",1), title:"Fried yam in Ghana", by:"Edithobayaa1", lic:"CC BY-SA 4.0"},
+  "yam~cooked":  {...WM("5/5a","Boiled_yam_and_egg_with_stew.jpg",1), title:"Boiled yam and egg with stew", by:"Edithobayaa1", lic:"CC BY-SA 4.0"},
+  "indomie":     {...WM("c/c8","Indomie_with_vegetables.jpg"), title:"Indomie with vegetables", by:"Itsmrchacha", lic:"CC BY-SA 4.0"},
+  "spaghetti":   {...WM("0/04","A_plate_of_Spaghetti.jpg",1), title:"A plate of Spaghetti", by:"SAgbley", lic:"CC BY-SA 4.0"},
+  "plain-rice":  {...WM("e/e3","Rice_with_beans_stew_and_egg.jpg"), title:"Rice with beans stew and egg", by:"Uthman salma", lic:"CC BY-SA 4.0"}
+};
+PHOTOS["yam"] = PHOTOS["yam~fried"];
+const LIC_URL = {"CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 2.0":"https://creativecommons.org/licenses/by-sa/2.0/"};
+function photoFor(d){
+  if (!d) return null;
+  const base = d.base || d.id;
+  return (d.variant && PHOTOS[base + "~" + d.variant.id]) || PHOTOS[d.id] || PHOTOS[base] || null;
+}
+function artHTML(d, eager){
+  const p = photoFor(d), svg = ART[d.art] ? ART[d.art]() : "";
+  if (!p) return svg;
+  return `${svg}<img class="ph" src="${p.src2 || p.src}" ${p.src2 ? `srcset="${p.src2} 330w, ${p.src} 500w" sizes="(max-width:700px) 120px, 300px"` : ""} alt="" ${eager ? "" : `loading="lazy"`} decoding="async" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()">`;
 }
 
 const $ = s => document.querySelector(s);
@@ -1534,7 +1610,7 @@ function renderMenu(){
   $("#menuGrid").innerHTML = items.map(d => `
     <article class="dish${d.xmas ? " is-xmas" : ""}${isSold(d.id) ? " sold-out" : ""}" data-id="${d.id}">
       ${d.tag ? `<span class="dish-tag${d.xmas ? " xmas-tag" : ""}">${d.xmas ? "🎄 " : ""}${d.tag}</span>` : ""}
-      <div class="dish-art ${bgFor(d.cat)}" aria-hidden="true">${ART[d.art]()}${d.xmas ? HOLLY : ""}</div>
+      <div class="dish-art ${bgFor(d.cat)}" aria-hidden="true">${artHTML(d)}${d.xmas ? HOLLY : ""}</div>
       <h3>${d.name}</h3>
       <p>${d.desc}</p>
       <div class="dish-foot">
@@ -1577,16 +1653,16 @@ function renderDrawer(){
     foot.style.display = "";
     body.innerHTML = Object.entries(cart).map(([id,q]) => { const d = byId(id); return `
       <div class="line-item">
-        <div class="thumb ${bgFor(d.cat)}" aria-hidden="true">${ART[d.art]()}</div>
-        <div><h4>${d.name}</h4><div class="each">${money(d.price)} each</div></div>
+        <div class="thumb ${bgFor(d.cat)}" aria-hidden="true">${artHTML(d, true)}</div>
+        <div><h4>${d.name}</h4><div class="each">${money(d.price)} each</div>${d.cat !== "drinks" ? itemNoteHTML(id) : ""}</div>
         <div class="right"><b>${money(d.price*q)}</b>
           <div class="stepper" role="group" aria-label="Quantity for ${d.name}"><button data-dec="${id}" aria-label="Remove one ${d.name}">−</button><output>${q}</output><button data-inc="${id}" aria-label="Add one ${d.name}">+</button></div>
         </div>
       </div>`; }).join("");
     const pr = pricing("delivery");
-    body.innerHTML += pr.gifts.map(g => `<div class="line-item gift-line"><div class="thumb" aria-hidden="true">${ART[g.art]()}</div><div><h4>${g.name} 🎁</h4><div class="each">Your reward for ordering ${money(BOOSTERS.rewards.giftAt)} or more</div></div><div class="right"><span class="free">Free</span></div></div>`).join("");
+    body.innerHTML += pr.gifts.map(g => `<div class="line-item gift-line"><div class="thumb" aria-hidden="true">${ART[g.art]()}</div><div><h4>${g.name} 🎁</h4><div class="each">${g.loyalty ? "Thanks for coming back! Your stamp card reward" : `Your reward for ordering ${money(BOOSTERS.rewards.giftAt)} or more`}</div></div><div class="right"><span class="free">Free</span></div></div>`).join("");
     body.innerHTML += pairsHTML();
-    body.innerHTML += `<div class="cart-extras">${window.__closedNote ? `<div class="hint" style="background:#FFF1C9;color:#6B4E00">${window.__closedNote}</div>` : ""}${rewardsHTML(pr)}${bumpHTML()}${xmasChipHTML()}${totalsHTML(pr, "delivery")}</div>`;
+    body.innerHTML += `<div class="cart-extras">${window.__closedNote ? `<div class="hint" style="background:#FFF1C9;color:#6B4E00">${window.__closedNote}</div>` : ""}${rewardsHTML(pr)}${stampsHTML(pr)}${bumpHTML()}${xmasChipHTML()}${totalsHTML(pr, "delivery")}</div>`;
     foot.innerHTML = footBar(pr.total, `<button class="btn btn-gold" data-next>Continue</button>`);
   }
   if (step === "details"){
@@ -1594,23 +1670,32 @@ function renderDrawer(){
     body.innerHTML = `
       <button class="back-link" data-back>‹ Back to your order</button>
       <form id="checkout" novalidate>
-        <div class="field" id="f-name"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" value="${saved.name||""}" required><span class="err">Enter your name so we know who the order is for.</span></div>
-        <div class="field" id="f-phone"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 024 123 4567" value="${saved.phone||""}" required><span class="err">Enter a phone number with at least 9 digits so the rider can call you.</span></div>
+        ${!isOpenNow() ? `<div class="hint" style="margin-bottom:1rem">We're closed right now, so this will be an <b>order for later</b>. Pick a time below.</div>` : ""}
+        <div class="field" id="f-name"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" value="${escapeHtml(saved.name||"")}" required><span class="err">Enter your name so we know who the order is for.</span></div>
+        <div class="field" id="f-phone"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 024 123 4567" value="${escapeHtml(saved.phone||"")}" required><span class="err">Enter a phone number with at least 9 digits so the rider can call you.</span></div>
         <fieldset class="field"><legend>How do you want it?</legend>
           <div class="choice-row">
-            <label class="choice"><input type="radio" name="mode" value="delivery" checked><span>Delivery<small>About 30–45 mins</small></span></label>
-            <label class="choice"><input type="radio" name="mode" value="pickup"><span>Pickup<small>Ready in 20 mins</small></span></label>
+            <label class="choice"><input type="radio" name="mode" value="delivery" ${saved.mode !== "pickup" ? "checked" : ""}><span>Delivery<small>About 30–45 mins</small></span></label>
+            <label class="choice"><input type="radio" name="mode" value="pickup" ${saved.mode === "pickup" ? "checked" : ""}><span>Pickup<small>Ready in 20 mins</small></span></label>
           </div>
         </fieldset>
-        <div class="field" id="f-addr"><label for="address">Delivery address</label><textarea id="address" name="address" rows="2" autocomplete="street-address" placeholder="Area, street and a landmark">${saved.address||""}</textarea><span class="err">Enter an address so the rider can find you.</span></div>
+        <fieldset class="field" id="f-when"><legend>When?</legend>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="when" value="now" ${isOpenNow() ? "checked" : "disabled"}><span>As soon as possible<small>${isOpenNow() ? "We start cooking now" : "We're closed now"}</small></span></label>
+            <label class="choice"><input type="radio" name="when" value="later" ${isOpenNow() ? "" : "checked"}><span>Later<small>Pick a time</small></span></label>
+          </div>
+          <div class="slot-pick" id="slotPick" ${isOpenNow() ? "hidden" : ""}><label for="slot" class="sr-only">Time</label><select id="slot" name="slot">${laterSlots().map((x, i) => `<option value="${x.t.getTime()}">${x.label}</option>`).join("")}</select></div>
+          <span class="err">Pick a time for your order.</span>
+        </fieldset>
+        <div class="field" id="f-addr"><label for="address">Delivery address</label><textarea id="address" name="address" rows="2" autocomplete="street-address" placeholder="Area, street and a landmark, or your Ghana Post GPS address">${escapeHtml(saved.address||"")}</textarea><button type="button" class="loc-btn" id="locBtn">📍 Add my location for the rider</button><span class="err">Enter an address so the rider can find you.</span></div>
         <fieldset class="field"><legend>Payment</legend>
           <div class="choice-row">
-            <label class="choice"><input type="radio" name="pay" value="Mobile Money" checked><span>Mobile Money<small>Pay when it arrives</small></span></label>
-            <label class="choice"><input type="radio" name="pay" value="Cash"><span>Cash<small>Pay when it arrives</small></span></label>
+            <label class="choice"><input type="radio" name="pay" value="Mobile Money" ${saved.pay !== "Cash" ? "checked" : ""}><span>Mobile Money<small>Pay when it arrives</small></span></label>
+            <label class="choice"><input type="radio" name="pay" value="Cash" ${saved.pay === "Cash" ? "checked" : ""}><span>Cash<small>Pay when it arrives</small></span></label>
           </div>
         </fieldset>
         ${BOOSTERS.welcome.on || xmasPromoLive() ? `<div class="field"><label for="promo">Promo code <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></label><div class="promo-row"><input id="promo" autocomplete="off" spellcheck="false" value="${promo ? promo.code : ""}" placeholder="e.g. ${xmasPromoLive() ? CHRISTMAS.promo.code : BOOSTERS.welcome.code}"><button type="button" class="btn btn-line btn-sm" id="applyPromo">Apply</button></div><span class="promo-msg ${promo ? "ok" : ""}" id="promoMsg" aria-live="polite">${promo ? promoStatus() : ""}</span>${xmasChipHTML()}</div>` : ""}
-        <div class="field"><label for="notes">Notes for the kitchen <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></label><textarea id="notes" name="notes" rows="2" placeholder="e.g. Less pepper, Fanta instead of Coke"></textarea></div>
+        <div class="field"><label for="notes">Notes for the kitchen <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></label><textarea id="notes" name="notes" rows="2" placeholder="e.g. Less pepper, call when you reach the gate"></textarea></div>
       </form>`;
     foot.style.display = "";
     const renderFootTotals = () => {
@@ -1623,6 +1708,18 @@ function renderDrawer(){
     };
     renderFootTotals(); window.__refreshTotals = renderFootTotals;
     body.querySelectorAll('input[name="mode"]').forEach(r => r.addEventListener("change", renderFootTotals));
+    body.querySelectorAll('input[name="when"]').forEach(r => r.addEventListener("change", () => { $("#slotPick").hidden = r.form.when.value !== "later"; }));
+    if (!$("#slot").options.length) $("#slotPick").innerHTML = `<p class="small-note">No times left today or tomorrow. Please call us.</p>`;
+    $("#locBtn").addEventListener("click", () => {
+      const b = $("#locBtn");
+      if (!navigator.geolocation){ toast("Location isn't available on this phone"); return; }
+      b.textContent = "Finding you…";
+      navigator.geolocation.getCurrentPosition(p => {
+        const link = `https://maps.google.com/?q=${p.coords.latitude.toFixed(5)},${p.coords.longitude.toFixed(5)}`, a = $("#address");
+        a.value = (a.value.replace(/\s*📍 https:\/\/maps\.google\.com\/\?q=[\d.,-]+/g, "").trim() + " 📍 " + link).trim().slice(0, 160);
+        b.textContent = "✓ Location added"; b.classList.add("ok"); $("#f-addr").classList.remove("invalid");
+      }, () => { b.textContent = "📍 Add my location for the rider"; toast("Couldn't get your location. Type your address instead."); }, {enableHighAccuracy:true, timeout:12000});
+    });
     $("#checkout").addEventListener("submit", submitOrder);
     setTimeout(() => $("#name").focus(), 50);
   }
@@ -1643,12 +1740,18 @@ function renderDrawer(){
         ${road}
         <h3>Order placed, ${first}!</h3>
         <div class="ref">Order ${o.ref}</div>
+        ${o.whenText ? `<div class="when-chip">⏰ For ${escapeHtml(o.whenText)}</div>` : ""}
         <p style="color:var(--ink-soft)">Our kitchen has your order. Follow it here, and we'll call you on <b style="color:var(--ink)">${escapeHtml(o.phone)}</b> if we need anything.</p>
         <div data-track-slot>${track && track.ref === o.ref ? trackHTML(track) : ""}</div>
         <p class="small-note" style="margin-top:0">Follow it on another phone: <a href="/?track=${o.ref}">${location.host}/?track=${o.ref}</a></p>
         <p class="placed-pay">Pay ${o.pay === "Cash" ? "in cash" : "with Mobile Money"} ${o.mode === "pickup" ? "when you pick up your food" : "when your food arrives"}.</p>
         ${receipt}
+        ${stampsHTML(null)}
         <a class="btn btn-block" style="border:2px solid var(--line)" href="tel:${BUSINESS.phoneDisplay.replace(/\s/g, "")}">Call us: ${BUSINESS.phoneDisplay}</a>
+        <div class="share-row">
+          <a class="btn" href="https://wa.me/?text=${encodeURIComponent("I just ordered from " + BUSINESS.name + " 😋 Jollof, fufu, banku & cold drinks delivered: " + location.origin)}" target="_blank" rel="noopener">Share with a friend</a>
+          <a class="btn" href="https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent("Hi " + BUSINESS.name + ", feedback on order " + o.ref + ": ")}" target="_blank" rel="noopener">Rate your meal</a>
+        </div>
         <p class="small-note">Questions about your order? <a href="https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent("Hi " + BUSINESS.name + ", about my order " + o.ref)}" target="_blank" rel="noopener">Chat with us on WhatsApp</a>.</p>
       </div>`;
     } else {
@@ -1657,7 +1760,8 @@ function renderDrawer(){
         ${road}
         <h3>Almost done, ${first}!</h3>
         <div class="ref">Order ${o.ref}</div>
-        <p class="save-state bad">${o.offline ? "Online ordering isn't available here." : "We couldn't place your order online just now."} Send it to our kitchen on WhatsApp and we'll start cooking straight away.</p>
+        <p class="save-state bad">${o.offline ? "Online ordering isn't available here. Send it to our kitchen on WhatsApp and we'll start cooking straight away." : "Your connection dropped before the order reached us. We'll keep trying in the background, or send it on WhatsApp now so we start cooking straight away."}</p>
+        ${o.offline ? "" : `<button class="btn btn-block btn-retry" data-retry>Try again</button>`}
         ${receipt}
         <a class="btn wa btn-block" href="${o.waLink}" target="_blank" rel="noopener">${waIcon} Send order on WhatsApp</a>
         <button class="btn btn-block" style="margin-top:.7rem;border:2px solid var(--line)" data-copy>Copy order text</button>
@@ -1667,6 +1771,36 @@ function renderDrawer(){
     foot.innerHTML = `<button class="btn btn-green btn-block" data-new>Start a new order</button>`;
     foot.style.display = "";
   }
+}
+
+/* ---------- stamp card ---------- */
+const stampCount = () => { const v = lsGet("cff-stamps", {n:0}); return Math.max(0, Math.min(99, +v.n || 0)); };
+function stampsHTML(pr){
+  const LY = BOOSTERS.loyalty; if (!LY || !LY.on) return "";
+  const n = Math.min(stampCount(), LY.every - 1), reward = pr && pr.gifts.some(g => g.loyalty), gift = byId(LY.giftId).name;
+  const dots = [...Array(LY.every)].map((_, i) => `<i class="${i < n || (reward && i === LY.every - 1) ? "on" : ""}${i === LY.every - 1 ? " gift" : ""}"></i>`).join("");
+  const text = reward ? `<b>Stamp card full!</b> A free ${gift} is in this order.` : pr && pr.net < LY.minOrder ? `Orders of ${money(LY.minOrder)}+ earn a stamp. Every ${LY.every}th order gets a free ${gift}.` : `<b>${LY.every - 1 - n} more order${LY.every - 1 - n === 1 ? "" : "s"}</b> after this for a free ${gift}. This one earns a stamp.`;
+  return `<div class="stamps"><span class="dots" aria-hidden="true">${dots}</span><p>${text}</p></div>`;
+}
+/* ---------- notes per dish ---------- */
+let itemNotes = lsGet("cff-item-notes", {});
+function itemNoteHTML(key){
+  const n = itemNotes[key];
+  return n ? `<button type="button" class="note-link" data-note="${key}">Note: ${escapeHtml(n)}</button>` : `<button type="button" class="note-link" data-note="${key}">+ Add a note</button>`;
+}
+/* ---------- order for later ---------- */
+const fmtTime = d => d.toLocaleTimeString("en-GH", {hour:"numeric", minute:"2-digit"}).toLowerCase().replace(/\s/g, " ");
+function laterSlots(){
+  const out = [], now = new Date();
+  for (let day = 0; day < 2; day++){
+    const base = new Date(now); base.setDate(now.getDate() + day); base.setSeconds(0, 0);
+    const H = BUSINESS.hours[base.getDay()];
+    for (let h = H.open + 0.5; h <= H.close - 0.5; h += 0.5){
+      const t = new Date(base); t.setHours(Math.floor(h), (h % 1) * 60, 0, 0);
+      if (t - now >= 45 * 60e3) out.push({t, label: `${day ? "Tomorrow" : "Today"}, ${fmtTime(t)}`, day});
+    }
+  }
+  return out;
 }
 function rewardsHTML(pr){
   if (!BOOSTERS.rewards.on) { const left = BUSINESS.freeDeliveryOver - pr.net; return `<div class="hint">${left > 0 ? `Add ${money(left)} more for free delivery.` : "You've unlocked free delivery."}</div>`; }
@@ -1705,15 +1839,20 @@ function escapeHtml(s){ return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 async function submitOrder(e){
   e.preventDefault();
   if (submitOrder.busy) return;
-  if (!isOpenNow()){ showClosed(); return; }
   const f = e.target, data = Object.fromEntries(new FormData(f));
+  const later = data.when === "later" || !isOpenNow();
+  const slot = later ? new Date(+data.slot || 0) : null;
+  if (later && !(slot && slot - Date.now() > 20 * 60e3)){ $("#f-when").classList.add("invalid"); $("#f-when").scrollIntoView({block:"center"}); return; }
+  const whenText = later ? `${slot.toDateString() === new Date().toDateString() ? "Today" : "Tomorrow"} at ${fmtTime(slot)}` : "";
   let ok = true;
   const mark = (id, bad) => { $(id).classList.toggle("invalid", bad); if (bad) ok = false; };
   mark("#f-name", !data.name.trim());
   mark("#f-phone", (data.phone.replace(/\D/g,"").length < 9));
   mark("#f-addr", data.mode === "delivery" && !data.address.trim());
   if (!ok){ const first = f.querySelector(".invalid input, .invalid textarea"); first && first.focus(); return; }
-  try { localStorage.setItem("cff-details", JSON.stringify({name:data.name, phone:data.phone, address:data.address})); } catch(err){}
+  try { localStorage.setItem("cff-details", JSON.stringify({name:data.name, phone:data.phone, address:data.address, mode:data.mode, pay:data.pay})); } catch(err){}
+  const dishNotes = Object.keys(cart).filter(k => itemNotes[k]).map(k => `${byId(k).name}: ${itemNotes[k]}`);
+  data.notes = [later ? `⏰ ORDER FOR LATER: ${whenText}` : "", ...dishNotes, String(data.notes || "").trim()].filter(Boolean).join(" | ");
   const pr = pricing(data.mode);
   const items = [...pr.lines, ...pr.gifts], fee = pr.fee, total = pr.total;
   const ref = "CFF-" + (Math.random().toString(36).slice(2) + "0000").slice(0,4).toUpperCase();
@@ -1740,7 +1879,12 @@ async function submitOrder(e){
   submitOrder.busy = false;
   if (placeBtn){ placeBtn.disabled = false; placeBtn.textContent = "Place order"; }
   if (promo){ if (promo.once && pr.discounts.some(d => d.promo)) lsSet("cff-welcome-used", true); promo = null; lsSet("cff-promo", null); }
-  lastOrder = {ref, placed: placed === true, offline: placed === null, phone:data.phone, name:data.name, items, discounts:pr.discounts, fee, tax:pr.tax, total, mode:data.mode, pay:data.pay, text:lines,
+  if (placed === true){
+    const LY = BOOSTERS.loyalty;
+    if (LY && LY.on){ const used = pr.gifts.some(g => g.loyalty); lsSet("cff-stamps", {n: used ? 0 : (pr.net >= LY.minOrder ? stampCount() + 1 : stampCount())}); }
+    itemNotes = {}; lsSet("cff-item-notes", {});
+  }
+  lastOrder = {ref, placed: placed === true, offline: placed === null, phone:data.phone, name:data.name, items, discounts:pr.discounts, fee, tax:pr.tax, total, mode:data.mode, pay:data.pay, text:lines, whenText,
     waLink:`https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(lines)}`};
   if (placed === true){
     createTrack(ref, data.mode); startTrack(ref, data.mode);
@@ -1797,8 +1941,17 @@ function closeDrawer(){
 
 document.addEventListener("click", e => {
   const t = e.target.closest("button, a"); if (!t) return;
-  if ((t.dataset.add || t.dataset.inc || "next" in t.dataset) && !isOpenNow()) { showClosed(); return; }
-  if (t.dataset.custom) { if (!isOpenNow()) { showClosed(); return; } openCustom(t.dataset.custom); return; }
+  if (t.dataset.custom) { openCustom(t.dataset.custom); return; }
+  if (t.dataset.note !== undefined && t.dataset.note){
+    const key = t.dataset.note, wrap = t.parentNode;
+    t.outerHTML = `<div class="item-note"><input maxlength="60" placeholder="e.g. less pepper, no onions" value="${escapeHtml(itemNotes[key] || "")}" data-note-input="${key}" aria-label="Note for ${escapeHtml(byId(key).name)}"></div>`;
+    const inp = wrap.querySelector("[data-note-input]"); inp.focus();
+    const done = () => { const v = inp.value.trim().slice(0, 60); if (v) itemNotes[key] = v; else delete itemNotes[key]; lsSet("cff-item-notes", itemNotes); inp.parentNode.outerHTML = itemNoteHTML(key); };
+    inp.addEventListener("blur", done, {once:true}); inp.addEventListener("keydown", ev => { if (ev.key === "Enter"){ ev.preventDefault(); inp.blur(); } });
+    return;
+  }
+  if (t.id === "creditsOpen"){ $("#crList").innerHTML = Object.entries(PHOTOS).filter(([k]) => k !== "yam").map(([k, p]) => `<li><b>${escapeHtml(p.title)}</b><br>by ${escapeHtml(p.by)} · <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.title.replace(/ /g, "_"))}.jpg" target="_blank" rel="noopener">source</a> · <a href="${LIC_URL[p.lic] || "#"}" target="_blank" rel="noopener">${p.lic}</a></li>`).join(""); $("#credits").hidden = false; setTimeout(() => $("#crClose").focus(), 50); return; }
+  if (t.id === "crClose"){ $("#credits").hidden = true; $("#creditsOpen").focus(); return; }
   if (t.dataset.add) { flyToCart(t); burst(t, t.dataset.add); changeQty(t.dataset.add, 1); }
   else if (t.dataset.inc) { flyToCart(t); burst(t, t.dataset.inc); changeQty(t.dataset.inc, 1); }
   else if (t.id === "closedOk") { $("#closedPop").hidden = true; }
@@ -1823,6 +1976,10 @@ document.addEventListener("click", e => {
   else if (t.id === "applyPromo"){ const v = $("#promo").value; applyPromo(v, true); }
   else if ("unpromo" in t.dataset){ promo = null; lsSet("cff-promo", null); toast("Code removed"); refreshOpenTotals(); }
   else if (t.id === "lunchGo"){ setFilter(BOOSTERS.lunchDeal.cats[0], true); goTo("#menu"); }
+  else if ("retry" in t.dataset && lastOrder){
+    t.disabled = true; t.textContent = "Sending…";
+    retryPendingOrders().then(() => { if (!lastOrder.placed){ t.disabled = false; t.textContent = "Try again"; toast("Still can't reach us. Please send it on WhatsApp."); } });
+  }
   else if ("copy" in t.dataset && lastOrder){
     navigator.clipboard.writeText(lastOrder.text).then(() => toast("Order copied"), () => toast("Copy isn't available here. Use WhatsApp instead."));
   }
@@ -1869,13 +2026,54 @@ const toFs = v => v === null || v === undefined ? {nullValue:null}
   : typeof v === "object" ? {mapValue:{fields:Object.fromEntries(Object.entries(v).map(([k,x]) => [k, toFs(x)]))}}
   : typeof v === "number" ? (Number.isInteger(v) ? {integerValue:String(v)} : {doubleValue:v})
   : typeof v === "boolean" ? {booleanValue:v} : {stringValue:String(v)};
-async function sendOrder(order){
+// Saving an order: 1) straight to Firestore from the phone, 2) through our own server (/api/order),
+// 3) kept on the phone and retried. The CFF- reference is the document id, so retries never duplicate.
+async function timedFetch(url, opts, ms){
+  const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const t = ctl ? setTimeout(() => ctl.abort(), ms) : 0;
+  try { return await fetch(url, ctl ? {...opts, signal: ctl.signal} : opts); } finally { clearTimeout(t); }
+}
+function cleanOrder(o){
+  const n = v => { const x = Number(v); return Number.isFinite(x) ? Math.round(x * 100) / 100 : 0; };
+  return {...o, items: o.items.map(i => ({...i, price: n(i.price), q: Math.max(1, Math.round(n(i.q)) || 1)})),
+    discounts: o.discounts.map(d => ({...d, amount: n(d.amount)})), subtotal: n(o.subtotal), discount: n(o.discount), fee: n(o.fee), total: n(o.total)};
+}
+let lastSaveError = "";
+async function sendDirect(order){
   const url = `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/orders?documentId=${encodeURIComponent(order.ref)}&key=${FIREBASE_CONFIG.apiKey}`;
-  const r = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({fields: toFs(order).mapValue.fields}), keepalive:true});
+  const r = await timedFetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({fields: toFs(order).mapValue.fields})}, 9000);
   if (r.ok || r.status === 409) return true;            // 409 = already saved
-  throw new Error("HTTP " + r.status);
+  let detail = ""; try { detail = (await r.text()).slice(0, 150); } catch(e){}
+  const err = new Error("HTTP " + r.status + " " + detail); err.status = r.status; throw err;
+}
+async function sendRelay(order){
+  const r = await timedFetch("/api/order", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({order})}, 15000);
+  if (r.ok) return true;
+  const err = new Error("relay " + r.status); err.status = r.status; throw err;
+}
+function logSaveFail(ref, stage, e){
+  try {
+    const body = JSON.stringify({ref, stage, status: String((e && e.status) || ""), error: String((e && e.message) || e).slice(0, 200), online: navigator.onLine});
+    if (!(navigator.sendBeacon && navigator.sendBeacon("/api/order?log=1", new Blob([body], {type:"application/json"}))))
+      fetch("/api/order?log=1", {method:"POST", headers:{"Content-Type":"application/json"}, body, keepalive:true}).catch(() => {});
+  } catch(e){}
+}
+async function sendOrder(order){
+  for (let attempt = 0; attempt < 2; attempt++){
+    try { return await sendDirect(order); }
+    catch(e){
+      lastSaveError = e.message; if (attempt === 1 || e.status === 400 || e.status === 403) { logSaveFail(order.ref, "direct", e); break; }
+      await new Promise(r => setTimeout(r, 900));
+    }
+  }
+  for (let attempt = 0; attempt < 2; attempt++){
+    try { return await sendRelay(order); }
+    catch(e){ lastSaveError = e.message; if (attempt === 1) logSaveFail(order.ref, "relay", e); else await new Promise(r => setTimeout(r, 1500)); }
+  }
+  throw new Error(lastSaveError || "not saved");
 }
 const pending = () => lsGet("cff-pending-orders", []);
+const dropPending = ref => lsSet("cff-pending-orders", pending().filter(o => o.ref !== ref));
 function setSaveState(state){
   if (lastOrder) lastOrder.saveState = state;
   const el = document.getElementById("saveState"); if (!el) return;
@@ -1884,19 +2082,26 @@ function setSaveState(state){
 }
 async function saveOrderOnline(order){
   if (!/^https?:$/.test(location.protocol)) return null;          // preview copies: WhatsApp only
-  lsSet("cff-pending-orders", [...pending().filter(o => o.ref !== order.ref), order]);
-  for (let attempt = 0; attempt < 3; attempt++){
-    try { await sendOrder(order); lsSet("cff-pending-orders", pending().filter(o => o.ref !== order.ref)); return true; }
-    catch(e){ await new Promise(r => setTimeout(r, 1200 * (attempt + 1))); }
+  order = cleanOrder(order);
+  lsSet("cff-pending-orders", [...pending().filter(o => o.ref !== order.ref), {...order, _tries: 0}]);
+  try { await sendOrder(order); dropPending(order.ref); return true; }
+  catch(e){ return false; }   // stays in the queue: retried when the phone is back online or the site is opened again
+}
+let retrying = false;
+async function retryPendingOrders(){
+  if (!/^https?:$/.test(location.protocol) || retrying) return;
+  retrying = true;
+  for (const o of pending()){
+    if (Date.now() - (o.ts || 0) > 6 * 3600e3 || (o._tries || 0) >= 8){ dropPending(o.ref); continue; }   // too old: the WhatsApp copy covers it
+    try {
+      const {_tries, ...order} = o; await sendOrder(order); dropPending(o.ref);
+      if (lastOrder && lastOrder.ref === o.ref && !lastOrder.placed){ lastOrder.placed = true; setSaveState("ok"); createTrack(o.ref, o.mode); startTrack(o.ref, o.mode); cart = {}; save(); renderBadge(); refreshControls(); if (step === "done") renderDrawer(); }
+    } catch(e){ lsSet("cff-pending-orders", pending().map(x => x.ref === o.ref ? {...x, _tries: (x._tries || 0) + 1} : x)); }
   }
-  // Couldn't save: the customer sends it on WhatsApp instead, so don't retry later (avoids duplicates)
-  lsSet("cff-pending-orders", pending().filter(o => o.ref !== order.ref));
-  return false;
+  retrying = false;
 }
-function retryPendingOrders(){
-  if (!/^https?:$/.test(location.protocol)) return;
-  pending().forEach(o => sendOrder(o).then(() => lsSet("cff-pending-orders", pending().filter(x => x.ref !== o.ref))).catch(() => {}));
-}
+window.addEventListener("online", () => setTimeout(retryPendingOrders, 1500));
+setInterval(() => { if (pending().length && navigator.onLine) retryPendingOrders(); }, 45000);
 
 /* ============================================================
    LIVE ORDER TRACKING + SOLD OUT (public, no personal data)
@@ -1910,7 +2115,7 @@ const ONLINE = /^https?:$/.test(location.protocol);
 function createTrack(ref, mode){
   if (!ONLINE) return;
   const now = Date.now();
-  fetch(`${FS_BASE}/track?documentId=${encodeURIComponent(ref)}&key=${FIREBASE_CONFIG.apiKey}`, {method:"POST", headers:{"Content-Type":"application/json"}, keepalive:true,
+  fetch(`${FS_BASE}/track?documentId=${encodeURIComponent(ref)}&key=${FIREBASE_CONFIG.apiKey}`, {method:"POST", headers:{"Content-Type":"application/json"},
     body: JSON.stringify({fields: toFs({status:"received", mode, createdAt:now, updatedAt:now}).mapValue.fields})}).catch(() => {});
 }
 async function fetchTrack(ref){
@@ -2112,7 +2317,7 @@ let cu = null;
 function openCustom(id){
   const d = byId(id); if (!d) return;
   cu = {id, v: d.variants ? (d.variants.find(x => !isSold(keyFor(id, x.id))) || d.variants[0]).id : "", a: new Set(), q: 1, from: document.activeElement};
-  $("#cuArt").className = "cu-art " + bgFor(d.cat); $("#cuArt").innerHTML = ART[d.art]();
+  $("#cuArt").className = "cu-art " + bgFor(d.cat); $("#cuArt").innerHTML = artHTML(d, true);
   $("#cuTitle").textContent = d.name; $("#cuDesc").textContent = d.desc;
   paintCustom();
   $("#custom").hidden = false; setTimeout(() => $("#cuAdd").focus(), 50);
@@ -2123,6 +2328,7 @@ function paintCustom(){
   if (d.variants) html += `<div class="cu-sec"><h4>Choose one <small>Required</small></h4>${d.variants.map(v => { const off = SOLD.has(cu.id) || SOLD.has(keyFor(cu.id, v.id)); return `<label class="cu-opt${off ? " off" : ""}"><input type="radio" name="cuv" value="${v.id}" ${cu.v === v.id ? "checked" : ""} ${off ? "disabled" : ""}><span>${escapeHtml(v.name)}</span><b>${off ? "Sold out" : money(v.price)}</b></label>`; }).join("")}</div>`;
   if (d.addons) html += `<div class="cu-sec"><h4>Add extras <small>Optional</small></h4>${d.addons.map(a => { const off = SOLD.has(a.id); return `<label class="cu-opt${off ? " off" : ""}"><input type="checkbox" value="${a.id}" ${cu.a.has(a.id) ? "checked" : ""} ${off ? "disabled" : ""}><span>${escapeHtml(a.name)}</span><b>${off ? "Sold out" : "+ " + money(a.price)}</b></label>`; }).join("")}</div>`;
   $("#cuBody").innerHTML = html;
+  if (d.variants){ const v = byId(keyFor(cu.id, cu.v)); const p = photoFor(v), img = $("#cuArt img.ph"); if (p && img && !img.src.endsWith(p.src2 || p.src)){ img.removeAttribute("srcset"); img.src = p.src2 || p.src; } }
   $("#cuQ").textContent = cu.q;
   $("#cuAdd").textContent = `Add ${cu.q} · ${money(r2(item.price * cu.q))}`;
 }
@@ -2136,7 +2342,6 @@ $("#custom").addEventListener("click", e => {
   if (e.target.id === "custom" || e.target.closest("#cuClose")) return closeCustom();
   const qb = e.target.closest("[data-cu-q]"); if (qb){ cu.q = Math.min(30, Math.max(1, cu.q + +qb.dataset.cuQ)); paintCustom(); return; }
   if (e.target.closest("#cuAdd")){
-    if (!isOpenNow()){ closeCustom(); showClosed(); return; }
     const key = keyFor(cu.id, cu.v, cu.a), q = cu.q;
     closeCustom(); changeQty(key, q);
   }
@@ -2194,7 +2399,7 @@ function initPlanner(){
     if (b.dataset.pl) plN = Math.min(60, Math.max(2, plN + +b.dataset.pl));
     else if (b.dataset.plSet) plN = +b.dataset.plSet;
     else {
-      if (!isOpenNow()){ showClosed(); return; }
+
       Object.entries(planFor(plN).items).forEach(([id, q]) => { cart[id] = (cart[id] || 0) + q; });
       save(); renderBadge(); refreshControls(); burst(b, "family-box"); toast(`Added your order for ${plN} people`); setTimeout(openDrawer, REDUCED ? 0 : 450);
       return;
@@ -2219,7 +2424,7 @@ function initAgain(){
   $("#againTotal").textContent = money(total);
   $("#again").hidden = false;
   $("#againBtn").onclick = () => {
-    if (!isOpenNow()){ showClosed(); return; }
+
     items.forEach(([id, q]) => { cart[id] = (cart[id] || 0) + q; });
     save(); renderBadge(); refreshControls(); $("#again").hidden = true; openDrawer();
   };
@@ -2606,7 +2811,7 @@ $("#waText").textContent = BUSINESS.whatsapp.replace(/^233/, "0").replace(/^(\d{
   $("#hoursFact").textContent = same ? `Open daily, ${fmtHour(H[0].open)} to ${fmtHour(H[0].close)}` : `Open 7 days a week`;
   const now = new Date(), t = H[now.getDay()], hr = now.getHours() + now.getMinutes()/60, open = hr >= t.open && hr < t.close;
   const nxt = hr < t.open ? `today at ${fmtHour(t.open)}` : `tomorrow at ${fmtHour(H[(now.getDay()+1)%7].open)}`;
-  window.__closedNote = "";
+  window.__closedNote = open ? "" : `We're closed right now (we open ${nxt}). You can still order ahead and pick a time at checkout.`;
   if (!open){ $("#heroNote span").textContent = `Opens ${nxt}`; $("#heroNote i").style.background = "#F5B72A"; }
 })();
 $("#phoneText").textContent = BUSINESS.phoneDisplay;

@@ -95,3 +95,30 @@ Dishes with choices (yam fried/boiled, Coke or Sprite) and extras (egg, sausage,
 chicken, fish…) open a picker. Cart items are stored as `dish~choice+extra+extra`.
 To mark a choice or extra sold out in the Orders app, use its id from `menu.json`
 (for example `yam~fried`, `egg`, `coke-can~sprite`).
+
+## Orders that never get lost
+
+1. The phone saves the order straight to Firestore (9-second timeout, 2 tries).
+2. If that fails, it sends the order to `/api/order`, which saves it to Firestore from Vercel's servers (2 tries).
+3. If that also fails, the order stays on the phone and is retried when the phone is back online,
+   every 45 seconds while the page is open, and the next time the site is opened (up to 6 hours).
+   The customer also sees "Try again" and "Send on WhatsApp".
+Orders use their `CFF-` reference as the document id, so retries never make duplicates.
+Failures are written to the Vercel logs as `ORDER_CLIENT_FAIL` / `ORDER_RELAY_FAIL` (no names, phones or addresses).
+
+## Ordering features
+
+- **Order for later**: customers pick a time (today or tomorrow, within opening hours). When the shop is closed,
+  people can still order ahead. The time shows at the top of the order notes as `⏰ ORDER FOR LATER: …`.
+- **Location pin**: "Add my location for the rider" adds a Google Maps link to the address.
+- **Notes per dish**: shown in the order notes as `Dish: note`.
+- **Stamp card**: every 6th order of GH₵40+ gets a free Kalyppo (`BOOSTERS.loyalty`). Stamps are kept on the customer's phone.
+- **Photos**: dish photos come from Wikimedia Commons (credited under "Photo credits" in the footer).
+  Replace the `PHOTOS` entries in `index.html` with Cynthia's own photos whenever they're ready.
+
+## Kitchen screen and reports (admin)
+
+- **Kitchen**: big-screen board of open website and Bolt orders (New → Cooking → Ready / on the way) with
+  buttons to move orders along. Late orders flash red; orders for later are blue. Keeps the screen awake.
+- **Print**: prints an 80 mm ticket for any order (works with most thermal receipt printers).
+- **Day report**: today's orders, income, VAT, channels, payments, top items and busiest hour; copy, print or send on WhatsApp.

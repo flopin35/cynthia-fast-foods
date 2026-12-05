@@ -252,6 +252,42 @@ tr.is-new td{background:#FFFBEA}
 @media (max-width:1100px){.span-3{grid-column:span 6}.span-4,.span-5,.span-7,.span-8{grid-column:span 12}.span-6{grid-column:span 12}}
 @media (max-width:620px){.span-3{grid-column:span 12}.seg button{padding:.45rem .7rem;font-size:.85rem}.kpi .val{font-size:2rem}.two{grid-template-columns:1fr}.chat{height:480px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- kitchen screen ---------- */
+.kds{position:fixed;inset:0;z-index:80;background:#120C08;color:#FFF6EC;display:flex;flex-direction:column;font-size:17px}
+.kds[hidden]{display:none}
+.kds-top{display:flex;align-items:center;gap:1rem;padding:.8rem 1.2rem;border-bottom:1px solid rgba(255,255,255,.1);flex-wrap:wrap}
+.kds-top h2{margin:0;font-size:1.3rem;flex:1}
+.kds-sum{opacity:.75;font-size:.95rem}
+.kds-cols{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:1rem;min-height:0}
+.kds-cols section{display:flex;flex-direction:column;min-height:0;background:rgba(255,255,255,.04);border-radius:18px;padding:.8rem}
+.kds-cols h3{margin:.1rem .2rem .7rem;font-size:1.05rem;display:flex;justify-content:space-between;text-transform:uppercase;letter-spacing:.04em}
+.kds-cols h3 b{background:#F26B1D;color:#fff;border-radius:999px;padding:0 .6rem}
+.kds-list{overflow:auto;display:grid;gap:.8rem;align-content:start}
+.ktk{background:#FFF8EF;color:#1E120B;border-radius:14px;padding:.85rem .95rem;border-left:8px solid #F26B1D}
+.ktk.late{border-left-color:#C0262D;animation:kpulse 1.6s ease-in-out infinite}
+.ktk.later{border-left-color:#5B8DEF}
+@keyframes kpulse{50%{box-shadow:0 0 0 4px rgba(192,38,45,.35)}}
+.ktk-h{display:flex;justify-content:space-between;gap:.5rem;font-weight:800;font-size:1.1rem}
+.ktk-m{font-size:.85rem;opacity:.7;margin:.15rem 0 .5rem}
+.ktk ul{margin:0;padding:0;list-style:none;font-size:1.05rem;line-height:1.35}
+.ktk li b{display:inline-block;min-width:2.1em}
+.ktk .kn{background:#FFE7A8;border-radius:8px;padding:.35rem .5rem;margin-top:.5rem;font-size:.9rem;font-weight:600}
+.ktk .kw{background:#DCE8FF;border-radius:8px;padding:.3rem .5rem;margin-bottom:.4rem;font-size:.9rem;font-weight:800;color:#1F3F8A}
+.ktk-b{display:flex;gap:.5rem;margin-top:.7rem;flex-wrap:wrap}
+.ktk-b button{flex:1;min-height:48px;border-radius:12px;border:0;font:inherit;font-weight:800;cursor:pointer;background:#1E120B;color:#fff}
+.ktk-b button[data-st$="cancelled"]{background:#eee;color:#8a1d1d;flex:0 0 auto;padding:0 .8rem}
+.ktk-b button.kp{background:#eee;color:#1E120B;flex:0 0 auto;padding:0 .8rem}
+.kds-empty{opacity:.55;text-align:center;padding:2rem .5rem}
+@media (max-width:900px){.kds-cols{grid-template-columns:1fr;overflow:auto}.kds-cols section{min-height:auto}}
+/* ---------- day report ---------- */
+.rep-wrap{position:fixed;inset:0;z-index:85;background:rgba(10,6,4,.6);display:grid;place-items:center;padding:1rem}
+.rep-wrap[hidden]{display:none}
+.rep-card{background:var(--card,#fff);color:var(--ink,#1E120B);border-radius:20px;max-width:520px;width:100%;padding:1.3rem;max-height:90vh;overflow:auto}
+.rep-card h2{margin:0 0 .6rem}
+.rep-card pre{white-space:pre-wrap;font:inherit;font-size:.92rem;line-height:1.5;background:var(--bg-soft,#F7F1EA);border-radius:12px;padding:.9rem;margin:0}
+.rep-btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}
+.st-btns button.pr{background:transparent;border:1px solid var(--line,#ddd);color:inherit}
 </style>
 </head>
 <body>
@@ -268,6 +304,8 @@ tr.is-new td{background:#FFFBEA}
       <button data-p="all">All time</button>
     </div>
     <button class="btn btn-ghost" id="settingsBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+    <button class="btn btn-ghost" id="kitchenBtn" title="Big-screen view of open orders for the kitchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13.9V20h12v-6.1M6 14a4 4 0 1 1 1.5-7.7A5 5 0 0 1 16.5 6.3 4 4 0 1 1 18 14z"/></svg>Kitchen</button>
+    <button class="btn btn-ghost" id="reportBtn" title="Today's sales summary you can copy or send on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l4 4v14H4V3h4zM9 13h6M9 17h6M9 9h2"/></svg>Day report</button>
     <button class="btn btn-gold" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add order</button>
   </div>
 </header>
@@ -573,6 +611,7 @@ function render(){
   renderXmas(all);
   renderTable(cur);
   renderBanners();
+  if (typeof renderKitchen === "function") renderKitchen();
 }
 
 function renderBanners(){
@@ -816,7 +855,7 @@ function renderTable(cur){
   $("#orderRows").innerHTML = rows.length ? rows.slice(0, showRows).map(o => {
     const d = new Date(o.ts);
     return `<tr class="${o.status === "new" ? "is-new" : ""}"><td style="white-space:nowrap">${d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}<br><span style="color:var(--ink-soft);font-size:.84rem">${d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}</span></td>
-      <td><span class="pill ${o.source === "walk-in" ? "walk" : o.source === "website" ? "web" : o.source === "bolt" ? "bolt" : "wa"}">${esc(o.ref)}</span>${o.source === "website" || o.source === "bolt" ? `<br><span class="pill st-${stageOf(o)}" style="margin-top:.3rem">${o.status === "new" ? (o.source === "bolt" ? "New from Bolt" : "New from website") : o.status === "cancelled" ? "Cancelled" : STAGE_LABEL[stageOf(o)]}</span>${canWrite && !demo && nextSteps(o).length ? `<div class="st-btns">${nextSteps(o).map(([v, l]) => `<button data-st="${v}" data-sid="${esc(o.id)}" data-mode="${esc(o.mode)}">${l}</button>`).join("")}</div>` : ""}` : ""}</td>
+      <td><span class="pill ${o.source === "walk-in" ? "walk" : o.source === "website" ? "web" : o.source === "bolt" ? "bolt" : "wa"}">${esc(o.ref)}</span>${o.source === "website" || o.source === "bolt" ? `<br><span class="pill st-${stageOf(o)}" style="margin-top:.3rem">${o.status === "new" ? (o.source === "bolt" ? "New from Bolt" : "New from website") : o.status === "cancelled" ? "Cancelled" : STAGE_LABEL[stageOf(o)]}</span>${canWrite && !demo && nextSteps(o).length ? `<div class="st-btns">${nextSteps(o).map(([v, l]) => `<button data-st="${v}" data-sid="${esc(o.id)}" data-mode="${esc(o.mode)}">${l}</button>`).join("")}<button class="pr" data-print="${esc(o.id)}">Print</button></div>` : ""}` : ""}</td>
       <td>${esc(o.customer || "—")}${o.phone ? `<br><span style="color:var(--ink-soft);font-size:.84rem">${esc(o.phone)}</span>` : ""}${o.address ? `<br><span style="color:var(--ink-soft);font-size:.84rem">${esc(o.address)}</span>` : ""}${o.notes ? `<br><span style="font-size:.84rem">Note: ${esc(o.notes)}</span>` : ""}</td>
       <td class="items">${o.items.map(i => `${i.q} × ${esc(i.name)}`).join("<br>")}</td>
       <td>${esc(o.mode === "walk-in" ? "Walk-in" : o.mode === "pickup" ? "Pickup" : "Delivery")}</td>
@@ -1505,6 +1544,129 @@ setPeriod("7");
 if (!IN_CLAUDE && !PROVIDERS[aiSettings.provider]){ const withKey = Object.keys(PROVIDERS).find(getKey); if (withKey){ aiSettings.provider = withKey; saveAi(); } }
 updateAiBadge();
 connect();
+
+/* ============================================================
+   KITCHEN SCREEN, PRINTED TICKETS, DAY REPORT
+   ============================================================ */
+const allLive = () => demo ? demoOrders : realOrders;
+const findOrder = id => allLive().find(o => o.id === id);
+const laterOf = o => { const m = /ORDER FOR LATER: ([^|]+)/.exec(o.notes || ""); return m ? m[1].trim() : ""; };
+const notesOf = o => (o.notes || "").replace(/⏰ ORDER FOR LATER: [^|]+\|?\s*/, "").trim();
+let wakeLock = null;
+function ticketHTML(o, forKitchen){
+  const d = new Date(o.ts), mins = Math.round((Date.now() - o.ts) / 60000), later = laterOf(o), st = stageOf(o);
+  const late = !later && st === "received" && mins >= 10 || !later && st === "cooking" && mins >= 40;
+  const steps = canWrite && !demo ? nextSteps(o) : [];
+  return `<article class="ktk${late ? " late" : ""}${later ? " later" : ""}">
+    <div class="ktk-h"><span>${esc(o.ref)}</span><span>${o.mode === "pickup" ? "Pickup" : o.mode === "walk-in" ? "Walk-in" : "Delivery"}</span></div>
+    <div class="ktk-m">${d.toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"})} · ${mins < 60 ? mins + " min ago" : Math.floor(mins / 60) + " h " + (mins % 60) + " min ago"}${o.customer ? " · " + esc(o.customer) : ""}</div>
+    ${later ? `<div class="kw">⏰ For ${esc(later)}</div>` : ""}
+    <ul>${o.items.map(i => `<li><b>${i.q}×</b> ${esc(i.name)}</li>`).join("")}</ul>
+    ${notesOf(o) ? `<div class="kn">📝 ${esc(notesOf(o))}</div>` : ""}
+    <div class="ktk-b">${steps.map(([v, l]) => `<button data-st="${v}" data-sid="${esc(o.id)}" data-mode="${esc(o.mode)}">${l}</button>`).join("")}<button class="kp" data-print="${esc(o.id)}" aria-label="Print ticket ${esc(o.ref)}">🖨</button></div>
+  </article>`;
+}
+function renderKitchen(){
+  const kEl = document.getElementById("kitchen"); if (!kEl || kEl.hidden) return;
+  const since = Date.now() - 18 * 3600e3;
+  const open = allLive().filter(o => o.ts > since && o.status !== "cancelled" && (o.source === "website" || o.source === "bolt") && stageOf(o) !== "delivered").sort((a, b) => a.ts - b.ts);
+  const cols = [open.filter(o => stageOf(o) === "received"), open.filter(o => stageOf(o) === "cooking"), open.filter(o => ["onway", "ready"].includes(stageOf(o)))];
+  cols.forEach((list, i) => { $("#kCol" + (i + 1)).innerHTML = list.length ? list.map(o => ticketHTML(o)).join("") : `<div class="kds-empty">Nothing here</div>`; $("#kN" + (i + 1)).textContent = list.length; });
+  const today = allLive().filter(o => new Date(o.ts).toDateString() === new Date().toDateString() && o.status !== "cancelled");
+  $("#kSum").textContent = `${today.length} order${today.length === 1 ? "" : "s"} today · ${money(today.reduce((s, o) => s + o.total, 0))}`;
+  $("#kClock").textContent = new Date().toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"});
+}
+async function openKitchen(){
+  $("#kitchen").hidden = false; renderKitchen();
+  try { if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen"); } catch(e){}
+}
+function closeKitchen(){ $("#kitchen").hidden = true; try { wakeLock && wakeLock.release(); } catch(e){} wakeLock = null; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+setInterval(renderKitchen, 30000);
+
+function printTicket(o){
+  const w = window.open("", "_blank", "width=380,height=640"); if (!w){ toast("Allow pop-ups to print tickets."); return; }
+  const d = new Date(o.ts), later = laterOf(o), notes = notesOf(o);
+  const sub = o.items.reduce((s, i) => s + i.price * i.q, 0), tax = Math.round((o.total - (sub - (o.discount || 0) + o.fee)) * 100) / 100;
+  w.document.write(`<!doctype html><html><head><title>${esc(o.ref)}</title><style>
+    @page{size:80mm auto;margin:4mm}body{font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;width:72mm;margin:0 auto;color:#000}
+    h1{font-size:18px;text-align:center;margin:0}.c{text-align:center}.big{font-size:20px;font-weight:700;text-align:center;margin:.3em 0}
+    hr{border:0;border-top:1px dashed #000;margin:.5em 0}table{width:100%;border-collapse:collapse}td{vertical-align:top;padding:1px 0}td.r{text-align:right;white-space:nowrap}
+    .box{border:2px solid #000;padding:.3em;margin:.4em 0;font-weight:700}</style></head><body>
+    <h1>Cyn &amp; Sip</h1><div class="c">Food &amp; drinks</div><hr>
+    <div class="big">${esc(o.ref)}</div>
+    <div class="c">${d.toLocaleDateString("en-GB")} ${d.toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"})} · ${o.mode === "pickup" ? "PICKUP" : o.mode === "walk-in" ? "WALK-IN" : "DELIVERY"}</div>
+    ${later ? `<div class="box">ORDER FOR LATER: ${esc(later)}</div>` : ""}<hr>
+    <table>${o.items.map(i => `<tr><td>${i.q} x ${esc(i.name)}</td><td class="r">${i.price ? money(i.price * i.q) : "free"}</td></tr>`).join("")}</table><hr>
+    <table><tr><td>Subtotal</td><td class="r">${money(sub)}</td></tr>${o.discount ? `<tr><td>Discount</td><td class="r">-${money(o.discount)}</td></tr>` : ""}
+    ${o.mode !== "walk-in" ? `<tr><td>${o.mode === "pickup" ? "Pickup" : "Delivery"}</td><td class="r">${o.fee ? money(o.fee) : "Free"}</td></tr>` : ""}
+    ${tax >= 0.5 ? `<tr><td>VAT &amp; levies</td><td class="r">${money(tax)}</td></tr>` : ""}
+    <tr><td><b>TOTAL</b></td><td class="r"><b>${money(o.total)}</b></td></tr><tr><td>Payment</td><td class="r">${esc(o.pay)}</td></tr></table>
+    ${notes ? `<hr><div class="box">NOTE: ${esc(notes)}</div>` : ""}
+    ${o.customer || o.phone || o.address ? `<hr><div>${esc(o.customer)}<br>${esc(o.phone)}${o.address ? "<br>" + esc(o.address) : ""}</div>` : ""}
+    <hr><div class="c">Thank you! WhatsApp 024 010 4225</div>
+    <script>setTimeout(function(){window.print();},300);<\/script></body></html>`);
+  w.document.close();
+}
+
+function dayReportText(day = new Date()){
+  const list = allLive().filter(o => new Date(o.ts).toDateString() === day.toDateString());
+  const ok = list.filter(o => o.status !== "cancelled"), cancelled = list.length - ok.length;
+  const income = ok.reduce((s, o) => s + o.total, 0);
+  const vat = ok.reduce((s, o) => { const sub = o.items.reduce((a, i) => a + i.price * i.q, 0); const t = o.total - (sub - (o.discount || 0) + o.fee); return s + (t > 0.4 ? t : 0); }, 0);
+  const fees = ok.reduce((s, o) => s + (o.fee || 0), 0), disc = ok.reduce((s, o) => s + (o.discount || 0), 0);
+  const by = (f) => ok.reduce((m, o) => (m[f(o)] = (m[f(o)] || {n:0, v:0}), m[f(o)].n++, m[f(o)].v += o.total, m), {});
+  const src = by(o => o.source === "website" ? "Website" : o.source === "bolt" ? "Bolt" : o.source === "walk-in" ? "Walk-in" : "WhatsApp");
+  const pay = by(o => o.pay);
+  const items = {}; ok.forEach(o => o.items.forEach(i => { const k = /^Meal add-on/.test(i.name) ? "Meal add-on" : i.name.split(" + ")[0].replace(/ \((checkout deal|free reward|stamp card reward)\)$/, ""); items[k] = (items[k] || 0) + i.q; }));
+  const top = Object.entries(items).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const hours = {}; ok.forEach(o => { const h = new Date(o.ts).getHours(); hours[h] = (hours[h] || 0) + 1; });
+  const peak = Object.entries(hours).sort((a, b) => b[1] - a[1])[0];
+  const L = [`Cyn & Sip · ${day.toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long", year:"numeric"})}`, "",
+    `Orders: ${ok.length}${cancelled ? ` (+${cancelled} cancelled)` : ""}`, `Income: ${money(income)}`, ok.length ? `Average order: ${money(income / ok.length)}` : "",
+    vat >= 0.5 ? `of which VAT & levies: ${money(vat)}` : "", fees ? `Delivery fees: ${money(fees)}` : "", disc ? `Discounts given: ${money(disc)}` : "", "",
+    "By channel:", ...Object.entries(src).map(([k, x]) => `  ${k}: ${x.n} · ${money(x.v)}`), "",
+    "By payment:", ...Object.entries(pay).map(([k, x]) => `  ${k}: ${x.n} · ${money(x.v)}`), "",
+    "Top items:", ...top.map(([k, n]) => `  ${n} × ${k}`),
+    peak ? `\nBusiest hour: ${String(peak[0]).padStart(2, "0")}:00 (${peak[1]} order${peak[1] > 1 ? "s" : ""})` : ""];
+  return L.filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n").trim();
+}
+function openReport(){
+  const t = dayReportText(); $("#rText").textContent = t;
+  $("#rWa").href = "https://wa.me/?text=" + encodeURIComponent(t);
+  $("#report").hidden = false; setTimeout(() => $("#rCopy").focus(), 50);
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("button, a"); if (!t) return;
+  if (t.id === "kitchenBtn") openKitchen();
+  else if (t.id === "kClose") closeKitchen();
+  else if (t.id === "kFull"){ const el = $("#kitchen"); (document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen && el.requestFullscreen()).catch && 0; }
+  else if (t.id === "reportBtn") openReport();
+  else if (t.id === "rClose") $("#report").hidden = true;
+  else if (t.id === "rCopy") navigator.clipboard.writeText($("#rText").textContent).then(() => toast("Report copied"), () => toast("Copy isn't available here"));
+  else if (t.id === "rPrint"){ const w = window.open("", "_blank", "width=420,height=640"); if (w){ w.document.write(`<pre style="font:14px/1.5 ui-monospace,monospace;white-space:pre-wrap">${esc($("#rText").textContent)}</pre><script>setTimeout(function(){print()},200)<\/script>`); w.document.close(); } }
+  else if (t.dataset.print){ const o = findOrder(t.dataset.print); if (o) printTicket(o); }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#report")){ if (!$("#report").hidden) $("#report").hidden = true; else if (!$("#kitchen").hidden) closeKitchen(); } });
 </script>
+<div class="kds" id="kitchen" role="dialog" aria-modal="true" aria-labelledby="kTitle" hidden>
+  <div class="kds-top">
+    <h2 id="kTitle">Kitchen · <span id="kClock"></span></h2>
+    <span class="kds-sum" id="kSum"></span>
+    <button class="btn btn-ghost" id="kFull" type="button">Full screen</button>
+    <button class="btn btn-gold" id="kClose" type="button">Close</button>
+  </div>
+  <div class="kds-cols">
+    <section><h3>New <b id="kN1">0</b></h3><div id="kCol1" class="kds-list"></div></section>
+    <section><h3>Cooking <b id="kN2">0</b></h3><div id="kCol2" class="kds-list"></div></section>
+    <section><h3>Ready / on the way <b id="kN3">0</b></h3><div id="kCol3" class="kds-list"></div></section>
+  </div>
+</div>
+<div class="rep-wrap" id="report" role="dialog" aria-modal="true" aria-labelledby="rTitle" hidden>
+  <div class="rep-card">
+    <h2 id="rTitle">Today's report</h2>
+    <pre id="rText"></pre>
+    <div class="rep-btns"><button class="btn btn-gold" id="rCopy" type="button">Copy</button><a class="btn btn-line" id="rWa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn btn-line" id="rPrint" type="button">Print</button><button class="btn btn-line" id="rClose" type="button">Close</button></div>
+  </div>
+</div>
 </body>
 </html>
